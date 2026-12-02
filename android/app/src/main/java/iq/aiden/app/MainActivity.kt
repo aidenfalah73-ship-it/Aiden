@@ -383,7 +383,7 @@ private fun AidenDashboard(
         "أكواد الأعطال" to "DTC", "علب الفيوزات والريليات" to "FUSES",
         "الحساسات وطرق الفحص" to "SENSORS", "المخططات الكهربائية" to "WIRING",
         "مساعد AIDEN الذكي" to "AI"
-    )
+    ).filterNot { role.equals("guest", ignoreCase = true) && it.second == "AI" }
     val choices = when (picker) { "make" -> options.makes; "model" -> options.models; "year" -> options.years; "engine" -> options.engines; "market" -> options.markets; "trim" -> options.trims; else -> emptyList() }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
