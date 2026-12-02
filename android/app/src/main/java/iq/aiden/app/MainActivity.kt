@@ -6,6 +6,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import iq.aiden.app.auth.ApiConfigurationException
+import kotlinx.coroutines.delay
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -41,6 +47,40 @@ private fun jsonLiteral(value: Any?): String {
     return array.substring(1, array.length - 1)
 }
 
+@Composable
+private fun AidenEntryScreen() {
+    var splashFinished by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(1800)
+        splashFinished = true
+    }
+    if (splashFinished) {
+        AidenAuthScreen()
+    } else {
+        MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF9BB7D4))) {
+            Surface(Modifier.fillMaxSize(), color = Color(0xFF101820)) {
+                Column(
+                    Modifier.fillMaxSize().padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front),
+                        contentDescription = "BMW E34 classic sedan",
+                        modifier = Modifier.fillMaxWidth().height(190.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(Modifier.height(22.dp))
+                    Text("AIDEN", style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.Bold, color = Color(0xFFE5EAF0))
+                    Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFF9BB7D4))
+                }
+            }
+        }
+    }
+}
+
 class MainActivity : ComponentActivity() {
     private lateinit var vault: TokenVault
     private val api = AuthApi()
@@ -48,7 +88,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         vault = TokenVault(this)
         if (!vault.read().isNullOrBlank()) WithdrawalSyncScheduler.schedule(this)
-        setContent { AidenAuthScreen() }
+        setContent { AidenEntryScreen() }
     }
 
     @Composable private fun AidenAuthScreen() {
@@ -141,7 +181,8 @@ class MainActivity : ComponentActivity() {
                                             else "تحقق من البريد أو اسم المستخدم وكلمة المرور."
                                             else -> e.message ?: "تعذر إكمال الطلب."
                                         }
-                                        else -> "تعذر الاتصال بالخادم. تحقق من الإنترنت وعنوان الخادم."
+                                        is ApiConfigurationException -> e.message ?: "عنوان خادم AIDEN غير مضبوط."
+                                        else -> e.message?.takeIf { it.isNotBlank() } ?: "تعذر الاتصال بالخادم. تحقق من الإنترنت وحالة الخادم."
                                     }
                                 } finally { busy = false }
                             }
