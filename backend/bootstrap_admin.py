@@ -17,7 +17,7 @@ def run():
     password = os.getenv("AIDEN_BOOTSTRAP_ADMIN_PASSWORD", "")
     display_name = os.getenv("AIDEN_BOOTSTRAP_ADMIN_NAME", "aiden admin").strip()
 
-    if not email or not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+    if not email or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         raise SystemExit("Set a valid AIDEN_BOOTSTRAP_ADMIN_EMAIL.")
     if not re.fullmatch(r"[a-z0-9_.-]+(?: [a-z0-9_.-]+)*", username) or not 3 <= len(username) <= 32:
         raise SystemExit("Set AIDEN_BOOTSTRAP_ADMIN_USERNAME (3-32 chars; letters, digits, dot, underscore, hyphen, and internal spaces).")
