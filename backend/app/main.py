@@ -411,7 +411,7 @@ def auth_guest(request: Request):
     payload = {
         "iss": JWT_ISSUER, "aud": JWT_AUDIENCE,
         "sub": "guest", "iat": now, "exp": now + min(ACCESS_TOKEN_SECONDS, 3600),
-        "jti": str(uuid.uuid4()), "typ": "guest", "role": "guest",
+        "jti": str(uuid.uuid4()), "ver": 0, "typ": "guest", "role": "guest",
     }
     return {
         "token_type": "Bearer",
