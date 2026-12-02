@@ -17,9 +17,9 @@ permissions:
 
 jobs:
   android-debug:
-    name: Build Android debug APK
+    name: Build and emulator-smoke-test Android debug APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - name: Checkout AIDEN
         uses: actions/checkout@v4
@@ -60,6 +60,38 @@ jobs:
           test -s android/app/build/outputs/apk/debug/app-debug.apk
           test -s android/app/build/outputs/apk/debug/app-debug.apk.sha256
           sha256sum --check android/app/build/outputs/apk/debug/app-debug.apk.sha256
+
+      - name: Install and launch AIDEN on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop iq.aiden.app
+            adb shell monkey -p iq.aiden.app 1
+            sleep 12
+            adb logcat -d -t 6000 > aiden-emulator-logcat.txt
+            if grep -E "FATAL EXCEPTION|Process: iq.aiden.app" aiden-emulator-logcat.txt; then
+              echo "AIDEN crashed during emulator startup."
+              exit 1
+            fi
+            adb shell screencap -p /sdcard/aiden-emulator.png
+            adb pull /sdcard/aiden-emulator.png aiden-emulator.png
+
+      - name: Upload emulator smoke-test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIDEN-emulator-smoke-test
+          path: |
+            aiden-emulator.png
+            aiden-emulator-logcat.txt
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
