@@ -1,0 +1,41 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.14.0",
+  "version_code": 14,
+  "release_date": "2026-11-19",
+  "focus": "Administrator review and controlled application of technical correction proposals",
+  "changes": [
+    "Added admin-only correction proposal queue and filtering",
+    "Added admin-only correction proposal detail including current target value and source metadata",
+    "Require old value to match current database value when submitting and approving a proposal",
+    "Added strict server-side table and column allowlists for protected technical fields",
+    "Approval applies only the proposed field and source_id in a single database transaction",
+    "Approval validates fuse amperage as a positive number",
+    "Rejection records the decision without changing technical data",
+    "Added migration 008 review queue indexes",
+    "Regenerated OpenAPI for backend version 0.6.0",
+    "Added six backend tests for the review workflow"
+  ],
+  "validation": {
+    "backend_tests": "33/33 passed",
+    "android_static_checks": "9/9 passed",
+    "python_compile": "passed",
+    "migration_008": "applied successfully to temporary database copy",
+    "sqlite_integrity_check": "ok",
+    "gradle_build": "not run: Android SDK/Gradle build environment not configured",
+    "apk_installation": "not run",
+    "live_server": "not configured",
+    "live_openai_api": "not tested"
+  },
+  "known_limitations": [
+    "Admin review API is implemented; dedicated Android admin review UI is not yet implemented",
+    "Source applicability still requires human technical review",
+    "No new real vehicle-specific fuse, pinout, or test-value facts were added"
+  ],
+  "security": {
+    "admin_review_role": "admin only",
+    "sensitive_updates": "proposal plus explicit admin approval",
+    "old_value_conflict": "HTTP 409; requires a new proposal",
+    "openai_api_key_in_android": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.45",
+  "backend_version": "0.14.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added regression test proving a rejected correction proposal releases the pending slot for a new proposal on the same technical field",
+    "Preserved rejected proposal history while allowing a new pending proposal",
+    "No unverified automotive technical facts were added"
+  ],
+  "tests": {
+    "backend_pytest": "76 passed",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

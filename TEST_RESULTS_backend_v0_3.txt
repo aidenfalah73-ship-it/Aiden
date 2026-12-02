@@ -1,0 +1,19 @@
+
+test_dtc_cannot_claim_failed_component (test_api.ApiSafetyTests.test_dtc_cannot_claim_failed_component) ... ok
+test_health_is_public (test_api.ApiSafetyTests.test_health_is_public) ... ok
+test_protected_endpoint_requires_auth (test_api.ApiSafetyTests.test_protected_endpoint_requires_auth) ... ok
+test_sensitive_field_allowlist_rejects_unlisted (test_api.ApiSafetyTests.test_sensitive_field_allowlist_rejects_unlisted) ... ok
+test_vehicle_resolution_does_not_guess (test_api.ApiSafetyTests.test_vehicle_resolution_does_not_guess) ... ok
+test_approved_dtc_and_exact_vehicle_are_sent_to_model (test_assistant.AssistantGateTests.test_approved_dtc_and_exact_vehicle_are_sent_to_model) ... ok
+test_dtc_lookup_does_not_leak_ecu_specific_fitment_without_ecu (test_assistant.AssistantGateTests.test_dtc_lookup_does_not_leak_ecu_specific_fitment_without_ecu) ... ok
+test_dtc_without_approved_fitment_is_not_sent_to_model (test_assistant.AssistantGateTests.test_dtc_without_approved_fitment_is_not_sent_to_model) ... ok
+test_ecu_specific_dtc_requires_ecu_selection (test_assistant.AssistantGateTests.test_ecu_specific_dtc_requires_ecu_selection) ... ok
+test_openai_key_missing_returns_service_unavailable (test_assistant.AssistantGateTests.test_openai_key_missing_returns_service_unavailable) ... ok
+test_responses_api_request_is_server_side_and_non_stored (test_assistant.AssistantGateTests.test_responses_api_request_is_server_side_and_non_stored) ... ok
+test_unapproved_or_wrong_vehicle_ecu_is_rejected (test_assistant.AssistantGateTests.test_unapproved_or_wrong_vehicle_ecu_is_rejected) ... ok
+test_unresolved_vehicle_never_calls_model (test_assistant.AssistantGateTests.test_unresolved_vehicle_never_calls_model) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.155s
+
+OK

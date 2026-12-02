@@ -1,0 +1,23 @@
+AIDEN v0.83 verification
+========================
+Backend pytest: 144 passed, 3 subtests passed
+Python compileall backend/app backend/tests: PASS
+OpenAPI regeneration comparison: MATCH (46 paths)
+
+Evidence-gated read paths:
+- GET /v1/dtc/catalog                  PASS
+- POST /v1/dtc/lookup                  PASS
+- POST /v1/assistant/diagnose DTC gate PASS
+- POST /v1/fuses/lookup                retained from v0.82
+- POST /v1/relays/lookup               retained from v0.82
+
+Focused regression coverage added:
+- DTC catalog record without a live evidence link is withheld.
+- DTC vehicle fitment without its own live evidence link is withheld.
+- DTC without evidence is not sent to the AI service.
+- Missing evidence-registry view fails closed.
+- DTC diagnostic steps without direct record-level evidence are withheld.
+
+No automotive technical values were added or modified.
+No new database migration was introduced; migrations 015-017 are required.
+No APK build, production deployment, live OpenAI integration, or Windows 7 device test was performed.

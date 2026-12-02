@@ -1,0 +1,11 @@
+AIDEN v0.56 test results
+
+Command: python -m unittest -v test_migration_010 test_migration_011
+Result: 10 tests passed
+
+Command: cd backend && PYTHONPATH=. pytest -q tests
+Result: 97 passed, 3 subtests passed
+
+Android Gradle build: NOT RUN
+Android device test: NOT RUN
+APK generated: NO

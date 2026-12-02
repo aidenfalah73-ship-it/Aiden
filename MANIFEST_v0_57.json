@@ -1,0 +1,25 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.57",
+  "backend_version": "0.18.0",
+  "android_version_code": 43,
+  "android_version_name": "0.43.0",
+  "changes": [
+    "Add SQLite migration 010 enforcing ECU-to-vehicle-configuration consistency for DTC fitments, component fitments, and wiring diagrams on insert and update",
+    "Preserve generic records with NULL ECU references",
+    "Add regression coverage for mismatched ECU references and migration registration",
+    "Add SQLite migration 011 preventing ECU configuration reassignment when linked DTC, component, or wiring records would become inconsistent",
+    "Allow reassignment of ECU modules that have no linked technical records",
+    "Add regression tests for all three linked record types and migration registration",
+    "Expand ECU reassignment regression tests: no-op updates with linked records, generic NULL-ECU records, and foreign-key protection against deleting a referenced ECU"
+  ],
+  "tests": {
+    "backend_pytest": "97 passed; 3 subtests passed",
+    "migration_010_and_011": "13 passed",
+    "android_gradle_build": "not run",
+    "device_test": "not run",
+    "apk_generated": false,
+    "python_compileall": "passed"
+  },
+  "notes": "No vehicle or ECU technical records were added. Migration 011 must be applied after migration 010 to an existing database; tests used temporary SQLite databases only."
+}

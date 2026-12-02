@@ -1,0 +1,35 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.61",
+  "based_on": [
+    "v0.60 approved component/wiring offline cache"
+  ],
+  "date": "2026-11-26",
+  "changes": [
+    "Persisted the authoritative selected ECU ID in the Android vehicle dashboard",
+    "Passed the selected ECU ID to DTC, component/sensor, and wiring lookup screens",
+    "Added ECU ID to DTC request body and offline cache key",
+    "Initialized wiring lookup with the dashboard-approved ECU while retaining its explicit ECU picker fallback",
+    "Cleared selected ECU identity when vehicle filters change or ECU resolution fails",
+    "Preserved v0.60 provenance-validated component and wiring offline cache behavior"
+  ],
+  "tests": {
+    "backend_regression": "97 passed, 3 subtests passed",
+    "focused_repair_case_and_migrations": "46 passed",
+    "migration_chain_targeted": "17 passed",
+    "component_wiring_cache_static_checks": "19/19 passed",
+    "current_ecu_selection_checks": "9/9 passed",
+    "ecu_context_propagation_checks": "14/14 passed",
+    "python_compileall": true,
+    "fastapi_openapi": "37 paths; required routes present",
+    "isolated_kotlin_syntax_compile": "passed for DtcOfflineCache, DtcApi, ComponentApi, WiringApi using local stubs; not a Gradle build",
+    "android_gradle_build": false,
+    "apk_generated": false,
+    "physical_device_test": false,
+    "backend_deployed": false,
+    "production_migrations_applied": false,
+    "zip_archive_integrity": "passed",
+    "release_sha256_verified": true
+  },
+  "copyright": "AIDEN Project – Iraq"
+}

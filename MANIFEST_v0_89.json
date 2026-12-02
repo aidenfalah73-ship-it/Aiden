@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN",
+  "release": "0.89.0",
+  "version_code": 89,
+  "base_release": "0.88.0",
+  "date": "2026-12-01",
+  "scope": [
+    "Android release metadata alignment",
+    "GitHub Actions artifact name alignment",
+    "HTTPS/API endpoint and manifest policy regression checks"
+  ],
+  "verification": {
+    "backend_tests_passed": 155,
+    "backend_subtests_passed": 3,
+    "focused_android_checks_passed": 8,
+    "python_compileall": "passed",
+    "workflow_yaml_parse": "passed",
+    "apk_built": false,
+    "device_tested": false
+  }
+}

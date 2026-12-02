@@ -1,0 +1,10 @@
+AIDEN Project – Iraq v0.50
+
+Backend pytest: 85 passed
+Android correction review source checks: 23/23 passed
+Android JSON literal regression checks: 5/5 passed
+Python compileall: passed
+ZIP integrity: passed (unzip -t)
+Android Gradle/Kotlin build: NOT RUN
+APK generated: NO
+Physical device test: NOT RUN

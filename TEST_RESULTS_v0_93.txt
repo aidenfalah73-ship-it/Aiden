@@ -1,0 +1,26 @@
+AIDEN v0.93 verification — 2026-12-02
+
+Full backend regression suite:
+Command: PYTHONPATH=. pytest -q --disable-warnings --maxfail=1
+Result: 161 passed, 3 subtests passed
+
+New Android build contract tests:
+- 4 tests included in the full suite: PASS
+- Toolchain consistency (JDK 17 / Gradle 8.9 / SDK 35): PASS
+- APK checksum and artifact upload contract: PASS
+- Artifact label vs Gradle versionName: PASS
+- Safe API endpoint defaults and cleartext disabled: PASS
+
+Additional checks:
+- python -m compileall -q backend/app backend/tests: PASS
+- backend-tests.yml YAML parse: PASS
+- android-debug-apk.yml YAML parse: PASS
+- ZIP integrity: to be checked after packaging
+
+Environment / actions not performed:
+- Local Gradle build: NOT RUN — Gradle executable unavailable.
+- Android SDK build: NOT RUN — ANDROID_HOME/ANDROID_SDK_ROOT not configured.
+- Available Java runtime: OpenJDK 21; project CI deliberately provisions JDK 17.
+- GitHub Actions remote execution: NOT RUN — repository not connected/pushed from this session.
+- APK generation, installation, emulator/device runtime test: NOT RUN.
+- Backend deployment/live authentication: NOT RUN; real HTTPS API host not configured.

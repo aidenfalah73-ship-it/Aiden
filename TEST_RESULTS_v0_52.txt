@@ -1,0 +1,9 @@
+AIDEN v0.52 validation
+Backend pytest: 89 passed
+Non-finite numeric HTTP regression subtests: 3 passed (NaN, +Infinity, -Infinity)
+Python compileall: passed
+Manifest JSON validation: passed
+ZIP integrity: passed (unzip -t)
+Android Gradle build: not run (SDK/build environment unavailable)
+Device test: not run
+APK generated: no

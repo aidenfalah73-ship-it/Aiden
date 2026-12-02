@@ -1,0 +1,11 @@
+AIDEN v0.27 test report
+=======================
+Backend regression suite: 58 passed
+Vehicle options test module (including 2 new Chinese directory tests): 8 passed
+Python syntax compilation: passed
+Android Gradle build: NOT RUN
+APK build: NOT RUN
+Physical-device test: NOT RUN
+Live server/HTTPS integration: NOT RUN
+New technical vehicle records added: 0
+New endpoint: GET /v1/vehicle/chinese-makes (authenticated)

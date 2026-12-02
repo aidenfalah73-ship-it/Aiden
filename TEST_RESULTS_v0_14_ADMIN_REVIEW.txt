@@ -1,0 +1,26 @@
+AIDEN v0.14 — Admin correction review validation
+Date: 2026-11-19
+
+Backend regression suite:
+33/33 passed (pytest)
+- 6 new tests for admin correction review
+- Existing authentication, vehicle options, assistant and API safety tests
+
+Android static regression:
+9/9 passed (vehicle selector integration checks)
+
+Additional checks:
+- Python bytecode compilation: passed for backend/app/main.py and new test module
+- Migration 008 applied to a temporary copy of the reference database: passed
+- SQLite PRAGMA integrity_check: ok
+- OpenAPI regenerated; FastAPI application version: 0.6.0
+- Admin correction endpoints present: list, detail, approve, reject
+
+Not performed:
+- Android Gradle build, APK build, installation or physical-device test
+- Live HTTPS deployment
+- Live OpenAI API request
+- Human verification of real vehicle source documents
+
+Known limitation:
+The admin review workflow is implemented in the backend API. A dedicated Android admin review screen has not yet been implemented. Source scope and technical applicability still require a human reviewer; the API checks source existence and immutable proposal metadata but cannot independently prove that a source applies to a particular vehicle variant.

@@ -1,0 +1,32 @@
+AIDEN v0.63 — Test Results
+Date: 2026-11-27
+
+Backend suite:
+  pytest -q backend/tests
+  107 passed, 3 subtests passed
+
+New withdrawal tests:
+  backend/tests/test_catalog_withdrawal.py
+  10 passed (included in the backend suite total)
+
+Database migration chain:
+  database_schema_v0_1.sql + migrations 002..013
+  Applied successfully to a temporary SQLite database.
+  Confirmed source withdrawal columns, feed table, and all seven published views.
+
+Static/current integration checks:
+  8 selected current Android/API/manifest checks passed.
+
+Python:
+  compileall backend/app backend/tests passed.
+
+OpenAPI:
+  Generated backend/openapi.json successfully.
+  39 paths; includes GET /v1/catalog/withdrawals and POST /v1/admin/sources/{source_id}/withdraw.
+
+Not performed:
+  Android Gradle build, APK generation, device runtime test, production DB migration,
+  live backend deployment, HTTPS endpoint activation, automatic Android polling.
+
+Automotive data:
+  No vehicle-specific DTC/fuse/relay/sensor/pinout values were added or changed.

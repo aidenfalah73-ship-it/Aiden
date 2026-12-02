@@ -1,0 +1,6 @@
+Python compileall: PASS
+Focused fitment evidence registry: 6 passed
+Full backend suite: 117 passed, 3 subtests passed
+Migration 015 idempotency: PASS (tested by applying twice)
+Audit log insertion: PASS
+Fail-closed applicability regression: PASS

@@ -1,0 +1,5 @@
+Focused regression: 13 passed
+Full project suite: 108 passed, 3 subtests passed
+Python compileall: passed
+Catalog readiness: 5 datasets checked; 0 publish-ready
+ZIP integrity: passed (verified after packaging)

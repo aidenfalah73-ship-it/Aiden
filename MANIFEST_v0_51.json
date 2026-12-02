@@ -1,0 +1,26 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.51",
+  "backend_version": "0.15.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added a shared allowlisted correction-value validator used both when technicians submit proposals and when administrators approve them",
+    "Reject invalid amperage values (including booleans and non-positive numbers) before they enter the administrator review queue; null remains valid for nullable amperage",
+    "Reject blank values for required technical text fields while preserving null for nullable technical text fields",
+    "Added regression tests proving invalid proposals are not stored, booleans are not treated as numbers, required text cannot be blank, and nullable text can be cleared",
+    "Incremented backend API version to 0.15.0; Android version metadata remains unchanged"
+  ],
+  "tests": {
+    "backend_pytest": "88 passed",
+    "android_correction_review_source_checks": "23/23 passed",
+    "android_correction_json_literal_regression_checks": "5/5 passed",
+    "android_dtc_review_source_checks": "10/10 passed",
+    "python_compileall": "passed",
+    "zip_integrity": "passed (unzip -t)",
+    "android_gradle_build": "not run; Android SDK/build environment unavailable",
+    "device_test": "not run",
+    "apk_generated": false
+  },
+  "notes": "Correction values are validated before queue insertion and revalidated during approval. No technical record is changed until administrator approval. Android metadata was not changed because no Android application source behavior changed in this release."
+}

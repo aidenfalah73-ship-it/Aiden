@@ -1,0 +1,22 @@
+{
+  "version": "0.87",
+  "toolchain": {
+    "agp": "8.7.3",
+    "gradle": "8.9",
+    "jdk": "17",
+    "compile_sdk": 35,
+    "build_tools": "34.0.0"
+  },
+  "validation": {
+    "backend_pytest": "155 passed, 3 subtests passed",
+    "android_pipeline_static_tests": "4 passed",
+    "python_compileall": "passed",
+    "workflow_yaml_parse": "passed",
+    "apk_generated": false,
+    "github_actions_executed": false,
+    "windows_7_build_tested": false
+  },
+  "artifact": "android/app/build/outputs/apk/debug/app-debug.apk",
+  "workflow": ".github/workflows/android-debug-apk.yml",
+  "windows_helper": "android/build_debug_win.bat"
+}

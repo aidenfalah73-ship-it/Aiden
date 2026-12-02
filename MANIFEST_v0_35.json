@@ -1,0 +1,24 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.35",
+  "android_version_code": 35,
+  "android_version_name": "0.35.0",
+  "changes": [
+    "API configuration failures now use an IOException-compatible typed exception",
+    "DTC offline cache is consulted when API host is not configured",
+    "Fuse and relay offline caches are consulted when API host is not configured",
+    "Cached responses remain exact-vehicle and query-key scoped and preserve offline indicators",
+    "No fabricated server host or unverified technical vehicle data added"
+  ],
+  "tests": {
+    "backend_pytest": "65 passed",
+    "api_config_and_offline_fallback_regressions": "4 passed",
+    "vehicle_selector_regression": "3 passed",
+    "release_metadata_regression": "2 passed",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run: Android SDK/platform not configured in build container",
+  "device_test": "not run",
+  "live_api_test": "not run: no real HTTPS backend host supplied",
+  "apk_generated": false
+}

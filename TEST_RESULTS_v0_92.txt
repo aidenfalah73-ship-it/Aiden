@@ -1,0 +1,17 @@
+AIDEN v0.92 verification — 2026-12-02
+
+Full backend regression suite:
+Command: PYTHONPATH=. pytest -q --disable-warnings --maxfail=1
+Result: 157 passed, 3 subtests passed
+
+Additional checks:
+- python -m compileall -q backend/app backend/tests: PASS
+- backend-tests.yml YAML syntax parse: PASS
+- android-debug-apk.yml YAML syntax parse: PASS
+- Backend CI contract tests: 2 passed (included in full suite)
+
+Not performed:
+- GitHub Actions remote execution: NOT RUN — repository is not connected/pushed from this session.
+- Gradle assembleDebug / APK generation: NOT RUN — Gradle and Android SDK are not configured here.
+- Android emulator or physical-device test: NOT RUN.
+- Backend deployment: NOT RUN.

@@ -1,0 +1,12 @@
+Kotlin source syntax/type check — AIDEN v0.61
+
+Compiler: kotlinc (local Kotlin compiler)
+Files checked:
+- android/app/src/main/java/iq/aiden/app/auth/DtcOfflineCache.kt
+- android/app/src/main/java/iq/aiden/app/auth/DtcApi.kt
+- android/app/src/main/java/iq/aiden/app/auth/ComponentApi.kt
+- android/app/src/main/java/iq/aiden/app/auth/WiringApi.kt
+
+Result: compiler exit code 0. No syntax or type errors.
+
+The check used minimal local stubs for Android Context/SQLite and org.json so the four changed source files could be parsed/type-checked without an Android SDK. Stub files are not part of the release archive. This does not replace a Gradle Android build, Compose compilation, or device/runtime testing.

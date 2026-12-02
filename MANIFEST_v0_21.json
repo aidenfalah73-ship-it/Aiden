@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.21.0",
+  "android_version_code": 21,
+  "backend_version": "0.10.0",
+  "focus": "Exact-vehicle approved component/sensor lookup and Android integration",
+  "validation": {
+    "backend_tests": "46 passed",
+    "android_component_static": "12/12",
+    "android_dtc_decision_static": "10/10",
+    "android_dtc_lookup_static": "9/9",
+    "android_vehicle_selector_static": "9/9",
+    "android_scaffold_static": "12/12"
+  },
+  "not_done": [
+    "Gradle/Kotlin compilation and APK build/install",
+    "Physical Android device testing",
+    "Live HTTPS integration test; production API URL remains a placeholder",
+    "New verified sensor-specific technical records or measurement values"
+  ]
+}

@@ -1,0 +1,2 @@
+PASS: clean schema + migrations 002/003/004; Toyota Corolla USA 2018-2020; 3 DTCs; 9 fitments; 4 procedures; 24 evidence rows; idempotency; market scope; no invented pressure values; publication gate; audit; FK integrity.
+COUNTS: {'service_bulletins': 2, 'service_bulletin_vehicle_scopes': 10, 'service_bulletin_dtc_links': 44, 'service_bulletin_procedures': 7, 'dtc_catalog': 7, 'dtc_fitments': 44} toyota_evidence=24

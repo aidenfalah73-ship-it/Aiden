@@ -1,0 +1,30 @@
+AIDEN v0.84 verification
+========================
+Backend pytest: 146 passed, 3 subtests passed
+Focused component/wiring lookup tests: 14 passed
+Python compileall backend/app backend/tests: PASS
+OpenAPI regeneration: MATCH (46 paths)
+
+Evidence-gated read paths:
+- POST /v1/fuses/lookup                              retained from v0.82
+- POST /v1/relays/lookup                             retained from v0.82
+- GET  /v1/dtc/catalog                               retained from v0.83
+- POST /v1/dtc/lookup                                retained from v0.83
+- POST /v1/assistant/diagnose DTC gate               retained from v0.83
+- POST /v1/components/lookup component_fitments      PASS
+- POST /v1/components/lookup component_tests         PASS
+- POST /v1/wiring/lookup wiring_diagrams              PASS
+- POST /v1/wiring/lookup connector_pinouts            PASS
+- ECU-required decision uses evidence-qualified ECU-specific records PASS
+
+Focused regression coverage:
+- Approved but unlinked component fitment is withheld.
+- Approved but unlinked component test procedure is withheld independently.
+- Approved but unlinked wiring diagram is withheld.
+- Approved but unlinked connector pin assignment is withheld independently.
+- Unlinked ECU-specific records do not force ECU selection or hide verified generic records.
+- Existing auth, exact vehicle match, source metadata, and regression cases pass.
+
+No automotive technical values were added or modified.
+No new database migration was introduced; migrations 015-017 remain required.
+No APK build, production deployment, live OpenAI integration, or Windows 7 device test was performed.

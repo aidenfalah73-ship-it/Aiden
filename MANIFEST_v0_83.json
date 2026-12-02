@@ -1,0 +1,36 @@
+{
+  "project": "AIDEN",
+  "version": "0.83",
+  "date": "2026-12-01",
+  "type": "backend DTC provenance integration increment",
+  "based_on": "AIDEN v0.82",
+  "integrated_read_routes": [
+    "POST /v1/fuses/lookup",
+    "POST /v1/relays/lookup",
+    "GET /v1/dtc/catalog",
+    "POST /v1/dtc/lookup",
+    "POST /v1/assistant/diagnose (DTC context gate)"
+  ],
+  "diagnostic_steps_policy": "DTC diagnostic steps remain withheld until direct per-step evidence linking is supported",
+  "fail_closed_without_evidence_registry": true,
+  "technical_values_modified": false,
+  "new_database_migration": false,
+  "required_migrations": [15, 16, 17],
+  "apk_built": false,
+  "production_deployed": false,
+  "openai_live_integration": false,
+  "windows_7_device_test": false,
+  "tests": {
+    "pytest_passed": 144,
+    "subtests_passed": 3,
+    "compileall": "passed",
+    "openapi_paths": 46,
+    "openapi_regeneration": "matched"
+  },
+  "remaining_provenance_gaps": [
+    "component and sensor lookup and nested tests",
+    "wiring diagrams",
+    "connector pinouts",
+    "per-step DTC diagnostic evidence links"
+  ]
+}

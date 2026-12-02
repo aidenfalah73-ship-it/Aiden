@@ -1,0 +1,32 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.54",
+  "backend_version": "0.18.0",
+  "android_version_code": 43,
+  "android_version_name": "0.43.0",
+  "changes": [
+    "Bind a supplied ECU ID to an approved ECU module belonging to the matched vehicle configuration",
+    "Return explicit statuses for unknown, unapproved, and cross-configuration ECU identifiers",
+    "Expose approved ECU options with part, hardware, and software identifiers for a uniquely resolved configuration",
+    "Allow a valid ECU selection to disambiguate multiple otherwise matching vehicle configurations",
+    "Add API regression tests for approved ECU binding, ECU mismatch, pending ECU, unknown ECU, and ECU option discovery",
+    "Regenerate the backend OpenAPI document and increment backend API version to 0.18.0",
+    "Integrate an Android ECU picker that sends the selected approved ECU back through authoritative vehicle resolution"
+  ],
+  "tests": {
+    "backend_pytest": "97 passed; 3 subtests passed",
+    "vehicle_options_api": "20 passed",
+    "android_vehicle_selector_static": "10/10 passed",
+    "android_admin_correction_review": "23/23 passed",
+    "android_correction_json": "5/5 passed",
+    "android_admin_dtc": "10/10 passed",
+    "python_compileall": "passed",
+    "openapi_regeneration": "passed",
+    "zip_integrity": "verified after archive creation",
+    "android_gradle_build": "not run; Android SDK/build environment unavailable",
+    "device_test": "not run",
+    "apk_generated": false,
+    "android_ecu_selection_static": "9/9 passed"
+  },
+  "notes": "ECU matching logic only; no vehicle or ECU technical records were added. ECU options are exposed only when the ECU record is approved and attached to the exact vehicle configuration."
+}

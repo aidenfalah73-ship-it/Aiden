@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.52",
+  "backend_version": "0.16.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Reject non-finite floating-point amperage values (NaN, positive infinity and negative infinity) using a finite-number check shared by technician submission and administrator approval",
+    "Add regression coverage that sends non-standard JSON numeric tokens through the HTTP boundary and verifies they never enter the correction queue",
+    "Increment backend API version to 0.16.0; Android metadata remains unchanged"
+  ],
+  "tests": {
+    "backend_pytest": "89 passed; 3 non-finite numeric subtests passed",
+    "python_compileall": "passed",
+    "zip_integrity": "passed (unzip -t)",
+    "android_gradle_build": "not run; Android SDK/build environment unavailable",
+    "device_test": "not run",
+    "apk_generated": false
+  },
+  "notes": "Amperage validation now rejects booleans, non-numeric values, non-positive values, NaN and infinities. The same validator is called at proposal creation and administrator approval. Android sources and metadata were not changed in this release."
+}

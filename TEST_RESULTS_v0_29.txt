@@ -1,0 +1,14 @@
+AIDEN v0.29 validation
+======================
+Backend regression suite: 62 passed
+Android wiring pin-search static checks: 7/7 passed
+ZIP archive integrity: passed
+
+Not performed:
+- Gradle/Kotlin compilation
+- APK build/install
+- Physical Android device test
+- Live HTTPS integration
+- New technical wiring/pinout records (0)
+
+Change: Android wiring screen now filters already-approved returned diagrams and pinout records locally by connector, pin, function, wire color, circuit, system and diagram title. Source attribution and safety notice retained.

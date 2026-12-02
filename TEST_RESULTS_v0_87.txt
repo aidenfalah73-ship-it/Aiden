@@ -1,0 +1,27 @@
+AIDEN v0.87 test results
+========================
+Date: 2026-12-01
+Base: v0.86
+
+Backend maintained suite:
+- Command: PYTHONPATH=. pytest -q --disable-warnings --maxfail=1
+- Result: 155 passed, 3 subtests passed
+
+Android build-pipeline static suite:
+- Command: PYTHONPATH=. pytest -q test_android_build_pipeline_v087.py
+- Result: 4 passed
+
+Additional checks:
+- python -m compileall -q backend/app backend/tests: PASS
+- GitHub Actions workflow YAML parse (PyYAML): PASS
+- Build configuration pins AGP 8.7.3 / Gradle 8.9 / JDK 17 / compileSdk 35: PASS
+- Workflow artifact path and upload step: PASS
+- Windows helper warns on Windows 7 and checks javac/JDK, Gradle, SDK platform and Build Tools: PASS
+
+Not performed:
+- GitHub Actions execution (repository not published)
+- Android Gradle assembleDebug
+- APK generation
+- Physical Android device/emulator test
+- Windows 7 build test
+- Backend production deployment

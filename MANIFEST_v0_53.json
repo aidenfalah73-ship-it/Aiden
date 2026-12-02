@@ -1,0 +1,28 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.53",
+  "backend_version": "0.17.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Normalize surrounding whitespace in required vehicle identity fields before configuration matching",
+    "Reject whitespace-only required make/model/engine/market identifiers",
+    "Normalize whitespace-only optional trim names to null and cap trim_name at 80 characters",
+    "Require ECU identifiers to be positive integers",
+    "Add API regression tests for normalized identifiers, blank identifiers, and invalid ECU IDs",
+    "Increment backend API version to 0.17.0; Android sources and metadata remain unchanged"
+  ],
+  "tests": {
+    "backend_pytest": "92 passed; 3 subtests passed",
+    "vehicle_selector_regression": "3 passed",
+    "android_admin_correction_review": "23/23 passed",
+    "android_correction_json": "5/5 passed",
+    "android_admin_dtc": "10/10 passed",
+    "python_compileall": "passed",
+    "zip_integrity": "verified after archive creation",
+    "android_gradle_build": "not run; Android SDK/build environment unavailable",
+    "device_test": "not run",
+    "apk_generated": false
+  },
+  "notes": "This release hardens vehicle identity input validation only. No unverified vehicle configurations or technical data were added."
+}

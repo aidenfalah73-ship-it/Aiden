@@ -1,0 +1,95 @@
+{
+  "dataset_version": "0.1.0-draft",
+  "dataset_status": "pending_review_not_published",
+  "source": {
+    "publisher": "Toyota",
+    "document_title": "Corolla Repair Manual (RM821E) — Diagnostics EFI System (1ZZ-FE)",
+    "document_number": "RM821E",
+    "source_type": "repair_manual",
+    "url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0173.pdf",
+    "source_locators": ["PDF pp. 05-173 to 05-175"],
+    "copyright_note": "AIDEN stores bibliographic metadata and concise diagnostic summaries; consult the original manual for complete procedures and illustrations."
+  },
+  "vehicle_scope": {
+    "make": "Toyota",
+    "model": "Corolla",
+    "platform_family": "E120 manual collection",
+    "model_year_start": 2001,
+    "model_year_end": 2007,
+    "engine_code": "1ZZ-FE",
+    "market": "not specified by this extracted section",
+    "transmission": "not specified",
+    "scope_note": "The cited pages identify Corolla Repair Manual RM821E and engine 1ZZ-FE. Do not infer exact market, VIN range, body style, ECU variant, or applicability to every 2005 Corolla without matching the vehicle identification and the correct manual supplement.",
+    "review_state": "pending_review",
+    "source_locator": "PDF p.05-173 header and title: COROLLA REPAIR MANUAL (RM821E), DIAGNOSTICS – EFI SYSTEM (1ZZ-FE)"
+  },
+  "dtcs": [
+    {
+      "code": "P0325",
+      "manufacturer_subcode": "52",
+      "title": "Knock sensor circuit malfunction",
+      "description": "The manual describes no knock-sensor signal reaching the engine ECU at engine speed 1,280 rpm or higher.",
+      "possible_trouble_areas": [
+        "Open or short in knock sensor circuit",
+        "Knock sensor (including looseness)",
+        "Engine ECU"
+      ],
+      "confidence": "high_for_manual_text_only",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-173, DTC P0325/52 circuit description and trouble-area table"
+    }
+  ],
+  "diagnostic_procedures": [
+    {
+      "procedure_id": "P0325-RM821E-01",
+      "step": 1,
+      "action": "Check harness for short between ECU connector E9 terminal KNK and ECU connector E8 terminal E1; the manual specifies resistance of 1 MΩ or more.",
+      "test_condition": "Disconnect engine ECU E9 and E8 connectors as directed by the manual.",
+      "expected_result": "1 MΩ or more",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-174, Inspection Procedure step 1(a)"
+    },
+    {
+      "procedure_id": "P0325-RM821E-02",
+      "step": 2,
+      "action": "Check knock-sensor waveform using the specified oscilloscope setup.",
+      "test_condition": "Warm engine; hold engine speed at 4,000 rpm; manual setup 0.5 V/div and 1 ms/div at KNK1–E1.",
+      "expected_result": "Compare waveform with the manual illustration; the manual notes waveform height varies by vehicle type.",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-174, Inspection Procedure step 1(b) and waveform setup table"
+    },
+    {
+      "procedure_id": "P0325-RM821E-03",
+      "step": 3,
+      "action": "Check continuity between ECU E8 terminal KNK and knock-sensor connector terminal KNK; then check for short between ECU E8 terminals KNK and E1.",
+      "test_condition": "Disconnect knock-control-sensor connector and ECU E8 connector.",
+      "expected_result": "Continuity: 1 Ω or less; short check: 1 MΩ or more.",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-175, Inspection Procedure step 3"
+    },
+    {
+      "procedure_id": "P0325-RM821E-04",
+      "step": 4,
+      "action": "The manual describes a known-good/new sensor substitution confirmation, followed by a driving test and DTC recheck; if the DTC remains, it directs checking/replacing the engine control computer.",
+      "test_condition": "Follow the complete removal/installation instructions and confirm DTC status after driving.",
+      "expected_result": "DTC P0325/52 no longer outputs after repair.",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-175, Inspection Procedure step 4"
+    }
+  ],
+  "technical_values_for_human_review": [
+    {
+      "name": "Knock sensor installation torque",
+      "value": 44,
+      "unit": "N·m",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-175, step 4(a), torque specification"
+    }
+  ],
+  "publication_controls": {
+    "automatic_approval": false,
+    "published": false,
+    "requires_human_fitment_review": true,
+    "requires_human_review_of_all_test_values": true
+  }
+}

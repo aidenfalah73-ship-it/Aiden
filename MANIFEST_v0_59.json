@@ -1,0 +1,34 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.59",
+  "based_on": ["v0.57 ECU integrity regression", "v0.58 full repair dossier"],
+  "date": "2026-11-23",
+  "changes": [
+    "Integrated repair-case backend service and authenticated API into ECU-aware backend",
+    "Integrated Android repair-case screen and API client into ECU-aware dashboard",
+    "Added full repair dossier endpoint and report UI",
+    "Preserved approved ECU-to-vehicle configuration validation",
+    "Resolved migration numbering collision: repair case 010, ECU configuration integrity 011, ECU reassignment integrity 012",
+    "Added cross-module regression tests and complete migration-chain validation"
+  ],
+  "tests": {
+    "focused_integration_and_repair_case": "46 passed",
+    "backend_regression": "97 passed, 3 subtests passed",
+    "python_compileall": true,
+    "migration_chain_002_to_012": true,
+    "sqlite_integrity_check": "ok",
+    "fastapi_openapi": true,
+    "android_gradle_build": false,
+    "apk_generated": false,
+    "physical_device_test": false,
+    "backend_deployed": false,
+    "production_migrations_applied": false
+  },
+  "migration_order": [
+    "migrations_010_repair_case_history.sql",
+    "migrations_011_ecu_configuration_integrity.sql",
+    "migrations_012_prevent_ecu_reassignment.sql"
+  ],
+  "api_base_url": "Must be configured as a real HTTPS endpoint at build time",
+  "copyright": "AIDEN Project – Iraq"
+}

@@ -1,0 +1,29 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "package_version": "0.93",
+  "base_version": "0.92",
+  "date": "2026-12-02",
+  "android_app_version": "0.91.0",
+  "changes": [
+    ".github/workflows/backend-tests.yml",
+    "backend/tests/test_ci_pipeline_contract.py",
+    "ACTUAL_WORK_v0_92_AR.md",
+    "TEST_RESULTS_v0_92.txt",
+    "README_v0_92_AR.md",
+    "backend/tests/test_android_build_contract_v093.py",
+    "ACTUAL_WORK_v0_93_AR.md",
+    "TEST_RESULTS_v0_93.txt",
+    "README_v0_93_AR.md"
+  ],
+  "verification": {
+    "backend_tests": "161 passed, 3 subtests passed",
+    "android_build_contract_tests": "4 passed (included in full suite)",
+    "python_compileall": "passed",
+    "github_workflow_yaml_parse": "passed",
+    "android_apk_build": "not run — Gradle executable and Android SDK unavailable",
+    "github_actions_remote_run": "not run — repository not connected/pushed from this session",
+    "backend_deployment": "not run — real HTTPS API host not configured"
+  },
+  "automotive_data_changed": false,
+  "database_migrations_changed": false
+}

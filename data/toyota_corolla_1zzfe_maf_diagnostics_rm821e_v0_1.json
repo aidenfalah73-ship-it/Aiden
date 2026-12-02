@@ -1,0 +1,195 @@
+{
+  "dataset_version": "0.1.0-draft",
+  "dataset_status": "pending_review_not_published",
+  "dataset_type": "diagnostic_procedure_reference",
+  "source": {
+    "publisher": "Toyota Motor Corporation",
+    "document_title": "Corolla Repair Manual (RM821E) — Diagnostics EFI System (1ZZ-FE)",
+    "document_number": "RM821E",
+    "source_type": "original_equipment_manufacturer_repair_manual",
+    "url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0151.pdf",
+    "source_locators": [
+      "printed p. 05-151: DTC P0100/31 and airflow-value interpretation",
+      "printed p. 05-153: inspection procedure steps 1-3",
+      "printed p. 05-154: connector face view A51021 and inspection procedure steps 4-5",
+      "printed p. 05-152: EFI wiring diagram A50419, Engine Room R/B and J/B"
+    ],
+    "copyright_note": "AIDEN stores concise diagnostic metadata and source locators; consult the original manual for complete connector illustrations, procedures and vehicle-specific routing."
+  },
+  "vehicle_scope": {
+    "make": "Toyota",
+    "model": "Corolla",
+    "model_year": null,
+    "engine_code": "1ZZ-FE",
+    "market": "not specified by cited diagnostic pages",
+    "body_style": "not specified by cited diagnostic pages",
+    "steering_position": "not specified by cited diagnostic pages",
+    "scope_warning": "This dataset transcribes the RM821E EFI diagnostic section for 1ZZ-FE only. The cited pages do not establish model year, market, body style, steering position, ECU calibration or harness revision. Match VIN, engine, ECU and the applicable market-specific wiring supplement before using connector data on a vehicle.",
+    "review_state": "pending_review",
+    "source_locator": "RM821E printed pp. 05-151 to 05-154; section heading DIAGNOSTICS — EFI SYSTEM (1ZZ-FE)"
+  },
+  "dtcs": [
+    {
+      "record_id": "COROLLA-1ZZFE-P0100-31-RM821E",
+      "code": "P0100/31",
+      "generic_obd_code": "P0100",
+      "description": "Mass air flow circuit malfunction",
+      "detecting_condition": "Open or short in the air flow meter circuit for more than 3 seconds while engine speed is below 4,000 rpm.",
+      "trouble_areas": [
+        "Open or short in the air flow meter circuit",
+        "Air flow meter",
+        "Engine ECU"
+      ],
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-151, DTC detecting condition / trouble area table"
+    }
+  ],
+  "connector_pinouts": [
+    {
+      "connector_id": "COROLLA-1ZZFE-AIR-FLOW-METER-5P-RM821E",
+      "component": "Air Flow Meter / MAF",
+      "terminal_view": "Terminal face view A51021; five terminals numbered left-to-right 1 through 5 in the manual illustration.",
+      "terminals": [
+        {"terminal": 1, "designation": "+B", "review_state": "pending_review", "source_locator": "RM821E printed p. 05-154, connector face view A51021"},
+        {"terminal": 2, "designation": "E2G", "review_state": "pending_review", "source_locator": "RM821E printed p. 05-154, connector face view A51021"},
+        {"terminal": 3, "designation": "VG", "review_state": "pending_review", "source_locator": "RM821E printed p. 05-154, connector face view A51021"},
+        {"terminal": 4, "designation": "THA", "review_state": "pending_review", "source_locator": "RM821E printed p. 05-154, connector face view A51021"},
+        {"terminal": 5, "designation": "E2", "review_state": "pending_review", "source_locator": "RM821E printed p. 05-154, connector face view A51021"}
+      ],
+      "wire_colors": "not transcribed from this connector-face view",
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-154, connector face view A51021"
+    }
+  ],
+  "diagnostic_procedures": [
+    {
+      "procedure_id": "COROLLA-1ZZFE-MAF-LIVE-DATA-RM821E-STEP1",
+      "step": 1,
+      "name": "Read MAF/AFM airflow value",
+      "tool": "Toyota hand-held tester / compatible scan tool current data",
+      "action": "Read the air flow rate in current data.",
+      "manual_result_interpretation": [
+        {"observed_value": "approximately 0.0 gm/sec", "manual_interpretation": "MAF power source circuit open, or VG circuit open/short"},
+        {"observed_value": "271.0 gm/sec or more", "manual_interpretation": "EVG circuit open"}
+      ],
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-151, HINT / Air Flow Value and Malfunction table"
+    },
+    {
+      "procedure_id": "COROLLA-1ZZFE-MAF-POWER-SOURCE-RM821E-STEP2",
+      "step": 2,
+      "name": "Check MAF power-source voltage",
+      "preconditions": [
+        "Disconnect the air flow meter connector.",
+        "Turn ignition switch ON."
+      ],
+      "measurement": {
+        "positive_point": "MAF connector terminal +B (terminal 1)",
+        "negative_point": "MAF connector terminal E2 (terminal 5)",
+        "expected_min": 9,
+        "expected_max": 14,
+        "unit": "V"
+      },
+      "decision": {"below_or_above_specification": "Proceed to step 5 of the manual procedure", "within_specification": "Proceed to step 3 of the manual procedure"},
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-153, inspection procedure step 2, illustration A51020"
+    },
+    {
+      "procedure_id": "COROLLA-1ZZFE-MAF-ECU-SIGNAL-RM821E-STEP3",
+      "step": 3,
+      "name": "Check MAF signal voltage at Engine ECU",
+      "preconditions": [
+        "Start the engine and let it idle.",
+        "Shift position P or N.",
+        "A/C switch OFF."
+      ],
+      "measurement": {
+        "positive_point": "Engine ECU B connector terminal VG",
+        "negative_point": "Engine ECU B connector terminal E2",
+        "expected_min": 0.5,
+        "expected_max": 3.0,
+        "unit": "V"
+      },
+      "manual_decision": {"outside_specification": "Manual directs CHECK AND REPLACE ECU; confirm all preceding circuit checks and exact ECU application before any replacement decision."},
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-153, inspection procedure step 3, illustration A51019"
+    },
+    {
+      "procedure_id": "COROLLA-1ZZFE-MAF-HARNESS-RM821E-STEP4",
+      "step": 4,
+      "name": "Check Engine ECU–Air Flow Meter harness and connector",
+      "preconditions": [
+        "Disconnect the air flow meter connector.",
+        "Disconnect Engine ECU connector E8."
+      ],
+      "checks": [
+        {"from": "MAF terminal VG", "to": "Engine ECU E8 terminal VG", "condition": "continuity", "maximum_resistance_ohm": 1},
+        {"from": "MAF terminal E2G", "to": "Engine ECU E8 terminal EVG", "condition": "continuity", "maximum_resistance_ohm": 1},
+        {"from": "Engine ECU E8 terminal VG", "to": "Engine ECU E8 terminal EVG", "condition": "no_short", "minimum_resistance_ohm": 1000000},
+        {"from": "Engine ECU E8 terminal EVG", "to": "Engine ECU E8 terminal E2", "condition": "no_short", "minimum_resistance_ohm": 1000000}
+      ],
+      "manual_decision": {"failed_check": "Repair or replace harness and connector", "all_checks_pass": "Manual directs replacement of the intake air flow meter sub-assembly; verify correct part/fitment before replacement."},
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-154, inspection procedure step 4, connector view A51021 and ECU view A50888"
+    },
+    {
+      "procedure_id": "COROLLA-1ZZFE-MAF-PLUS-B-CIRCUIT-RM821E-STEP5",
+      "step": 5,
+      "name": "Check Air Flow Meter +B circuit harness",
+      "preconditions": [
+        "Disconnect battery negative terminal.",
+        "Disconnect Engine ECU connector E6."
+      ],
+      "measurement": {
+        "from": "Engine ECU E6 terminal +B",
+        "to": "Terminal 2 of the E.F.I. circuit opening relay installed in the relay block",
+        "condition": "continuity",
+        "maximum_resistance_ohm": 1
+      },
+      "important_distinction": "This procedure names the E.F.I. circuit opening relay in the relay block. Do not substitute the E.F.I. main relay shown inside the Engine Room R/B and J/B on wiring diagram A50419 without confirming the exact component and circuit.",
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed p. 05-154, inspection procedure step 5"
+    }
+  ],
+  "technical_values_for_human_review": [
+    {
+      "record_id": "REVIEW-MAF-CONNECTOR-COUNT-CLARIFICATION",
+      "issue_type": "source_representation_clarification",
+      "related_dataset": "toyota_corolla_1zzfe_efi_maf_wiring_rm821e_v0_1.json",
+      "related_field_path": "circuits[0].component_connector_pin_count_shown",
+      "existing_value": 3,
+      "evidence": "RM821E p. 05-152 wiring diagram A50419 draws three circuit connections for the Air Flow Meter, while RM821E p. 05-154 connector face view A51021 shows a five-terminal connector: +B, E2G, VG, THA, E2.",
+      "proposed_interpretation": "The value 3 describes the three MAF conductors represented in the p. 05-152 wiring diagram, not the physical connector terminal count.",
+      "proposed_change_not_applied": "After human review, rename the field to diagram_connections_shown=3 and add physical_connector_terminal_count=5. Do not treat the current value as proof of a three-pin connector.",
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed pp. 05-152 and 05-154, diagrams A50419 and A51021"
+    },
+    {
+      "record_id": "REVIEW-MAF-E2G-EVG-NOMENCLATURE",
+      "issue_type": "endpoint_terminal_nomenclature_clarification",
+      "related_dataset": "toyota_corolla_1zzfe_efi_maf_wiring_rm821e_v0_1.json",
+      "evidence": "RM821E p. 05-154 identifies the MAF-side terminal 2 as E2G and checks it against Engine ECU E8 terminal EVG. RM821E p. 05-152 labels the ECU-side E8 pin 1 as EVG and draws MAF pin 2 to that ECU endpoint.",
+      "proposed_interpretation": "E2G is the MAF-side endpoint designation and EVG is the ECU-side endpoint designation for the continuity check; retain both endpoint labels rather than replacing one with the other.",
+      "proposed_change_not_applied": "Add explicit source_endpoint_terminal=E2G and ecu_endpoint_terminal=EVG fields to the earlier wiring record after human review; do not alter the existing wire-color or ECU-pin values in this draft.",
+      "review_state": "pending_review",
+      "confidence": "high_source_transcription_fitment_unverified",
+      "source_locator": "RM821E printed pp. 05-152 and 05-154, diagram A50419 and inspection procedure step 4"
+    }
+  ],
+  "publication_controls": {
+    "automatic_approval": false,
+    "published": false,
+    "requires_human_vehicle_fitment_review": true,
+    "requires_human_connector_orientation_review": true,
+    "requires_human_procedure_review": true,
+    "requires_human_source_representation_clarification_review": true
+  }
+}

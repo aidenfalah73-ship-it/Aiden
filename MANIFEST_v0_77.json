@@ -1,0 +1,37 @@
+{
+  "version": "0.77",
+  "created_utc": "2026-11-30",
+  "based_on": "0.76",
+  "change_summary": "Added authenticated fail-closed vehicle applicability precheck endpoint; no technical automotive values changed.",
+  "tests": {
+    "focused_api": "13 passed",
+    "backend_full": "111 passed, 3 subtests passed"
+  },
+  "files": [
+    {
+      "path": "backend/app/main.py",
+      "bytes": 104200,
+      "sha256": "ed698d18d8ca36bc19a4534e7ad85b9e2c5a3dd4422ddca5bfd4ccf38b223168"
+    },
+    {
+      "path": "backend/tests/test_vehicle_applicability_api_v077.py",
+      "bytes": 1783,
+      "sha256": "2a8f8dee19050c7fbf5083ee3ce6fdc87949cc4f5eeb23a51aba33f4aff7fa5b"
+    },
+    {
+      "path": "ACTUAL_WORK_v0_77_AR.md",
+      "bytes": 2090,
+      "sha256": "928301f6a72ed7eea6a68cfc45a41717cdf97ef3fdebf12192258a6d9487d904"
+    },
+    {
+      "path": "README_v0_77_AR.md",
+      "bytes": 659,
+      "sha256": "f5f440148d72717585bcf978d741e58ca9bcc2d83ef783b89733377c9efc34f3"
+    },
+    {
+      "path": "TEST_RESULTS_v0_77.txt",
+      "bytes": 154,
+      "sha256": "389cf9a09732973e1625b7587ea5844a74ab2f466cf18333a9eabdc3469a30dc"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+AIDEN v0.45 validation results
+
+Backend regression suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  76 passed
+
+Additional coverage:
+  - A rejected correction proposal no longer occupies the unique pending slot.
+  - A new proposal for the same technical field can be submitted after rejection.
+  - Historical rejected proposal remains preserved alongside the new pending proposal.
+
+Not run:
+  - Gradle/Kotlin compilation
+  - Android emulator or physical-device test
+  - APK generation
+  - Live HTTPS deployment test
+  - Human validation of automotive technical source applicability

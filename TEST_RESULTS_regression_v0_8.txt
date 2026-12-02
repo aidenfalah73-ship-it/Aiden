@@ -1,0 +1,13 @@
+Regression execution commands and results (2026-11-17)
+
+From AIDEN_v0_8 directory:
+  python test_migration_002.py  -> PASS
+  python test_migration_003.py  -> PASS
+  python test_migration_004.py  -> PASS
+  python test_migration_005.py  -> PASS (2 tests)
+  python test_migration_006.py  -> PASS (4 tests)
+
+From AIDEN_v0_8/backend directory:
+  python -m pytest -q tests -> 13 passed
+
+The migration tests create temporary SQLite databases and apply the schema and migrations in order. The packaged reference SQLite database was separately updated with migration 006 and checked for 52 fuse positions, zero published unapproved positions, and zero foreign-key violations.

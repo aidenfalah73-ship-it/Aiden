@@ -1,0 +1,15 @@
+AIDEN v0.20 validation results
+
+Backend regression: 44 passed
+Android DTC decision integration static checks: 10/10 passed
+Android DTC lookup static checks: 9/9 passed
+Android vehicle selector static checks: 9/9 passed
+Android scaffold static checks: 12/12 passed
+Python compilation: passed
+
+Not performed:
+- Gradle/Kotlin compilation
+- APK build/install
+- Physical Android device testing
+- Live HTTPS server integration
+- Human source/applicability validation

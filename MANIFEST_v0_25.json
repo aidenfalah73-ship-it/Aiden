@@ -1,0 +1,20 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.25.0",
+  "version_code": 25,
+  "base": "0.24.0",
+  "changes": [
+    "Local search/filter for loaded fuse records by number, amperage, function, box, location type and physical note",
+    "Local search/filter for loaded relay records by number, function, position, box, location type and physical note",
+    "Preserve approved-record-only display and source attribution"
+  ],
+  "validation": {
+    "backend_regression": "56 passed",
+    "android_search_static": "2 passed",
+    "fuse_relay_static": "11/11 passed",
+    "gradle_compile": "not run",
+    "apk_build": "not run",
+    "device_test": "not run"
+  },
+  "data_added": false
+}

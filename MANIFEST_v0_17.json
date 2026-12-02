@@ -1,0 +1,29 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.17.0",
+  "release_date": "2026-11-20",
+  "backend_version": "0.8.0",
+  "focus": "Admin-only read-only DTC review queue and record detail API",
+  "changes": [
+    "GET /v1/admin/dtc/review-queue lists pending DTC catalog, vehicle fitment and diagnostic-step records",
+    "Queue supports entity type, exact DTC code filter and pagination",
+    "GET /v1/admin/dtc/review-queue/{entity_type}/{record_id} returns source and vehicle context",
+    "Both routes require admin role and are read-only",
+    "Non-pending records are not exposed through detail route",
+    "OpenAPI regenerated for backend 0.8.0"
+  ],
+  "validation": {
+    "backend_tests": "39 passed",
+    "android_dtc_static_checks": "9/9 passed",
+    "android_vehicle_selector_static_checks": "9/9 passed",
+    "python_compile": "passed",
+    "sqlite_integrity_check": "ok",
+    "openapi": "20 paths"
+  },
+  "limitations": [
+    "Android admin DTC review screen not yet implemented",
+    "No APK build or physical device test: Gradle and Android SDK unavailable",
+    "No live HTTPS deployment",
+    "No pending DTC records were approved or published"
+  ]
+}

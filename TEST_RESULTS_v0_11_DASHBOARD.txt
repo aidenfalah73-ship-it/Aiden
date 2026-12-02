@@ -1,0 +1,16 @@
+AIDEN v0.11 Android dashboard source validation
+Date: 2026-11-18
+
+11/11 source-level checks PASS:
+- Dashboard appears after successful login
+- Manufacturer, model, year, engine and market fields exist
+- Five technical module entry points exist
+- Technical sections are gated until vehicle identity is confirmed
+- UI explicitly avoids showing unverified technical values
+- Logout clears local session
+- Android version incremented to 0.11.0 (versionCode 11)
+
+Build status: NOT BUILT.
+Reason: Android SDK and Gradle executable/wrapper are not available in this environment.
+Device status: NOT TESTED.
+Live backend status: NOT CONNECTED; API_BASE_URL remains placeholder.

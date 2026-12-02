@@ -1,0 +1,39 @@
+{
+  "schema_migrations": [
+    [
+      1,
+      "initial normalized AIDEN reference schema"
+    ],
+    [
+      2,
+      "field-level technical evidence and controlled correction lifecycle"
+    ],
+    [
+      3,
+      "scoped OEM service bulletin data model and GM 18-NA-118 seed"
+    ],
+    [
+      4,
+      "Toyota Corolla scoped fuel-pressure bulletin seed T-SB-0009-23"
+    ]
+  ],
+  "vehicle_configs_toyota": 3,
+  "toyota_dtc_fitments": 9,
+  "bulletins": [
+    [
+      "18-NA-118",
+      "pending_review"
+    ],
+    [
+      "T-SB-0009-23",
+      "pending_review"
+    ]
+  ],
+  "bulletin_scopes": 10,
+  "bulletin_links": 44,
+  "bulletin_procedures": 7,
+  "technical_evidence_total": 85,
+  "toyota_evidence": 24,
+  "published_dtc": 0,
+  "foreign_key_check": []
+}

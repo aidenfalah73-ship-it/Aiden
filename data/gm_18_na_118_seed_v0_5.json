@@ -1,0 +1,521 @@
+{
+  "dataset_version": "0.5.0-draft",
+  "dataset_status": "pending_review_not_published",
+  "bulletin": {
+    "number": "18-NA-118",
+    "version": "2",
+    "issue_date": "2020-09-08",
+    "title_ar": "فحص حامل عنصر منقي الهواء عند ظهور MIL مع مجموعة أكواد محددة",
+    "source_document_number": "18-NA-118",
+    "source_url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181671-9999.pdf",
+    "source_locators": [
+      "PDF p.1: vehicle scope, condition and possible cause",
+      "PDF p.3: correction branch",
+      "PDF pp.4-5: service procedure"
+    ],
+    "confidence": "high",
+    "review_state": "pending_review"
+  },
+  "vehicle_scopes": [
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "engine_description": "1.4L",
+      "market_code": "REGION_UNMAPPED",
+      "market_mapping_state": "unmapped",
+      "review_state": "pending_review",
+      "note": "النشرة تذكر North America, Australia, New Zealand إجمالاً ولا تربط كل منطقة صراحةً بكل صف شركة/موديل."
+    }
+  ],
+  "dtcs": [
+    {
+      "code": "P0101",
+      "scope": "generic",
+      "system": "Engine / ECM",
+      "title_ar": "أداء قياس كتلة الهواء (MAF) خارج النطاق المتوقع",
+      "interpretation_ar": "الوصف العربي تلخيص لوصف GM في النشرة؛ لا يثبت تلف حساس MAF.",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P0171",
+      "scope": "generic",
+      "system": "Engine / ECM",
+      "title_ar": "نظام ضبط الوقود يشير إلى خليط فقير",
+      "interpretation_ar": "قد يرتبط بأكثر من سبب؛ لا يعني وحده تلف حساس أو مضخة.",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P0172",
+      "scope": "generic",
+      "system": "Engine / ECM",
+      "title_ar": "نظام ضبط الوقود يشير إلى خليط غني",
+      "interpretation_ar": "قد يرتبط بأكثر من سبب؛ لا يعني وحده تلف حساس أو بخاخ.",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P0300",
+      "scope": "generic",
+      "system": "Engine / ECM",
+      "title_ar": "رصد حالات اختلال احتراق متعددة أو عشوائية",
+      "interpretation_ar": "الكود يصف حالة رصد؛ لا يحدد وحده الأسطوانة أو القطعة التالفة.",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P1101",
+      "scope": "manufacturer_specific",
+      "system": "GM ECM",
+      "title_ar": "أداء نظام تدفق هواء السحب",
+      "interpretation_ar": "P1xxx نطاق مخصص للشركات؛ هذا الوصف خاص بسياق GM الوارد في النشرة ولا يعمم على شركات أخرى.",
+      "review_state": "pending_review"
+    }
+  ],
+  "fitment_links": [
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2016,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Chevrolet",
+      "model": "Cruze",
+      "platform": "Gen II - VIN B",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2017,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2018,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0101",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0171",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0172",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P0300",
+      "review_state": "pending_review"
+    },
+    {
+      "make": "Holden",
+      "model": "Astra",
+      "platform": "BL",
+      "model_year": 2019,
+      "engine_code": "LE2",
+      "dtc": "P1101",
+      "review_state": "pending_review"
+    }
+  ],
+  "procedures": [
+    {
+      "step_order": 1,
+      "branch": "inspection",
+      "procedure_ar": "افحص حامل عنصر منقي الهواء ونقطة تثبيته: تحقق من الضرر أو الاعوجاج، ومن استقرار العنصر ومحاذاته وإحكامه مع مجرى دخول الهواء.",
+      "expected_result_ar": "توثيق وجود أو عدم وجود ضرر أو فجوة إحكام أو سوء محاذاة قبل اتخاذ قرار الإصلاح.",
+      "source_locator": "PDF p.1, Condition/Cause; p.3, Correction",
+      "safety_note_ar": "هذه خطوة فرز خاصة بالنشرة وليست إثباتاً أن الحامل سبب الكود. لا تستبدل حساس MAF لمجرد ظهور P0101.",
+      "review_state": "pending_review"
+    },
+    {
+      "step_order": 2,
+      "branch": "if_bracket_damaged",
+      "procedure_ar": "إذا وُجد تلف في الحامل: استبدل عنصر منقي الهواء، وثبّت الحامل على قاعدته حسب إجراء GM. عند الفك والتركيب احمِ قاعدة الحامل، وحاذِ العنصر والحامل ثم أعدهما حتى سماع التعشيق، وتحقق من ثبات العنصر وإحكامه حول مجرى الدخول.",
+      "expected_result_ar": "تعشيق ثابت، عنصر لا ينفصل عند اختبار التثبيت الوارد بالنشرة، وإحكام صحيح حول مجرى دخول الهواء.",
+      "source_locator": "PDF pp.3-5, Correction/Service Procedure",
+      "safety_note_ar": "النشرة موجهة للفنيين المحترفين؛ اتبع تعليمات السلامة وإجراءات الخدمة الخاصة بالمركبة.",
+      "review_state": "pending_review"
+    },
+    {
+      "step_order": 3,
+      "branch": "if_no_damage",
+      "procedure_ar": "إذا لم يظهر تلف بالحامل ولم توجد علامة على سوء إحكام عنصر المنقي مع مجرى السحب، فتابع التشخيص باستخدام GM Service Information (SI) الخاص بالمركبة بدلاً من افتراض هذا السبب.",
+      "expected_result_ar": "استكمال تشخيص SI للوصول إلى السبب الفعلي؛ لا تعتبر فحص الحامل نتيجة نهائية.",
+      "source_locator": "PDF p.3, Correction",
+      "safety_note_ar": "النشرة لا تقدم قيماً عامة لفحص MAF أو أرقام أطراف أو أمبيرات فيوزات؛ لا تستنتجها منها.",
+      "review_state": "pending_review"
+    }
+  ],
+  "classification_sources": [
+    {
+      "document": "California Air Resources Board, Mail Out MSC 99-12",
+      "date": "1999-05-26",
+      "locator": "PDF pp.15-16",
+      "use": "P0xxx generic SAE-defined range; P1xxx manufacturer-defined range",
+      "url": "https://ww2.arb.ca.gov/sites/default/files/classic/msprog/obdprog/msc99-12.pdf"
+    },
+    {
+      "document": "SAE J2012_202509",
+      "date": "2025-09-01",
+      "use": "Current standard reference for DTC definitions and manufacturer-specific ranges; no protected table copied",
+      "url": "https://saemobilus.sae.org/standards/j2012_202509-diagnostic-trouble-code-definitions"
+    },
+    {
+      "document": "40 CFR 85.2223 (2023 edition)",
+      "date": "2023-07-01",
+      "locator": "paragraph (b)",
+      "use": "DTC output is an indication; qualified diagnosis is required to positively identify source",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title40-vol22/html/CFR-2023-title40-vol22.htm"
+    }
+  ],
+  "explicit_limitations": [
+    "Market-to-brand mapping is unresolved; do not treat the scope as country-confirmed until VIN/market evidence is checked.",
+    "No ECU part number, transmission, fuel type, fuse location, fuse amperage, connector pin, voltage/resistance test value, or sensor location is supplied by this bulletin.",
+    "The bulletin describes a possible air-cleaner bracket cause for the listed condition; a DTC does not prove that cause or prove a sensor/part is defective.",
+    "P1101 is manufacturer-specific in this seed and its label is limited to the GM bulletin context."
+  ]
+}

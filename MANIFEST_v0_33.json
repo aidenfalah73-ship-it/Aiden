@@ -1,0 +1,22 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.33",
+  "android_version_code": 33,
+  "android_version_name": "0.33.0",
+  "changes": [
+    "Added bounded SQLite offline cache for fuse lookup responses",
+    "Added bounded SQLite offline cache for relay lookup responses",
+    "Exact vehicle and location-aware cache keys",
+    "Offline fallback only for IO failures",
+    "Visible offline freshness warning",
+    "30-day retention and 500-entry limit for component cache"
+  ],
+  "tests": {
+    "android_source_checks": "10/10 passed",
+    "backend_pytest": "65 passed",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

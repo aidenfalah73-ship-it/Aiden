@@ -1,0 +1,44 @@
+{
+  "evidence_id": "TOYOTA-COROLLA-RM01J1E-CATALOG-SCOPE-2001-2007-V0_1",
+  "status": "catalog_metadata_evidence_pending_vehicle_fitment_review",
+  "document_family": "RM01J1E",
+  "related_diagnostic_dataset": "toyota_corolla_1zzfe_maf_diagnostics_rm821e_v0_1.json",
+  "catalog_entry": {
+    "vehicle": "Toyota Corolla",
+    "chassis_families_listed": ["NZE12#", "ZZE12#", "CE120"],
+    "explicit_chassis_examples": ["NZE120", "NZE121", "ZZE121", "ZZE122"],
+    "engine_codes_listed_in_combined_entry": ["1ZZ-FE", "3ZZ-FE", "1NZ-FE", "2NZ-FE", "2C"],
+    "production_period_start": "2001-10",
+    "production_period_end": "2007-02",
+    "markets_listed": ["GCC", "Australia"],
+    "language": "English",
+    "catalog_region_label": "General"
+  },
+  "source": {
+    "publisher": "Toyota Motor Corporation manual catalogue (catalog metadata reproduced by ToyotaManuals index)",
+    "url": "https://toyotamanuals.gitlab.io/toyotamanuals/",
+    "supporting_source_url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0151.pdf",
+    "source_locator": "Corolla catalogue row for NZE12#/ZZE12#/CE120; RM01J1E; combined engine list and production/market columns",
+    "source_type": "manual_catalogue_metadata_plus_oem_manual_section"
+  },
+  "interpretation_limits": [
+    "The catalogue row groups several chassis families and engine codes; it does not, by itself, prove every listed engine is offered in every listed chassis.",
+    "The catalogue metadata does not identify VIN breakpoints, trim, transmission, ECU calibration, connector revision or exact wiring-harness application.",
+    "The 1ZZ-FE MAF diagnostic values and procedures remain transcribed from RM821E printed pages 05-151 to 05-154 and are not broadened to other engines.",
+    "Do not infer that every Corolla built between the listed dates or sold in every market uses this exact ECU pinout or MAF connector."
+  ],
+  "recommended_applicability_handling": {
+    "candidate_vehicle_family": "Corolla NZE12#/ZZE12#/CE120 manual family",
+    "candidate_period": "2001-10 through 2007-02",
+    "candidate_markets": ["GCC", "Australia"],
+    "engine_match_required": "1ZZ-FE",
+    "vin_and_wiring_diagram_match_required": true,
+    "publication_allowed": false,
+    "review_state": "pending_review"
+  },
+  "confidence": {
+    "catalog_transcription": "medium_high",
+    "exact_engine_to_chassis_mapping": "unverified",
+    "vehicle_level_fitment": "unverified"
+  }
+}

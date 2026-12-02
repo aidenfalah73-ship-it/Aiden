@@ -1,0 +1,24 @@
+AIDEN v0.90 verification results
+Date: 2026-12-01
+Base: v0.89
+
+Backend maintained suite:
+Command: PYTHONPATH=. pytest -q --disable-warnings --maxfail=1
+Result: 155 passed, 3 subtests passed
+
+Focused Android release/build/checksum suite:
+Command: PYTHONPATH=. pytest -q test_android_release_version_v090.py test_android_release_version_v089.py test_android_release_version_v088.py test_android_build_pipeline_v087.py
+Result: 12 passed
+
+Additional checks:
+- python -m compileall -q backend/app backend/tests: PASS
+- GitHub Actions workflow YAML parse: PASS
+- APK checksum generation step is ordered after assembleDebug: PASS
+- APK and SHA-256 sidecar are both included in the artifact upload path: PASS
+
+Not performed:
+- Gradle assembleDebug: NOT RUN — Gradle and Android SDK are not configured in this environment.
+- GitHub Actions execution: NOT RUN — repository is not connected/pushed from this session.
+- APK artifact / checksum of a built APK: NOT AVAILABLE.
+- Emulator or physical Android device test: NOT RUN.
+- Backend production deployment: NOT RUN.

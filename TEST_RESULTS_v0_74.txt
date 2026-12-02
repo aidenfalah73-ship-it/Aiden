@@ -1,0 +1,27 @@
+AIDEN v0.74 verification — 2026-11-30
+
+Focused v0.74 MAF diagnostic tests:
+8 passed
+
+Selected prior catalog / provenance regression tests:
+20 passed
+
+Backend suite (pytest.ini default testpaths=backend/tests):
+108 passed, 3 subtests passed
+
+Readiness audit:
+7 datasets checked
+0 publish-ready datasets
+New MAF dataset: 9 records, 9 pending_review, publish_ready=false
+Automatic approval: false
+Technical values modified by audit: false
+
+Python compileall:
+PASS
+
+Release archive:
+ZIP integrity test: PASS
+SHA-256 sidecar generated for the final archive.
+
+Execution boundaries:
+No APK built. No live backend deployed. No OpenAI API connection made.

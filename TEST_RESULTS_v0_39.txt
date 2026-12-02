@@ -1,0 +1,10 @@
+AIDEN v0.39.0
+Change: component/sensor lookup now exposes expanded source provenance (source type, document number, revision, publication date, accessed_at) for both fitments and published test procedures; Android parses and carries these fields.
+Regression coverage: approved component/test provenance returned; pending fitments and their tests hidden; unknown vehicle returns no data; authentication required.
+Backend pytest: 69 passed.
+Focused cache/config/vehicle regression pytest: 8 passed.
+Android component source checks: 14/14 passed.
+Android wiring source checks: 13/13 passed.
+Backend compileall: passed.
+Android Gradle/Kotlin build: NOT RUN (Android SDK/build environment unavailable).
+APK generated: NO. Device test: NOT RUN.

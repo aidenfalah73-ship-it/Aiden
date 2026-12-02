@@ -1,0 +1,22 @@
+{
+  "contract_version": "0.62",
+  "purpose": "Apply authenticated server withdrawal feed events to the Android offline cache.",
+  "event_fields": {
+    "event_id": "non-empty stable string, unique for the lifetime of the feed",
+    "cursor": "positive integer, globally contiguous and strictly increasing"
+  },
+  "response": {
+    "events": "array of events ordered by cursor ascending",
+    "next_cursor": "integer equal to the final event cursor; unchanged when no events are returned"
+  },
+  "client_rules": [
+    "Only accept a contiguous event sequence beginning at the locally stored cursor plus one.",
+    "Reject malformed, duplicate, out-of-order, or gapped batches without changing cache contents or cursor.",
+    "Apply accepted events and advance the cursor in one SQLite transaction.",
+    "On any newly received withdrawal event, clear both offline cache tables conservatively.",
+    "A replay whose next_cursor is not greater than the stored cursor is a no-op.",
+    "The client must obtain this feed over the configured authenticated HTTPS API before presenting online lookup results."
+  ],
+  "scope_limit": "v0.62 implements persistent client-side cursor validation and atomic cache invalidation. The live FastAPI withdrawal feed, admin source-withdrawal workflow, and automatic polling from lookup APIs are not implemented in this release.",
+  "technical_data_policy": "This contract contains no vehicle-specific technical values and does not approve or modify automotive repair data."
+}

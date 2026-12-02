@@ -1,0 +1,135 @@
+{
+  "audit_version": "0.67",
+  "mode": "read_only",
+  "technical_values_modified": false,
+  "automatic_approval_performed": false,
+  "datasets_checked": 3,
+  "publish_ready_datasets": 0,
+  "datasets": [
+    {
+      "file": "gm_18_na_118_seed_v0_5.json",
+      "dataset_version": "0.5.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181671-9999.pdf",
+      "record_counts": {
+        "dtcs": 5,
+        "fitment_links": 35,
+        "procedures": 3
+      },
+      "total_records": 43,
+      "review_state_counts": {
+        "explicit": 43,
+        "pending": 43,
+        "approved_or_published": 0,
+        "missing": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "43 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_prius_2007_usa_fuses_v0_8.json",
+      "dataset_version": "0.8.0",
+      "declared_state": "pending_review",
+      "source_url": "https://techinfo.toyota.com/t3Portal/document/om-s/OM47568U/pdf/OM47568U.pdf",
+      "record_counts": {
+        "fuse_boxes": 4,
+        "fuse_positions": 52
+      },
+      "total_records": 56,
+      "review_state_counts": {
+        "explicit": 56,
+        "pending": 56,
+        "approved_or_published": 0,
+        "missing": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "56 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_tsb_0009_23_corolla_v0_6.json",
+      "dataset_version": "0.6.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235216-9999.pdf",
+      "record_counts": {
+        "dtcs": 3,
+        "fitments": 9,
+        "procedures": 4
+      },
+      "total_records": 16,
+      "review_state_counts": {
+        "explicit": 13,
+        "pending": 13,
+        "approved_or_published": 0,
+        "missing": 3
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": false
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "blocker",
+          "code": "REVIEW_STATE_MISSING",
+          "detail": "dtcs[0] 沒有明確 review_state"
+        },
+        {
+          "severity": "blocker",
+          "code": "REVIEW_STATE_MISSING",
+          "detail": "dtcs[1] 沒有明確 review_state"
+        },
+        {
+          "severity": "blocker",
+          "code": "REVIEW_STATE_MISSING",
+          "detail": "dtcs[2] 沒有明確 review_state"
+        },
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "13 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    }
+  ]
+}

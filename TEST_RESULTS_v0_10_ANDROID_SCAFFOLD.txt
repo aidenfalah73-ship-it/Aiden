@@ -1,0 +1,15 @@
+AIDEN v0.10 Android scaffold validation
+Date: 2026-11-18
+
+Android source/configuration static checks: 12/12 PASS
+- Gradle app module, manifest, Compose UI, Auth API client, Keystore token vault
+- HTTPS enforced, cleartext disabled, Android backup disabled
+- Login/register routes match backend OpenAPI contract
+
+Backend regression: 21/21 PASS
+Migration 007 regression: 3/3 PASS
+
+Build status: NOT BUILT.
+Reason: Android SDK and Gradle executable/wrapper are unavailable in this environment.
+Runtime status: NOT DEVICE-TESTED.
+Blockers before live sign-in: deploy backend with valid TLS and replace placeholder API_BASE_URL.

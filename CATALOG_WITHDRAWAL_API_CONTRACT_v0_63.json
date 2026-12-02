@@ -1,0 +1,51 @@
+{
+  "contract_version": "0.63",
+  "purpose": "Expose audited source-withdrawal events to authenticated AIDEN clients and stop serving records backed by withdrawn sources.",
+  "admin_withdrawal": {
+    "method": "POST",
+    "path": "/v1/admin/sources/{source_id}/withdraw",
+    "authorization": "Bearer access token; role=admin",
+    "request": {
+      "reason": "string, trimmed length 8..1000"
+    },
+    "success": {
+      "status": "withdrawn|already_withdrawn",
+      "source_id": "positive integer",
+      "event_id": "stable UUID string",
+      "cursor": "positive globally increasing integer",
+      "new_event_created": "boolean"
+    },
+    "atomicity": "Source state change, append-only event insertion, and auth audit event are committed in one SQLite transaction.",
+    "idempotency": "A repeated request for the same source returns its existing event and does not allocate a new cursor."
+  },
+  "feed": {
+    "method": "GET",
+    "path": "/v1/catalog/withdrawals",
+    "authorization": "Bearer access token; any active authenticated role",
+    "query": {
+      "after_cursor": "integer >= 0, default 0",
+      "limit": "integer 1..200, default 100"
+    },
+    "response": {
+      "events": "ascending array; each item includes event_id, cursor, source_id, created_at",
+      "next_cursor": "last returned event cursor; unchanged from after_cursor when events is empty",
+      "server_cursor": "current maximum event cursor",
+      "has_more": "boolean indicating whether a later page exists"
+    },
+    "future_cursor": "HTTP 409 when after_cursor is greater than server_cursor; client must use an explicit cache resynchronization flow rather than silently advancing."
+  },
+  "publication_rules": [
+    "Withdrawn source documents are excluded from published DTC, DTC fitment, fuse, relay, component fitment/test, and connector pinout views.",
+    "A withdrawn vehicle-configuration source blocks that configuration from vehicle options and resolution.",
+    "A withdrawn ECU source blocks that ECU from selection and ECU-specific publication.",
+    "Legacy source documents default to active during migration; no existing source is automatically withdrawn.",
+    "Withdrawal events are append-only and a source can have only one withdrawal event."
+  ],
+  "client_compatibility": {
+    "android_cache_schema": 4,
+    "event_fields_required_by_v0_62_client": ["event_id", "cursor"],
+    "automatic_polling": false,
+    "cursor_ahead_recovery": "not implemented"
+  },
+  "technical_data_policy": "This contract changes publication eligibility only. It adds or modifies no vehicle-specific technical values and does not approve technical records."
+}

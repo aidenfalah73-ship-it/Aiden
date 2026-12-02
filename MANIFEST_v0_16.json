@@ -1,0 +1,27 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.16.0",
+  "release_date": "2026-11-19",
+  "backend_version": "0.7.0",
+  "focus": "Vehicle-specific DTC lookup UI and approved diagnostic-step responses",
+  "changes": [
+    "Android DTC lookup screen connected to POST /v1/dtc/lookup",
+    "Code input validation and exact vehicle payload",
+    "Display code definition, confidence, fitment source, symptoms and enable conditions",
+    "Display only approved diagnostic steps and their source metadata",
+    "Backend DTC response includes fitment metadata and approved steps",
+    "Explicit states for ECU-required and no-approved-fitment responses"
+  ],
+  "validation": {
+    "backend_tests": "34 passed",
+    "android_dtc_static_checks": "9/9 passed",
+    "android_vehicle_selector_static_checks": "9/9 passed",
+    "python_compile": "passed",
+    "openapi": "regenerated, FastAPI 0.7.0"
+  },
+  "limitations": [
+    "Reference database currently has 0 approved DTC definitions, 7 pending DTC definitions, 44 pending fitments and 0 diagnostic steps",
+    "Vehicle configuration records require source-based review and approval before consumer DTC lookups can return published data",
+    "No APK build or physical device test: Gradle and Android SDK unavailable"
+  ]
+}

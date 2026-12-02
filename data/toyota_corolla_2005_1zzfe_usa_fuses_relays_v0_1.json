@@ -1,0 +1,123 @@
+{
+  "dataset_version": "0.1.0-draft",
+  "dataset_status": "pending_review_not_published",
+  "dataset_type": "fuse_and_relay_reference",
+  "source": {
+    "publisher": "Toyota Motor Corporation",
+    "owner_manual": {
+      "document_title": "2005 Corolla Owner's Manual",
+      "document_number": "OM12891U",
+      "production_scope": "2005 Corolla from September 2004 production",
+      "url": "https://assets.sia.toyota.com/publications/en/om-s/OM12891U/pdf/OM12891U.pdf",
+      "source_locators": [
+        "printed pp. 286-287; fuse list on printed p. 287"
+      ]
+    },
+    "repair_manual": {
+      "document_title": "Corolla Repair Manual (RM821E) — Diagnostics EFI System (1ZZ-FE)",
+      "document_number": "RM821E",
+      "url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0151.pdf",
+      "source_locators": [
+        "printed p. 05-152, wiring diagram A50419"
+      ]
+    }
+  },
+  "vehicle_scope": {
+    "make": "Toyota",
+    "model": "Corolla",
+    "model_year": 2005,
+    "engine_code": "1ZZ-FE",
+    "market": "USA",
+    "production_scope": "from September 2004 production, as stated in OM12891U",
+    "body_style": "not established by these fuse-list pages",
+    "steering_position": "not established by these fuse-list pages",
+    "scope_warning": "Do not apply fuse ratings or positions to non-USA-market vehicles or other production dates without matching VIN, fuse-box cover and market-specific documentation.",
+    "review_state": "pending_review",
+    "source_locator": "OM12891U cover/foreword and printed pp. 286-287"
+  },
+  "fuse_boxes": [
+    {
+      "box_id": "COROLLA-2005-USA-1ZZFE-INSTRUMENT-PANEL",
+      "location_name": "Instrument panel fuse box",
+      "location_description": "Instrument panel; fuse list on printed page 287.",
+      "market": "USA",
+      "review_state": "pending_review",
+      "source_locator": "OM12891U printed p. 287, heading Instrument panel"
+    },
+    {
+      "box_id": "COROLLA-1ZZFE-ENGINE-ROOM-RB-JB-RM821E",
+      "location_name": "Engine Room R/B and J/B",
+      "location_description": "Engine-room relay/fuse block shown in the 1ZZ-FE EFI wiring diagram.",
+      "market": "not specified by cited repair-manual diagram",
+      "review_state": "pending_review",
+      "source_locator": "RM821E printed p. 05-152, diagram A50419"
+    }
+  ],
+  "fuse_positions": [
+    {
+      "fuse_id": "COROLLA-2005-USA-1ZZFE-IP-EFI",
+      "box_id": "COROLLA-2005-USA-1ZZFE-INSTRUMENT-PANEL",
+      "fuse_number": 13,
+      "label": "EFI",
+      "rating_amp": 20,
+      "function": "Multiport fuel injection / sequential multiport fuel injection system, emission control system, and EFI2 fuse circuit as listed in the owner's manual.",
+      "engine_code_condition": "1ZZ-FE",
+      "review_state": "pending_review",
+      "source_locator": "OM12891U printed p. 287, instrument panel fuse list, item 13"
+    },
+    {
+      "fuse_id": "COROLLA-2005-USA-1ZZFE-IP-EFI2",
+      "box_id": "COROLLA-2005-USA-1ZZFE-INSTRUMENT-PANEL",
+      "fuse_number": 17,
+      "label": "EFI2",
+      "rating_amp": 15,
+      "function": "Multiport fuel injection / sequential multiport fuel injection system and emission control system.",
+      "engine_code_condition": "1ZZ-FE",
+      "review_state": "pending_review",
+      "source_locator": "OM12891U printed p. 287, instrument panel fuse list, item 17"
+    },
+    {
+      "fuse_id": "COROLLA-1ZZFE-ENGINE-ROOM-EFI-RM821E",
+      "box_id": "COROLLA-1ZZFE-ENGINE-ROOM-RB-JB-RM821E",
+      "fuse_number": null,
+      "label": "E.F.I. fuse",
+      "rating_amp": null,
+      "function": "Shown in series with the engine-room EFI feed in RM821E; cited diagram page does not state amperage or a numbered fuse position.",
+      "engine_code_condition": "1ZZ-FE",
+      "review_state": "pending_review",
+      "source_locator": "RM821E printed p. 05-152, diagram A50419, Engine Room R/B and J/B"
+    }
+  ],
+  "relays": [
+    {
+      "relay_id": "COROLLA-1ZZFE-ENGINE-ROOM-EFI-RELAY-RM821E",
+      "label": "E.F.I. Relay",
+      "box_id": "COROLLA-1ZZFE-ENGINE-ROOM-RB-JB-RM821E",
+      "contact_terminals": {
+        "normally_open_contact_diagram_terminals": [
+          5,
+          3
+        ]
+      },
+      "coil_terminals": [
+        1,
+        2
+      ],
+      "wiring_notes": [
+        "Relay coil/control path is represented in the engine-room R/B and J/B diagram.",
+        "Engine ECU connector E7 pin 21 is labelled MREL.",
+        "Ground path is shown through W-B to ground point ED."
+      ],
+      "rating_or_part_number": null,
+      "review_state": "pending_review",
+      "source_locator": "RM821E printed p. 05-152, diagram A50419"
+    }
+  ],
+  "publication_controls": {
+    "automatic_approval": false,
+    "published": false,
+    "requires_human_market_fitment_review": true,
+    "requires_human_fuse_box_location_review": true,
+    "requires_human_relay_pinout_review": true
+  }
+}

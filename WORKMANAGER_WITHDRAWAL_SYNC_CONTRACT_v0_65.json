@@ -1,0 +1,45 @@
+{
+  "version": "0.65.0",
+  "feature": "periodic_catalog_withdrawal_sync",
+  "library": {
+    "artifact": "androidx.work:work-runtime-ktx",
+    "version": "2.12.0",
+    "official_release_notes": "https://developer.android.com/jetpack/androidx/releases/work/"
+  },
+  "schedule": {
+    "unique_name": "aiden_catalog_withdrawal_sync",
+    "worker": "iq.aiden.app.auth.WithdrawalSyncWorker",
+    "repeat_interval_hours": 6,
+    "network_constraint": "CONNECTED",
+    "existing_periodic_work_policy": "KEEP",
+    "backoff_policy": "EXPONENTIAL",
+    "initial_backoff_seconds": 30
+  },
+  "authentication": {
+    "refresh_endpoint": "POST /v1/auth/refresh",
+    "refresh_token_storage": "TokenVault encrypted with Android Keystore AES-GCM",
+    "access_token_storage": "memory only in worker execution",
+    "refresh_rotation": true,
+    "session_lock": "TokenVault.withSessionLock",
+    "invalid_auth_statuses": [401, 403],
+    "invalid_auth_action": "clear vault and cancel unique periodic work"
+  },
+  "sync": {
+    "endpoint": "GET /v1/catalog/withdrawals",
+    "client": "WithdrawalSyncClient",
+    "cursor_store": "DtcOfflineCache.withdrawal_sync_state",
+    "http_409": "client full resynchronization from cursor zero"
+  },
+  "retry_policy": {
+    "retry": ["network_io", 408, 429, "5xx"],
+    "permanent_failure": ["invalid_api_configuration", "other_4xx"]
+  },
+  "known_risk": "Backend refresh-token rotation is not idempotent. A process/network failure after server rotation but before persisting the returned token may cause old-token replay detection and session revocation.",
+  "release_limits": [
+    "No Gradle build or APK generated",
+    "No physical Android device test",
+    "No live HTTPS backend deployment test",
+    "WorkManager timing is inexact and subject to OS constraints"
+  ],
+  "automotive_data_changed": false
+}

@@ -1,0 +1,9 @@
+AIDEN v0.36 validation report
+
+Backend: PYTHONPATH=. pytest -q tests -> 65 passed
+API URL + offline fallback regression tests: 7 passed (test_api_base_url_config.py + test_api_config_validation_v0_36.py)
+Vehicle selector regression tests: 3 passed
+Backend compileall: passed
+
+Not run: Android Gradle build, APK generation, installation on device, live API integration.
+Reason: Android SDK/platform is not configured in the build container and no real HTTPS backend host was supplied.

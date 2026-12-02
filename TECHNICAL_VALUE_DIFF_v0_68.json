@@ -1,0 +1,41 @@
+{
+  "release_version": "0.68",
+  "dataset": "data/toyota_tsb_0009_23_corolla_v0_6.json",
+  "baseline_dataset_version": "0.6.0-draft",
+  "updated_dataset_version": "0.6.1-draft",
+  "changed_paths": [
+    "dataset_version",
+    "dtcs[0].review_state",
+    "dtcs[0].source_locator",
+    "dtcs[1].review_state",
+    "dtcs[1].source_locator",
+    "dtcs[2].review_state",
+    "dtcs[2].source_locator",
+    "fitments[0].source_locator",
+    "fitments[1].source_locator",
+    "fitments[2].source_locator",
+    "fitments[3].source_locator",
+    "fitments[4].source_locator",
+    "fitments[5].source_locator",
+    "fitments[6].source_locator",
+    "fitments[7].source_locator",
+    "fitments[8].source_locator",
+    "source_gaps",
+    "vehicle_scopes[0].source_locator",
+    "vehicle_scopes[1].source_locator",
+    "vehicle_scopes[2].source_locator"
+  ],
+  "allowed_metadata_only_change_paths": [
+    "dataset_version",
+    "dtcs[*].review_state",
+    "dtcs[*].source_locator",
+    "fitments[*].source_locator",
+    "source_gaps",
+    "vehicle_scopes[*].source_locator"
+  ],
+  "unexpected_change_paths": [],
+  "technical_projection_sha256_before": "4981f86c436cc5527e4279de1527d2d6394d6e900ad90e0d4efd989cc82a64ac",
+  "technical_projection_sha256_after": "4981f86c436cc5527e4279de1527d2d6394d6e900ad90e0d4efd989cc82a64ac",
+  "technical_projection_unchanged": true,
+  "technical_values_modified": false
+}

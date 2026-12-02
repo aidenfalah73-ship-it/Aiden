@@ -1,0 +1,39 @@
+AIDEN v0.65 — Test Results
+Date: 2026-11-28
+
+1) Backend suite (pytest.ini configured testpaths):
+   Command: pytest -q
+   Result: 107 passed, 3 subtests passed.
+
+2) v0.65 targeted Android contract tests:
+   Command: pytest -q test_android_withdrawal_workmanager_v0_65.py
+   Result: 6 passed.
+
+3) Withdrawal/cache/API-config regression checks:
+   Command: pytest -q test_android_withdrawal_workmanager_v0_65.py test_android_withdrawal_sync_client_v0_64.py test_android_withdrawal_cache_v0_62.py test_api_base_url_config.py
+   Result: 20 passed.
+
+4) Kotlin isolated compile/type check:
+   Compiled actual files:
+   - android/app/src/main/java/iq/aiden/app/auth/AuthApi.kt
+   - android/app/src/main/java/iq/aiden/app/auth/TokenVault.kt
+   - android/app/src/main/java/iq/aiden/app/auth/WithdrawalSyncScheduler.kt
+   - android/app/src/main/java/iq/aiden/app/auth/WithdrawalSyncWorker.kt
+   with kotlinc and local compile-time stubs for Android Context/Keystore/SharedPreferences,
+   WorkManager, and JSON/client dependencies.
+   Result: compiler exit code 0; output JAR produced.
+   Limitation: this is not a Gradle build and does not validate the actual WorkManager artifact,
+   Android manifest merge, Compose source, DEX, APK, or runtime behavior.
+
+5) Other checks:
+   - Python compileall for backend app/tests: passed.
+   - All project JSON files parsed: passed.
+   - Release manifest: 359 file entries and all sizes/SHA-256 values verified.
+   - ZIP integrity test: passed.
+   - Bundle SHA-256: verified.
+
+6) Not run:
+   - Gradle build: no Gradle executable or wrapper in the project/environment.
+   - Android SDK build: ANDROID_HOME/ANDROID_SDK_ROOT not configured.
+   - Physical device/emulator test.
+   - Live Backend/HTTPS test.

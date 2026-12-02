@@ -1,0 +1,18 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.23.0",
+  "release_focus": "authenticated relay lookup foundation",
+  "backend_endpoint": "POST /v1/relays/lookup",
+  "android_client": "android/app/src/main/java/iq/aiden/app/auth/RelayApi.kt",
+  "tests": {
+    "backend": "56 passed",
+    "android_static": "8/8 passed",
+    "python_compile": "passed"
+  },
+  "limitations": [
+    "Relay screen is not yet connected to MainActivity",
+    "No Gradle/Kotlin compilation or APK build/install",
+    "No physical-device or live HTTPS deployment test",
+    "Test relay fixture is synthetic; no OEM repair data added"
+  ]
+}

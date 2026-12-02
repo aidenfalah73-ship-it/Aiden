@@ -1,0 +1,13 @@
+AIDEN v0.30 validation
+======================
+Backend regression suite: 65 passed
+Includes 3 new DTC catalog tests: authentication, malformed code, unknown code safe response.
+Python bytecode compilation: passed
+
+Not performed:
+- Gradle/Kotlin build or APK build
+- Android installation or physical-device test
+- Live HTTPS deployment/integration
+- New OEM DTC data ingestion or human source validation
+
+Safety: catalog endpoint returns approved definitions only and explicitly does not claim vehicle applicability.

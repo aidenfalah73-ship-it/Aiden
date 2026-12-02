@@ -1,0 +1,29 @@
+AIDEN v0.85 verification
+========================
+Backend pytest: 151 passed, 3 subtests passed
+New DTC-step evidence + migration checks: 5 passed
+Focused assistant + migration test selection: 18 passed
+Python compileall (backend/app and backend/tests): PASS
+OpenAPI regeneration: MATCH (47 paths)
+Full SQLite migration chain (base schema through migration 018): PASS
+PRAGMA foreign_key_check: 0 violations
+
+Evidence-gated DTC diagnostic steps:
+- New allowlisted record type: dtc_diagnostic_steps PASS
+- Migration 018 preserves all previous technical evidence links PASS
+- Individual step filtering by step_id and active direct evidence link PASS
+- Approved unlinked step remains withheld PASS
+- Withdrawn/inactive evidence is excluded by eligible evidence view PASS
+- Admin link endpoint checks approval state, exact make/model/year/engine/market, and exact source PASS
+- Admin link endpoint requires recorded chassis-code and diagram-revision confirmation PASS
+- Duplicate links and unsupported record types are rejected PASS
+- Link creation writes an audit record PASS
+
+No automotive technical values were added or changed.
+Synthetic fixture content is test-only and is not publishable automotive guidance.
+
+Not performed:
+- APK or full Android Gradle build
+- Production deployment or production database migration
+- Live OpenAI integration
+- Windows 7 or physical Android device test

@@ -1,0 +1,30 @@
+{
+  "version": "0.72",
+  "files": [
+    {
+      "path": "catalog_readiness_audit_v0_72.py",
+      "bytes": 8234,
+      "sha256": "c4e2370a6dc1ba3bd534b542f28532baa593072a708a83abfd46c1152259b465"
+    },
+    {
+      "path": "test_catalog_nested_provenance_v0_72.py",
+      "bytes": 1480,
+      "sha256": "ba503b8957a2c39e31847f5e1b3ce4fa4127239493a205add52866d96d22dd6f"
+    },
+    {
+      "path": "DATA_READINESS_AUDIT_v0_72.json",
+      "bytes": 14429,
+      "sha256": "5e065dbb79adc0c97ebda1abcb49d180ee422dfe9c8f82054cd2d1f970a90d9f"
+    },
+    {
+      "path": "ACTUAL_WORK_v0_72_AR.md",
+      "bytes": 1634,
+      "sha256": "d4bd71db277038282938cfd05bf7cdeea18911883e9c945071d1e545beefc51b"
+    },
+    {
+      "path": "README_v0_72_AR.md",
+      "bytes": 525,
+      "sha256": "cd1110316a4fab2ae122467d5c86dc88c851219d70b1f972aeced2a51a8e73e4"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+AIDEN v0.24 validation
+======================
+Backend regression suite: 56 passed
+Android fuse/relay static integration checks: 11/11 passed
+Python bytecode compilation: passed
+
+Not performed:
+- Gradle/Kotlin compilation
+- APK build/install
+- Physical Android device testing
+- Live HTTPS integration test
+- Human validation of vehicle-specific OEM fuse/relay data
+
+Data policy:
+Only records published by the backend approved-data views are returned.
+This release adds Android integration; it does not add verified vehicle-specific fuse data.

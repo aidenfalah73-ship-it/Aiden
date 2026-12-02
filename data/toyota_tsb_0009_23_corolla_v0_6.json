@@ -1,0 +1,226 @@
+{
+  "dataset_version": "0.6.1-draft",
+  "dataset_status": "pending_review_not_published",
+  "bulletin": {
+    "number": "T-SB-0009-23",
+    "date": "2023-02-09",
+    "title_ar": "فحص فقدان ضغط الوقود في تطبيقات Toyota المحددة",
+    "market": "USA",
+    "source_url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235216-9999.pdf",
+    "source_locators": [
+      "PDF p.1: applicability",
+      "PDF p.3: DTC and symptom description",
+      "PDF pp.5-6: required tools and fuel-pressure inspection",
+      "PDF pp.8-11: decision and repair/final confirmation"
+    ],
+    "review_state": "pending_review",
+    "confidence": "high"
+  },
+  "vehicle_scopes": [
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "model_year": 2018,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "vds": "BURHE",
+      "drive_type": "FWD",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "model_year": 2019,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "vds": "BURHE",
+      "drive_type": "FWD",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD"
+    },
+    {
+      "make": "Toyota",
+      "model": "Corolla",
+      "model_year": 2020,
+      "engine_code": "M20",
+      "market": "USA",
+      "vds": "B4RBE, M4RCE, P4RCE, S4RCE, T4RCE",
+      "drive_type": "2WD",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS B4RBE/M4RCE/P4RCE/S4RCE/T4RCE, Engine M20, Drive 2WD"
+    }
+  ],
+  "dtcs": [
+    {
+      "code": "P0171",
+      "scope": "generic",
+      "title_ar": "نظام ضبط الوقود يشير إلى خليط فقير في البنك الأول",
+      "note": "الوصف من سياق Toyota bulletin؛ لا يثبت تلف المضخة.",
+      "source_locator": "PDF p.3, Introduction, Diagnostic Trouble Codes list",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P0174",
+      "scope": "generic",
+      "title_ar": "نظام ضبط الوقود يشير إلى خليط فقير في البنك الثاني",
+      "note": "لا يثبت تلف المضخة.",
+      "source_locator": "PDF p.3, Introduction, Diagnostic Trouble Codes list",
+      "review_state": "pending_review"
+    },
+    {
+      "code": "P0087",
+      "scope": "generic",
+      "title_ar": "ضغط سكة الوقود أو النظام منخفض",
+      "note": "يجب قياس الضغط ومقارنته بمواصفة دليل الإصلاح المطابق.",
+      "source_locator": "PDF p.3, Introduction, Diagnostic Trouble Codes list",
+      "review_state": "pending_review"
+    }
+  ],
+  "fitments": [
+    {
+      "model_year": 2018,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0171",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2018,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0174",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2018,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0087",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2019,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0171",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2019,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0174",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2019,
+      "engine_code": "2ZR",
+      "market": "USA",
+      "dtc": "P0087",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS BURHE, Engine 2ZR, Drive FWD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2020,
+      "engine_code": "M20",
+      "market": "USA",
+      "dtc": "P0171",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS B4RBE/M4RCE/P4RCE/S4RCE/T4RCE, Engine M20, Drive 2WD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2020,
+      "engine_code": "M20",
+      "market": "USA",
+      "dtc": "P0174",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS B4RBE/M4RCE/P4RCE/S4RCE/T4RCE, Engine M20, Drive 2WD; PDF p.3, Introduction, DTC list"
+    },
+    {
+      "model_year": 2020,
+      "engine_code": "M20",
+      "market": "USA",
+      "dtc": "P0087",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.1, Applicability: Corolla, VDS B4RBE/M4RCE/P4RCE/S4RCE/T4RCE, Engine M20, Drive 2WD; PDF p.3, Introduction, DTC list"
+    }
+  ],
+  "procedures": [
+    {
+      "step_order": 1,
+      "branch": "confirm_condition",
+      "procedure_ar": "تحقق من وجود صعوبة تشغيل و/أو واحد أو أكثر من الأكواد P0171 أو P0174 أو P0087. إذا لم توجد الحالة أو الأكواد المذكورة، فالنشرة لا تنطبق وانتقل إلى دليل الإصلاح المناسب.",
+      "expected_result_ar": "تأكيد وجود شرط النشرة قبل تنفيذ أي إجراء لاحق.",
+      "source_locator": "PDF p.6, Repair Procedure step 1",
+      "safety_note_ar": "لا تبدأ استبدال المضخة من قراءة الكود وحدها.",
+      "review_state": "pending_review"
+    },
+    {
+      "step_order": 2,
+      "branch": "measure_fuel_pressure",
+      "procedure_ar": "قِس ضغط الوقود بمقياس يدوي، وبالرجوع إلى دليل إصلاح Toyota المطابق لسنة Corolla ورمز المحرك. النشرة تحيل إلى مواصفة الدليل ولا تعطي قيمة ضغط رقمية عامة.",
+      "expected_result_ar": "مقارنة القياس الفعلي بمواصفة دليل الإصلاح الصحيح لنفس المحرك والسنة.",
+      "source_locator": "PDF pp.5-6, Required Tools and Repair Procedure step 2",
+      "safety_note_ar": "اتبع إجراءات السلامة وتخفيف ضغط نظام الوقود الواردة في دليل الإصلاح؛ النشرة لا تستبدل الدليل.",
+      "review_state": "pending_review"
+    },
+    {
+      "step_order": 3,
+      "branch": "pressure_within_spec",
+      "procedure_ar": "إذا كان ضغط الوقود ضمن حدود المواصفة في دليل الإصلاح، فالنشرة لا تنطبق؛ تابع التشخيص باستخدام دليل الإصلاح الخاص بالمركبة.",
+      "expected_result_ar": "عدم استبدال المضخة استناداً إلى هذه النشرة عندما يكون الضغط ضمن المواصفة.",
+      "source_locator": "PDF p.8, fuel-pressure decision branch",
+      "safety_note_ar": "لا تستخدم قيمة ضغط من موديل أو محرك آخر.",
+      "review_state": "pending_review"
+    },
+    {
+      "step_order": 4,
+      "branch": "pressure_out_of_spec",
+      "procedure_ar": "إذا كان ضغط الوقود خارج المواصفة المحددة في دليل الإصلاح، نفّذ إجراء استبدال مضخة الوقود الخاص بالموديل والمحرك، ثم امسح جميع أكواد الأعطال وتأكد من زوال الحالة.",
+      "expected_result_ar": "بعد الإصلاح: لا تعود الحالة، وتُراجع الأكواد مجدداً وفق إجراء Toyota.",
+      "source_locator": "PDF pp.8-11, fuel-pump replacement and final confirmation",
+      "safety_note_ar": "استبدال المضخة مشروط بنتيجة قياس الضغط خارج المواصفة؛ لا تعمم الإجراء على كل ظهور للكود.",
+      "review_state": "pending_review"
+    }
+  ],
+  "limitations": [
+    "النشرة خاصة بسوق USA؛ لا تؤكد انطباقها على Corolla سوق العراق.",
+    "النشرة لا تقدم قيمة ضغط وقود رقمية عامة؛ يجب الرجوع إلى دليل الإصلاح المطابق للسنة والمحرك.",
+    "لا توجد أرقام فيوزات أو أمبيرات أو أطراف توصيل أو قيم جهد/مقاومة في هذه الحزمة.",
+    "استبدال مضخة الوقود مشروط بقياس ضغط خارج مواصفة دليل الإصلاح، وليس بمجرد وجود DTC.",
+    "لم نستورد موديلات Toyota الأخرى المذكورة في النشرة ضمن هذه الدفعة."
+  ],
+  "source_gaps": [
+    {
+      "id": "COROLLA_FUEL_PRESSURE_INSPECTION_MANUAL_NOT_LISTED",
+      "severity": "manual_lookup_required",
+      "applies_to": [
+        {
+          "model_year": 2018,
+          "engine_code": "2ZR",
+          "market": "USA"
+        },
+        {
+          "model_year": 2019,
+          "engine_code": "2ZR",
+          "market": "USA"
+        },
+        {
+          "model_year": 2020,
+          "engine_code": "M20",
+          "market": "USA"
+        }
+      ],
+      "source_locator": "PDF p.6, Repair Procedure step 2, applicable model/model-year Repair Manual list",
+      "description_ar": "قائمة مراجع فحص ضغط الوقود في صفحة 6 تسرد 2019/2020 Corolla Hatchback بمحرك M20-FKS، ولا تسرد عنوان فحص ضغط مقابل تكوينات Corolla الواردة في هذه المجموعة (2018/2019 2ZR و2020 M20).",
+      "required_action_ar": "قبل تنفيذ قياس الضغط، استخرج إجراء Toyota TIS المطابق لرقم VIN وسنة الصنع والمحرك. لا تعمم مرجع Hatchback على Corolla غير Hatchback دون تحقق مستقل.",
+      "review_state": "pending_review"
+    }
+  ]
+}

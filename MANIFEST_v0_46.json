@@ -1,0 +1,19 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.46",
+  "backend_version": "0.14.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Serialize administrative correction proposal reviews using an early SQLite write transaction",
+    "Add concurrent approval regression coverage proving a proposal is applied and audited only once",
+    "No unverified automotive technical facts were added"
+  ],
+  "tests": {
+    "backend_pytest": "77 passed",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

@@ -1,0 +1,2 @@
+PASS: v0.5 migration; 7 vehicle scopes; 5 DTCs; 35 fitments; 3 procedures; idempotency; no unreviewed publication; FK integrity; reviewer gate; immutability; audit log.
+COUNTS: {'service_bulletins': 1, 'service_bulletin_vehicle_scopes': 7, 'service_bulletin_dtc_links': 35, 'service_bulletin_procedures': 3, 'dtc_catalog': 5, 'dtc_fitments': 35} evidence_rows= 59

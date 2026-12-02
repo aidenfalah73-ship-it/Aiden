@@ -1,0 +1,22 @@
+AIDEN v0.13 validation
+Date: 2026-11-19
+
+Backend regression suite: 27/27 passed
+Android vehicle-selector static integration checks: 9/9 passed
+
+Validated statically:
+- GET /v1/vehicle/options client call
+- POST /v1/vehicle/resolve client call
+- Bearer access-token header
+- server-backed cascading selectors
+- only status=resolved unlocks vehicle confirmation
+- ambiguous result rejected
+- trim required when multiple choices exist
+- login access token is available to in-memory session state
+- no OpenAI API key string/configuration embedded in Android client source
+
+Not validated:
+- Android Gradle compilation (no Gradle executable/wrapper or Android SDK configured in this environment)
+- APK build, installation, and runtime on a physical device
+- live API connection (API_BASE_URL remains https://api.example.invalid)
+- live refresh-token renewal for API access token expiry

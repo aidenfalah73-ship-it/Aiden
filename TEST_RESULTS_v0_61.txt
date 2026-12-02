@@ -1,0 +1,40 @@
+AIDEN v0.61 verification — 2026-11-26
+
+Backend regression:
+  python -m pytest -q
+  Result: 97 passed, 3 subtests passed
+
+Focused repair-case / workflow / API / report / migration integration:
+  Result: 46 passed
+
+Targeted migration-chain / SQLite integrity rerun:
+  Result: 17 passed (overlaps with the focused suite; not additive)
+
+Component/sensor + wiring offline-cache static integration:
+  python test_android_component_wiring_offline_cache_v0_61.py
+  Result: 19/19 passed
+
+Selected ECU propagation through dashboard, DTC, sensors, and wiring:
+  python test_android_ecu_context_v0_61.py
+  Result: 14/14 passed
+
+Current ECU-selection source/manifest regression:
+  python test_android_ecu_selection_current_v0_61.py
+  Result: 9/9 passed
+
+Python compileall (backend/app and backend/tests): passed
+FastAPI OpenAPI generation: passed; 37 paths; required component, wiring, fuse, relay, DTC, and repair-report routes present
+
+Release archive integrity: ZIP testzip passed; SHA-256 checksum verified.
+
+Kotlin source syntax/type check:
+  kotlinc compiled DtcOfflineCache.kt, DtcApi.kt, ComponentApi.kt, and WiringApi.kt against minimal local stubs for Android Context/SQLite and org.json.
+  Result: compiler exit 0; no syntax/type errors in these four files.
+  Scope limitation: not an Android SDK/Gradle build; MainActivity/Compose and Android SQLite runtime were not compiled/exercised.
+
+Not performed:
+  Android Gradle build / APK generation: NOT RUN (no Gradle executable or wrapper; ANDROID_HOME unset)
+  Physical Android device/emulator test: NOT RUN
+  Backend deployment / HTTPS endpoint configuration: NOT RUN
+  Production database migrations: NOT RUN (v0.60/v0.61 add no server schema changes)
+  Live automotive-data validation / human source approval: NOT performed by this run

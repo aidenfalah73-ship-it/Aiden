@@ -1,0 +1,268 @@
+{
+  "release": "AIDEN v0.9",
+  "created_date": "2026-11-18",
+  "scope": "Authentication backend, account roles, rotating sessions, Toyota reference database v0.8 retained",
+  "file_count": 52,
+  "files": [
+    {
+      "path": "AI_INTEGRATION_v0_3_AR.md",
+      "size_bytes": 9258,
+      "sha256": "af6676e1c1f4810fda439587f451b254620bdcf55b01ed8f22707ce37730755b"
+    },
+    {
+      "path": "ANDROID_AUTH_INTEGRATION_v0_9_AR.md",
+      "size_bytes": 4071,
+      "sha256": "eed1bec49e462a1584787c0b38768816bae0b6a67cf9cf3a2f3fff159248143d"
+    },
+    {
+      "path": "AUTHENTICATION_v0_9_AR.md",
+      "size_bytes": 5090,
+      "sha256": "7504ac704d66963fe60c7bab0e3968f8cf16ceb17375418d09dfc2b55527fc38"
+    },
+    {
+      "path": "BUILD_VALIDATION_v0_5.json",
+      "size_bytes": 927,
+      "sha256": "e4457dc334b1ef6c34ee4877192aaa3c68109ff6c1ede209048ba328c1ccf5b9"
+    },
+    {
+      "path": "BUILD_VALIDATION_v0_6.json",
+      "size_bytes": 763,
+      "sha256": "9a1c3d8f5f690ad9101265fe63392b3ff8bd1ae9b927ab2d5b0797476cf1c573"
+    },
+    {
+      "path": "CONTRIBUTION_POLICY_AR.md",
+      "size_bytes": 1227,
+      "sha256": "05d8a412dbe9aaa1270c9cd850a2ee378977f1fd1ae6338ce5ed003a563eb405"
+    },
+    {
+      "path": "COPYRIGHT.txt",
+      "size_bytes": 147,
+      "sha256": "8b60987d03fea3112b9b518e92cdb8e56b542ce7655a5e4a351cafad0cf10317"
+    },
+    {
+      "path": "LICENSE_AR.md",
+      "size_bytes": 5104,
+      "sha256": "9b040be93280640e3bb4f11e861f526ede9441a00b71fb853f6fc70ec587a453"
+    },
+    {
+      "path": "MANIFEST_v0_8.json",
+      "size_bytes": 7040,
+      "sha256": "4a788616c0b6444914692c81165ed9cb5e0d9e7d194de2e044b988c0c3f4f419"
+    },
+    {
+      "path": "README_AR.md",
+      "size_bytes": 2586,
+      "sha256": "ced59f0cc48d08b1a7bc8132692f820fc1be86d7090de9fc486c42f8ea961309"
+    },
+    {
+      "path": "README_v0_5_AR.md",
+      "size_bytes": 3067,
+      "sha256": "e5c2585547dd69196899ea98a0b01c875fd650fce14024ab43934c5c03741866"
+    },
+    {
+      "path": "README_v0_6_AR.md",
+      "size_bytes": 2203,
+      "sha256": "aa92d1fb8210d8d61f3b25fda1ba5216ae3514d13d39303a82be5f97555d4670"
+    },
+    {
+      "path": "README_v0_7_AR.md",
+      "size_bytes": 1935,
+      "sha256": "d7a7e2d0bd52d5499f326cfa6a97a232e379003b77835792b9a3264849be1c8e"
+    },
+    {
+      "path": "README_v0_8_AR.md",
+      "size_bytes": 3838,
+      "sha256": "10334139ceb64861e96c48371db1cf578bfe2f0b8858975c22b7a72ef6afbaa8"
+    },
+    {
+      "path": "README_v0_9_AR.md",
+      "size_bytes": 4013,
+      "sha256": "ca13d525fec06042781c7c995afa1d7b0924875c070303be2714cd0179dcffc3"
+    },
+    {
+      "path": "TEST_RESULTS_backend.txt",
+      "size_bytes": 1815,
+      "sha256": "b4544546ad63f93d77d790dd7fb56b17562ce2ca04149a683391b9fd5f2ee95a"
+    },
+    {
+      "path": "TEST_RESULTS_backend_v0_3.txt",
+      "size_bytes": 1815,
+      "sha256": "a12e0e26094d82226056c76afa9757be296347e6125ae3031b69bd84b2bfcebb"
+    },
+    {
+      "path": "TEST_RESULTS_migration_002.txt",
+      "size_bytes": 108,
+      "sha256": "b2e27e2ecdf265d921ab37d3f244c196acd6f88cf26b4d77902262253ecbb540"
+    },
+    {
+      "path": "TEST_RESULTS_regression_v0_8.txt",
+      "size_bytes": 667,
+      "sha256": "a8bca66f068625145e2e2241cba4c69cc25f1e9980294e642551195a4f14310b"
+    },
+    {
+      "path": "TEST_RESULTS_v0_5.txt",
+      "size_bytes": 364,
+      "sha256": "06e2d8a30a3cae0522f5b983c38cfce819fed6c505658f9c4f2de3407b2f2f24"
+    },
+    {
+      "path": "TEST_RESULTS_v0_5_regression.txt",
+      "size_bytes": 364,
+      "sha256": "06e2d8a30a3cae0522f5b983c38cfce819fed6c505658f9c4f2de3407b2f2f24"
+    },
+    {
+      "path": "TEST_RESULTS_v0_6.txt",
+      "size_bytes": 419,
+      "sha256": "ded279b777223fe50dc1eb64484c639d7e36a92f16bdf6b3d30d368f1bfe74ac"
+    },
+    {
+      "path": "TEST_RESULTS_v0_7.txt",
+      "size_bytes": 509,
+      "sha256": "5a7c46dda023f634eb2e0d06976272cae8019f551090776b629ce3fd18ac7a04"
+    },
+    {
+      "path": "TEST_RESULTS_v0_8.txt",
+      "size_bytes": 1384,
+      "sha256": "ba54addd05f4e3dfc6442d2edafa11f529d27abcb92a22c6fe029fc3091f0254"
+    },
+    {
+      "path": "TEST_RESULTS_v0_9_AUTH.txt",
+      "size_bytes": 1798,
+      "sha256": "d7dad166d5ce576fe1d77ef6ad5a871d170928ef2e06d83a158e8e8411f6ab78"
+    },
+    {
+      "path": "aiden_reference_v0_1.sqlite",
+      "size_bytes": 393216,
+      "sha256": "397aaa8566090034ca88fba837b16406c945c59bd149489c434e1bac026a56d9"
+    },
+    {
+      "path": "backend/.env.auth.example",
+      "size_bytes": 750,
+      "sha256": "ec15a3ec6eee8cd2b9fe6f78d6aa3bc6194d75d0d256a9ccf8352903c93ec391"
+    },
+    {
+      "path": "backend/.env.example",
+      "size_bytes": 886,
+      "sha256": "3af3768db4b0236c7455cb66308a3245cb42eaadf4bf46d540cc34d050cf8e86"
+    },
+    {
+      "path": "backend/app/main.py",
+      "size_bytes": 34582,
+      "sha256": "a07f481b9ccfc11506ddbae0459cfd0a2654f29dbe14ab2b804e4b505dfae625"
+    },
+    {
+      "path": "backend/assistant-request.example.json",
+      "size_bytes": 253,
+      "sha256": "c35497e972650047eac2a98c7ff3695013b11787164134fe5c0558e7f8e1ea16"
+    },
+    {
+      "path": "backend/bootstrap_admin.py",
+      "size_bytes": 1348,
+      "sha256": "21f6a5cc025f1d6203147ba52cd959c3fcd208374464a8a4e68117d1ef9a511c"
+    },
+    {
+      "path": "backend/openapi.json",
+      "size_bytes": 27196,
+      "sha256": "18813417de2d15214c2a541d2f1db2d40586aa54619d2a773063900ced9693cf"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "size_bytes": 121,
+      "sha256": "581a986e92303284d9d0a6874b3c966fb0593ffda1006c843f694b4021d81394"
+    },
+    {
+      "path": "backend/tests/test_api.py",
+      "size_bytes": 3259,
+      "sha256": "dc73ef7927264701a0470d730f8c50fe7bc30405618eff4bda5c1f0dcae7dc05"
+    },
+    {
+      "path": "backend/tests/test_assistant.py",
+      "size_bytes": 9754,
+      "sha256": "135f35a25f9a36b5771273af9243771da28965de03f7104851e70b5eb4acc9cc"
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "size_bytes": 7901,
+      "sha256": "d3e01b019e7241c412e4016cc494a0107501dedfe53f5378b1a129f9a9977c24"
+    },
+    {
+      "path": "data/gm_18_na_118_seed_v0_5.json",
+      "size_bytes": 17405,
+      "sha256": "b14da74e760688e3ff3b4b23ba7f42b87bb25a346c10338e0dfa75d7d83ce511"
+    },
+    {
+      "path": "data/toyota_prius_2007_usa_fuses_v0_8.json",
+      "size_bytes": 35682,
+      "sha256": "98e5c6775875bcf6bfd5aa35e07bc1c51a93e9329234e03af8d2b57815d933ee"
+    },
+    {
+      "path": "data/toyota_tsb_0009_23_corolla_v0_6.json",
+      "size_bytes": 7417,
+      "sha256": "8d69f0b3728cbacdf3f6834be4d4f8e88c242269b254f9c8e83c7d4d60fd356b"
+    },
+    {
+      "path": "database_schema_v0_1.sql",
+      "size_bytes": 17744,
+      "sha256": "7905eaee947c5a0e51fc367890416c4e1413db846de4400ca766980d479dc23a"
+    },
+    {
+      "path": "migrations_002_evidence_corrections.sql",
+      "size_bytes": 3980,
+      "sha256": "aa942ef4eaa4b810bd09f9572a8018d6c1f4b47d68499c82c2bda1fecba28e4b"
+    },
+    {
+      "path": "migrations_003_oem_bulletin_seed.sql",
+      "size_bytes": 115224,
+      "sha256": "bbb3e68a33579c5ab6f44da4345fd547cd04552d8bb7763592c182c8731ce72a"
+    },
+    {
+      "path": "migrations_004_toyota_corolla_seed.sql",
+      "size_bytes": 56262,
+      "sha256": "3e17f249320994e612fc882327bcafe2f1e7a7485ef03c4e85a2fe259b850f82"
+    },
+    {
+      "path": "migrations_005_vehicle_identification.sql",
+      "size_bytes": 1570,
+      "sha256": "173053da77ca0881282e5473e692707bd6b22f387f97375af1eb529f60a6a413"
+    },
+    {
+      "path": "migrations_006_toyota_prius_2007_fuses.sql",
+      "size_bytes": 105945,
+      "sha256": "5225ce1993399dc274c1b6bbedeffe0b4a96019a95c3fc5fc2ad6e82449071f8"
+    },
+    {
+      "path": "migrations_007_auth_accounts.sql",
+      "size_bytes": 1961,
+      "sha256": "92b0f2876b80ac9b97d12336828b9233910e507b74cd4c09d516489c70f6b5b2"
+    },
+    {
+      "path": "test_migration_002.py",
+      "size_bytes": 2483,
+      "sha256": "f58ba339474a36eac5d22947d2b7ea59935e2623711342db3be7e76f2b224291"
+    },
+    {
+      "path": "test_migration_003.py",
+      "size_bytes": 4216,
+      "sha256": "078ab00c4b150bf25e3f217d0b2cb20e2e62d771ab2e88ad9f6dc8a55d7ab035"
+    },
+    {
+      "path": "test_migration_004.py",
+      "size_bytes": 4077,
+      "sha256": "1cba446e5e54658df7a841c44cbfe3282680a6826c1267196a89d1f143769186"
+    },
+    {
+      "path": "test_migration_005.py",
+      "size_bytes": 2411,
+      "sha256": "70d8510437fa0626fe300a7e8c4f452db1f820d836854ef61842a29194db8998"
+    },
+    {
+      "path": "test_migration_006.py",
+      "size_bytes": 5652,
+      "sha256": "81e2528ddda0b672b5f9765a6942aeb6fa31c8c5f25c98982c7e688700051f17"
+    },
+    {
+      "path": "test_migration_007.py",
+      "size_bytes": 2735,
+      "sha256": "50dcd08e6c525e4e668ef0ff12163d02747069f003ab84377ebde6b009f3f523"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.30.0",
+  "base": "0.29.0",
+  "feature": "authenticated approved DTC catalog search",
+  "endpoint": "GET /v1/dtc/catalog?code=P0101",
+  "backend_tests": {"passed": 65, "failed": 0},
+  "python_compile": "passed",
+  "apk_built": false,
+  "device_tested": false,
+  "new_vehicle_data_added": false
+}

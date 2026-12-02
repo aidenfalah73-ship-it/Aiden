@@ -1,0 +1,21 @@
+AIDEN v0.46 validation results
+
+Backend regression suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  77 passed
+
+Additional coverage:
+  - Concurrent approval requests for one pending proposal serialize correctly.
+  - Exactly one approval succeeds; the competing review receives HTTP 409.
+  - Technical value is applied once and exactly one change-log row is written.
+
+Python syntax validation:
+  python -m compileall -q backend/app
+  passed
+
+Not run:
+  - Gradle/Kotlin compilation
+  - Android emulator or physical-device test
+  - APK generation
+  - Live HTTPS deployment test
+  - Human validation of automotive technical source applicability

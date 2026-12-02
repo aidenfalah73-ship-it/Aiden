@@ -1,0 +1,38 @@
+AIDEN v0.9 authentication implementation test report
+Date: 2026-11-18
+Environment: Python 3.13, FastAPI TestClient, SQLite temporary test databases
+
+Backend unittest suite:
+- 21 tests passed.
+- 0 failures.
+- 0 errors.
+
+Coverage in this run:
+- Existing protected API behavior and DTC/AI safety regression tests.
+- Registration creates standard_user/pending_approval only.
+- Pending accounts cannot log in.
+- Admin-only account activation.
+- Login returns access and refresh tokens without returning password data.
+- /v1/auth/me returns role and account status.
+- Refresh token rotation invalidates the previous token.
+- Reuse of a revoked refresh token revokes the remaining sessions.
+- Logout invalidates both the selected refresh session and its associated access token.
+- Standard users cannot submit technical correction proposals or invoke admin activation.
+- Suspended accounts are rejected even when they present a previously issued access token.
+- Missing JWT signing secret fails closed with HTTP 503.
+
+Regression scripts:
+- Migration 002: PASS.
+- Migration 003: PASS.
+- Migration 004: PASS.
+- Migration 005: 2/2 PASS.
+- Migration 006: 4/4 PASS.
+- Migration 007: 3/3 migration tests passed (idempotency, role/status constraints, uniqueness).
+- Migration 007: applied to the v0.9 working SQLite copy; foreign_key_check returned 0 violations.
+- Bootstrap administrator script: smoke test passed; second run safely left existing administrator unchanged.
+
+Important scope limits:
+- Tests are local automated tests, not a penetration test.
+- No Android client, production deployment, TLS configuration, email verification,
+  password reset, payment/subscription provider, or APK build/install test was performed.
+- In-memory rate limits require Redis/shared storage for multi-worker production.

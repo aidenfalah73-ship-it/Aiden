@@ -1,0 +1,27 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.13.0",
+  "version_code": 13,
+  "release_date": "2026-11-19",
+  "focus": "Android vehicle selector integration with authenticated backend",
+  "changes": [
+    "Added Android VehicleApi client for GET /v1/vehicle/options and POST /v1/vehicle/resolve",
+    "Added cascading database-backed vehicle selectors",
+    "Require server status=resolved before vehicle confirmation",
+    "Reject ambiguous and missing vehicle matches",
+    "Expose login access token to in-memory Android session; refresh token remains encrypted in Android Keystore",
+    "Added 9 static Android integration checks"
+  ],
+  "validation": {
+    "backend_tests": "27/27 passed",
+    "android_static_checks": "9/9 passed",
+    "gradle_build": "not run: Gradle wrapper/executable and Android SDK unavailable",
+    "apk_installation": "not run",
+    "live_server": "not configured"
+  },
+  "security": {
+    "openai_api_key_in_android": false,
+    "vehicle_api_auth": "Bearer access token over HTTPS",
+    "technical_data_gate": "server vehicle resolve status must be resolved"
+  }
+}

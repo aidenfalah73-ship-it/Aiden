@@ -1,0 +1,40 @@
+{
+  "version": "0.73",
+  "files": [
+    {
+      "path": "data/toyota_corolla_2005_1zzfe_usa_fuses_relays_v0_1.json",
+      "bytes": 4911,
+      "sha256": "adf015f326f9540425f1376f6f73514fb6f36a57a0c5eafe0a16f8a6bc89d61e"
+    },
+    {
+      "path": "catalog_readiness_audit_v0_73.py",
+      "bytes": 8304,
+      "sha256": "898fe9a7feaec66f7ba35a21e649ba22874058d432c278f0bb522a883b579d57"
+    },
+    {
+      "path": "test_corolla_2005_efi_fuses_relays_v0_73.py",
+      "bytes": 1690,
+      "sha256": "e4e2395fbd10a100f04d0af1bcf8b8dbad299127a33b83974236c7a99a0e7bd8"
+    },
+    {
+      "path": "DATA_READINESS_AUDIT_v0_73.json",
+      "bytes": 16019,
+      "sha256": "2c88722d191492d459c05566471e474cf05ff921352a18fa746b0951acb6eb95"
+    },
+    {
+      "path": "TEST_RESULTS_v0_73.txt",
+      "bytes": 1480,
+      "sha256": "cfcd14259ce05b67f2cb87e23fd79c427ecb71003b0ba37d5ad5c5c38981d1ec"
+    },
+    {
+      "path": "ACTUAL_WORK_v0_73_AR.md",
+      "bytes": 2527,
+      "sha256": "1bc59efd1b1e4ea9890a68d018edb23cab22bbedffacdbbadd1f9e62da975b42"
+    },
+    {
+      "path": "README_v0_73_AR.md",
+      "bytes": 561,
+      "sha256": "876b69f3e90d3c982b30a542d5a963d2b4cd16004966ad991df08013b857013f"
+    }
+  ]
+}

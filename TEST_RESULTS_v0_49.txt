@@ -1,0 +1,12 @@
+AIDEN Project – Iraq | v0.49
+
+Backend pytest: 85 passed
+Focused Android correction source checks: 23/23 passed
+Android DTC admin-review source checks: 10/10 passed
+Python compileall: passed
+ZIP integrity: verified after archive creation
+
+Not run: Gradle/Kotlin build, APK generation, emulator/device test.
+Reason: Android SDK and Gradle executable are unavailable in this build environment.
+
+Note: Some legacy source-contract scripts assert old HTTPS/bearer or Android version metadata patterns and fail against current refactored clients. They were not silently counted as passes and were not used as release gates.

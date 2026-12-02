@@ -1,0 +1,29 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.34",
+  "android_version_code": 34,
+  "android_version_name": "0.34.0",
+  "changes": [
+    "Added bounded SQLite offline cache for fuse lookup responses",
+    "Added bounded SQLite offline cache for relay lookup responses",
+    "Exact vehicle and location-aware cache keys",
+    "Offline fallback only for IO failures",
+    "Visible offline freshness warning",
+    "30-day retention and 500-entry limit for component cache",
+    "Centralized Android API endpoint validation across all network clients",
+    "Removed invalid example.invalid default API host",
+    "API host injected only through AIDEN_API_BASE_URL Gradle property and must use HTTPS",
+    "Application fails clearly when no real API host is configured"
+  ],
+  "tests": {
+    "backend_pytest": "65 passed",
+    "api_base_url_config_regression": "3 passed",
+    "release_metadata_regression": "2 passed",
+    "vehicle_selector_regression": "3 passed",
+    "current_android_source_checks": "passed; see TEST_RESULTS_v0_34.txt",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run: Android SDK/platform not configured in build container",
+  "device_test": "not run",
+  "apk_generated": false
+}

@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN",
+  "version": "0.81",
+  "base_version": "0.80",
+  "date": "2026-12-01",
+  "change_type": "fail-closed backend provenance gate helper",
+  "files_added": [
+    "backend/app/provenance_gate.py",
+    "backend/tests/test_provenance_gate_v081.py",
+    "ACTUAL_WORK_v0_81_AR.md",
+    "TEST_RESULTS_v0_81.txt"
+  ],
+  "focused_tests": 10,
+  "focused_tests_passed": 10,
+  "technical_values_changed": false,
+  "technical_records_approved": false,
+  "all_existing_read_endpoints_integrated": false,
+  "apk_built": false,
+  "production_deployed": false,
+  "live_openai_connected": false
+}

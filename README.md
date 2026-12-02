@@ -1,26 +1,21 @@
 # AIDEN Project – Iraq
 
-المشروع معتمد على حزمة المصدر الرئيسية **v0.95** بتاريخ 2026-12-02.
+Arabic-first automotive diagnostics and technical reference project.
 
-## حالة المستودع
-هذا المستودع هو وجهة ربط المشروع مع GitHub Actions. ملفات المصدر الكاملة لم تُرفع بعد؛ لذلك لا يُعلن عن نجاح بناء APK قبل رفع المصدر وتشغيل Workflow فعلياً.
+## Current source baseline
+- Source package: v0.95 (2026-12-02)
+- Android app version: 0.95.0 (versionCode 95)
+- Backend regression suite: 168 passed, 3 subtests passed (local verification)
+- Python compileall: verified in the release package
+- ZIP integrity: verified
 
-## مصدر الإصدار المعتمد
-- الحزمة: `AIDEN_MASTER_ALL_FILES_v0_95.zip`
-- الإصدار الهندسي: `0.95`
-- إصدار Android: `0.95.0` (versionCode 95)
-- SHA-256: `0d37f468f90cd1564bad4b5a2c5e8c51dffd7835fb4c764cd5c363f0a3d788e6`
+## Build and deployment status
+- Android APK: not built; no Gradle wrapper or Android SDK build environment was available during local verification.
+- GitHub Actions remote run: not yet verified.
+- Backend deployment and live-device testing: not performed.
+- Automotive database records and migrations were not changed in v0.95.
 
-## إعادة التحقق المحلي بتاريخ 2026-12-02
-- اختبارات Backend: **168 passed, 3 subtests passed**.
-- Python compileall: **PASS**.
-- تحليل ملفات GitHub Actions YAML: **PASS**.
-- سلامة أرشيف ZIP: **PASS**.
-- بناء APK: **لم يُنفذ**؛ Gradle وAndroid SDK غير متاحين في بيئة الفحص.
-- GitHub Actions عن بُعد، نشر Backend، واختبار جهاز فعلي: **لم تُنفذ**.
+## Evidence policy
+Vehicle-specific technical data must have traceable sources. Unknown or unverified facts must remain explicitly marked as unverified.
 
-## بيانات السيارات
-لم تتغير سجلات بيانات السيارات أو قاعدة البيانات أو ملفات migrations في v0.95.
-
-## سياسة المشروع
-لا تُغيّر قاعدة بيانات المركبات أو مواصفات المشروع دون موافقة صريحة. لا تُعامل أي معلومة فنية غير موثقة على أنها حقيقة مؤكدة.
+Copyright: AIDEN Project – Iraq.

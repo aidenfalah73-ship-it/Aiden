@@ -1,0 +1,7 @@
+AIDEN 0.37 verification
+=======================
+PASS: 8 focused Python regression/config/vehicle-selector tests
+PASS: 65 backend tests (run from backend with PYTHONPATH=.)
+Total: 73 passed across the two test groups
+NOT RUN: Android Gradle/Kotlin compilation (Android SDK/toolchain unavailable in this environment)
+NOT RUN: APK installation/device test

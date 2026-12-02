@@ -1,0 +1,45 @@
+{
+  "dataset_version": "0.1.0-draft",
+  "dataset_status": "pending_review_not_published",
+  "dataset_type": "wiring_circuit_reference",
+  "source": {
+    "publisher": "Toyota",
+    "document_title": "Corolla Repair Manual (RM821E) — Diagnostics EFI System (1ZZ-FE)",
+    "document_number": "RM821E",
+    "source_type": "repair_manual",
+    "url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0151.pdf",
+    "source_locators": ["PDF p. 05-151"],
+    "copyright_note": "AIDEN stores concise connection metadata; consult the original manual for the complete diagram, connector views and vehicle-specific routing."
+  },
+  "vehicle_scope": {
+    "make": "Toyota",
+    "model": "Corolla",
+    "platform_family": "E120 manual collection",
+    "model_year_start": 2001,
+    "model_year_end": 2007,
+    "engine_code": "1ZZ-FE",
+    "market": "not specified by cited page",
+    "body_style": "not specified by cited page",
+    "steering_position": "not specified by cited page",
+    "scope_note": "This record transcribes the 1ZZ-FE EFI wiring diagram on RM821E p.05-151 only. It does not establish fitment to every 2005 Corolla, market, body, ECU calibration or harness revision. Match VIN, engine, ECU and the applicable wiring-diagram supplement before using pin data on a vehicle.",
+    "review_state": "pending_review",
+    "source_locator": "PDF p.05-151 header: DIAGNOSTICS — EFI SYSTEM (1ZZ-FE), wiring diagram reference A50419"
+  },
+  "circuits": [
+    {
+      "circuit_id": "COROLLA-1ZZFE-MAF-RM821E-A50419",
+      "component": "Air Flow Meter (MAF)",
+      "component_connector_pin_count_shown": 3,
+      "connections": [
+        {"component_pin": 3, "wire_color_code": "G", "destination": "Engine ECU", "ecu_connector": "E8", "ecu_pin": 11, "ecu_terminal": "VG", "review_state": "pending_review", "source_locator": "PDF p.05-151, wiring diagram A50419, Air Flow Meter pin 3 to ECU E8-11 (VG)"},
+        {"component_pin": 2, "wire_color_code": "L-W", "destination": "Engine ECU", "ecu_connector": "E8", "ecu_pin": 1, "ecu_terminal": "EVG", "review_state": "pending_review", "source_locator": "PDF p.05-151, wiring diagram A50419, Air Flow Meter pin 2 to ECU E8-1 (EVG)"},
+        {"component_pin": 1, "wire_color_code": "B", "destination": "Engine Room R/B and J/B via junction connector EB1", "junction_connector": "EB1", "junction_pin": 9, "ecu_terminal": null, "review_state": "pending_review", "source_locator": "PDF p.05-151, wiring diagram A50419, Air Flow Meter pin 1 via EB1-9"}
+      ],
+      "wire_color_legend": {"G": "Green", "L-W": "Blue with White stripe", "B": "Black"},
+      "diagnostic_use_note": "Use the connector face views and complete manual procedure to identify terminal orientation. Do not probe or apply external voltage based only on this summarized connection list.",
+      "review_state": "pending_review",
+      "source_locator": "PDF p.05-151, diagram reference A50419"
+    }
+  ],
+  "publication_controls": {"automatic_approval": false, "published": false, "requires_human_fitment_review": true, "requires_human_pinout_review": true}
+}

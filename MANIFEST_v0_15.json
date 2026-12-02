@@ -1,0 +1,19 @@
+{
+  "version": "0.15.0",
+  "previous_version": "0.14.0",
+  "changes": [
+    "Android admin correction review screen",
+    "Admin-only UI visibility",
+    "Review decision reason validation",
+    "Pending proposal listing and approval/rejection API client"
+  ],
+  "validation": {
+    "backend_tests": "33 passed",
+    "android_apk_built": false,
+    "device_tested": false
+  },
+  "known_limits": [
+    "API_BASE_URL remains a placeholder HTTPS host",
+    "Android build and device validation still required"
+  ]
+}

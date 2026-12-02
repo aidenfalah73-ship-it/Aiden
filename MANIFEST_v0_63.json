@@ -1,0 +1,31 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.63",
+  "date": "2026-11-27",
+  "based_on": "AIDEN MASTER ALL FILES v0.62",
+  "changes": [
+    "Added source_state and withdrawal audit metadata to source_documents through Migration 013",
+    "Added append-only catalog_withdrawal_events with a globally increasing cursor",
+    "Added admin-only atomic source withdrawal endpoint",
+    "Added authenticated paginated withdrawal feed endpoint",
+    "Made published DTC, fitment, fuse, relay, component, test, wiring and pinout views exclude withdrawn sources",
+    "Filtered withdrawn vehicle configuration and ECU sources from selection and diagnostic context",
+    "Generated updated FastAPI OpenAPI specification and API contract"
+  ],
+  "tests": {
+    "backend_pytest": "107 passed, 3 subtests passed",
+    "withdrawal_tests": "10 passed",
+    "full_migration_chain_to_013": "passed on temporary SQLite database",
+    "python_compileall": "passed",
+    "selected_current_static_checks": "8 passed",
+    "openapi_paths": 39,
+    "android_gradle_build": false,
+    "apk_generated": false,
+    "physical_device_test": false,
+    "production_migration": false,
+    "backend_deployment": false,
+    "android_automatic_withdrawal_polling": false
+  },
+  "technical_data": "No vehicle-specific technical values were added or modified.",
+  "copyright": "AIDEN Project – Iraq"
+}

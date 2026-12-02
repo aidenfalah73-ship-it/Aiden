@@ -1,0 +1,16 @@
+AIDEN v0.66 — Test Results
+Date: 2026-11-28
+
+1) Backend full suite: 108 passed, 3 subtests passed.
+2) Auth suite: 9 passed.
+3) Android WorkManager/Auth client static + isolated Kotlin compile: 7 passed.
+4) Database schema + migrations 002 through 014: PASS; auth_refresh_recovery table verified.
+5) Python py_compile backend/app and backend/tests: PASS.
+6) OpenAPI snapshot regenerated: PASS.
+
+Not run: full Gradle build/APK, Android SDK build, physical device/emulator,
+live HTTPS deployment, staging migration, live dropped-response test.
+
+Security note: recovery payload is encrypted with AES-256-GCM. Key derivation
+uses AIDEN_JWT_SECRET; rotating that secret invalidates decryptability of cached
+recovery responses. Keep the JWT secret stable during the 24-hour recovery window.

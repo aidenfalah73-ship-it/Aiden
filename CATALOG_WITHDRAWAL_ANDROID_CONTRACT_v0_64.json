@@ -1,0 +1,25 @@
+{
+  "contract_version": "0.64",
+  "client": "Android WithdrawalSyncClient",
+  "endpoint": "GET /v1/catalog/withdrawals",
+  "authentication": "Bearer access token over HTTPS",
+  "pagination": {
+    "page_size": 100,
+    "order": "ascending cursor",
+    "continue_while": "has_more=true",
+    "required_checks": ["next_cursor >= requested_cursor", "server_cursor >= next_cursor", "empty page must not advance cursor"]
+  },
+  "application": {
+    "storage": "DtcOfflineCache schema 4",
+    "transaction": "each contiguous withdrawal page is applied atomically",
+    "invalidated_cache_families": ["DTC", "fuse", "relay", "component", "sensor", "wiring", "connector pinout"],
+    "startup": "synchronize after sign-in and before vehicle options are loaded"
+  },
+  "cursor_conflict_409": {
+    "behavior": "explicit full local invalidation, reset cursor to zero, replay feed from beginning once",
+    "replay_limit": 1,
+    "never": "silently advance the local cursor"
+  },
+  "network_failure": "cursor is not advanced; dashboard displays a warning that offline technical data may be stale",
+  "technical_data_policy": "No vehicle-specific technical values are added, edited, or approved by this change."
+}

@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN",
+  "release": "0.91.0",
+  "version_code": 91,
+  "base_release": "0.90.0",
+  "date": "2026-12-02",
+  "scope": [
+    "Android release metadata alignment",
+    "pre-upload APK and checksum existence checks",
+    "SHA-256 verification before artifact upload"
+  ],
+  "verification": {
+    "backend_tests_passed": 155,
+    "backend_subtests_passed": 3,
+    "focused_android_checks_passed": 13,
+    "python_compileall": "passed",
+    "workflow_yaml_syntax": "passed",
+    "apk_built": false,
+    "device_tested": false
+  }
+}

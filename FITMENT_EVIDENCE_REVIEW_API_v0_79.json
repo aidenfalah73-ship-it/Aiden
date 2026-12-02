@@ -1,0 +1,30 @@
+{
+  "version": "0.79",
+  "api_version": "0.19.0",
+  "authentication": "Bearer access token",
+  "authorization": "active admin role required for all /v1/admin/vehicle-fitment-evidence routes",
+  "review_rules": {
+    "submission_state": "pending_review",
+    "independent_reviewer_required": true,
+    "submitter_self_review_allowed": false,
+    "approval_requires_active_source": true,
+    "decision_reason_min_length": 8,
+    "approval_does_not_automatically_publish_technical_datasets": true,
+    "technical_data_allowed_after_evidence_approval": false
+  },
+  "routes": [
+    {"method": "POST", "path": "/v1/admin/vehicle-fitment-evidence", "purpose": "Submit evidence as pending_review"},
+    {"method": "GET", "path": "/v1/admin/vehicle-fitment-evidence/review-queue", "purpose": "List evidence by state with pagination"},
+    {"method": "GET", "path": "/v1/admin/vehicle-fitment-evidence/{evidence_id}", "purpose": "Read evidence and review context"},
+    {"method": "POST", "path": "/v1/admin/vehicle-fitment-evidence/{evidence_id}/approve", "purpose": "Approve pending evidence after independent review"},
+    {"method": "POST", "path": "/v1/admin/vehicle-fitment-evidence/{evidence_id}/reject", "purpose": "Reject pending evidence without changing its technical scope"},
+    {"method": "POST", "path": "/v1/admin/vehicle-fitment-evidence/{evidence_id}/withdraw", "purpose": "Withdraw approved evidence and preserve immutable withdrawal metadata"}
+  ],
+  "withdrawal_storage": {
+    "table": "vehicle_fitment_evidence_withdrawals",
+    "immutable": true,
+    "requires_current_evidence_state": "approved",
+    "audit_log_action": "retire"
+  },
+  "migration": "migrations_016_vehicle_fitment_evidence_withdrawal.sql"
+}

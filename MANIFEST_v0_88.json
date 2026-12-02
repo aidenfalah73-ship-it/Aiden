@@ -1,0 +1,33 @@
+{
+  "project": "AIDEN",
+  "version": "0.88",
+  "base_version": "0.87",
+  "date": "2026-12-01",
+  "changes": [
+    "Align Android versionCode/versionName with v0.88",
+    "Align GitHub Actions artifact name",
+    "Add regression test for release metadata consistency"
+  ],
+  "verified": {
+    "backend_tests": "155 passed, 3 subtests passed",
+    "focused_tests": "5 passed",
+    "compileall": "passed",
+    "workflow_yaml": "passed"
+  },
+  "not_performed": [
+    "assembleDebug",
+    "GitHub Actions execution",
+    "device/emulator test",
+    "backend deployment"
+  ],
+  "files": {
+    "android/app/build.gradle.kts": "eaff3846bd821b28959f834926fe4562a47f513d1e11cb38b24e09b09b1c6416",
+    ".github/workflows/android-debug-apk.yml": "32235c48f700f73f4722248e417cefc7ce3b57f61a749b70975d8e5c6f839951",
+    "ANDROID_BUILD_GUIDE_v0_87_AR.md": "c14549d87b3a172edd6439f348921f2eb7135f5d33d7cb71ac6c0c42d5c42920",
+    "test_android_build_pipeline_v087.py": "64c3fdba96447aed4d6b355f08667c157975862d07382526a76e86b054a1bac8",
+    "test_android_release_version_v088.py": "a8a3c2b0f17e362c9ef3c75b2750546c7bbef393c018bbf8c0679cc17cfa86dc",
+    "ACTUAL_WORK_v0_88_AR.md": "e82db09e8f126713d40e8ab0b42e5cdb8e6b6323b28eda010bfe3c5377941f73",
+    "README_v0_88_AR.md": "07ddb73f7dd3827ca25248dab1db17d79c0c52bca2d6b5b66365ed90bc802c21",
+    "TEST_RESULTS_v0_88.txt": "12ec768f31bbdad03352db4eda9812619e48001805427e9b22c13e092718d12f"
+  }
+}

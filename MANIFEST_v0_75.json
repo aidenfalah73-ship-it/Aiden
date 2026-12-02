@@ -1,0 +1,28 @@
+{
+  "version": "0.75",
+  "created_utc": "2026-11-30",
+  "based_on": "0.74",
+  "change_summary": "Added Toyota Corolla RM01J1E catalogue scope evidence and non-overreach regression tests; no technical diagnostic values changed.",
+  "files": [
+    {
+      "path": "data/toyota_corolla_rm01j1e_catalog_scope_evidence_v0_1.json",
+      "bytes": 2451,
+      "sha256": "099de50cce79bfb94c84fc33bcb3f2e34b2f2c4ce4c7f95435c266595ddd0d6f"
+    },
+    {
+      "path": "test_corolla_rm01j1e_scope_evidence_v0_75.py",
+      "bytes": 1743,
+      "sha256": "cfef435de93df273f7f3449627e97dd34b12032f93afca5b642eff5fa9c1f9a8"
+    },
+    {
+      "path": "ACTUAL_WORK_v0_75_AR.md",
+      "bytes": 2714,
+      "sha256": "b6c93a6c799d2901fd3c61c2d3c9f8d8e0f7ec32a6172a02b1b28690899fa295"
+    },
+    {
+      "path": "README_v0_75_AR.md",
+      "bytes": 893,
+      "sha256": "67c4b31269749a8eda27c7cb693437d91835ed4f21f2887c2337065f4908ab80"
+    }
+  ]
+}

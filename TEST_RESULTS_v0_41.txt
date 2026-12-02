@@ -1,0 +1,22 @@
+AIDEN v0.41.0 test results
+
+Backend suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  71 passed
+
+Focused wiring + source metadata + vehicle selector regression:
+  PYTHONPATH=backend python -m pytest -q backend/tests/test_wiring_lookup.py test_wiring_source_metadata_v0_40.py test_vehicle_selector_stale_filter_regression.py
+  10 passed
+
+ECU / Android source contract checks:
+  python test_ecu_specific_wiring_v0_41.py
+  6/6 passed
+
+Python compile:
+  python -m compileall -q backend/app
+  passed
+
+Not run:
+  Gradle build / Kotlin compilation
+  Android device test
+  APK generation

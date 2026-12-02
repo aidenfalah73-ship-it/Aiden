@@ -1,0 +1,57 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.60",
+  "based_on": [
+    "v0.59 QA tooling fix"
+  ],
+  "date": "2026-11-26",
+  "changes": [
+    "Added exact-vehicle, ECU-scoped offline caching for approved component/sensor lookup responses",
+    "Added exact-vehicle, ECU-scoped offline caching for approved wiring diagram and pinout responses",
+    "Added provenance-aware cache validators for component tests, wiring diagrams, and pinouts",
+    "Added visible offline-mode notices to component and wiring screens",
+    "Reused existing bounded 30-day, 500-entry local cache without adding a database migration",
+    "Bumped Android version metadata to 0.60.0"
+  ],
+  "tests": {
+    "backend_regression": "97 passed, 3 subtests passed",
+    "focused_repair_case_and_migrations": "46 passed",
+    "migration_chain_targeted": "17 passed",
+    "android_component_wiring_cache_static_checks": "19/19 passed",
+    "android_ecu_selection_current_v0_60": "9/9 passed",
+    "python_compileall": true,
+    "fastapi_openapi": "37 paths; required lookup/report paths present",
+    "isolated_kotlin_syntax_compile": "passed using local Android/JSON stubs; not a Gradle/Android build",
+    "android_gradle_build": false,
+    "apk_generated": false,
+    "physical_device_test": false,
+    "backend_deployed": false,
+    "production_migrations_applied": false
+  },
+  "cache_policy": {
+    "storage": "existing aiden_offline.db component_cache table",
+    "max_entries": 500,
+    "max_age_days": 30,
+    "cache_only_status": "matched",
+    "component_provenance_required": [
+      "fitment_source_title",
+      "fitment_source_publisher",
+      "fitment_confidence"
+    ],
+    "wiring_provenance_required": [
+      "source_title",
+      "publisher",
+      "confidence"
+    ],
+    "cache_key_fields": [
+      "make",
+      "model",
+      "year",
+      "engine_code",
+      "market_code",
+      "trim_name",
+      "ecu_id"
+    ]
+  },
+  "copyright": "AIDEN Project – Iraq"
+}

@@ -1,0 +1,38 @@
+{
+  "version": "0.76",
+  "created_utc": "2026-11-30",
+  "based_on": "0.75",
+  "change_summary": "Added fail-closed vehicle applicability gate; no automotive technical values changed and no automatic publication enabled.",
+  "files": [
+    {
+      "path": "vehicle_applicability_gate_v0_76.py",
+      "bytes": 3381,
+      "sha256": "7e1d5f59c739c4b95b95d56259151ae6c74f7080e3c0749c34afbd6d4b1eac3c"
+    },
+    {
+      "path": "test_vehicle_applicability_gate_v0_76.py",
+      "bytes": 2757,
+      "sha256": "626b245d81a54fac516cd98ee710b6325ba8ae8eb9425cc7f9f2efb7482c9d43"
+    },
+    {
+      "path": "TEST_RESULTS_v0_76_FOCUSED.txt",
+      "bytes": 98,
+      "sha256": "15be9e29acfb9af509f76be546e214ba2e874086568562b11118d8a499c56aad"
+    },
+    {
+      "path": "TEST_RESULTS_v0_76_FULL.txt",
+      "bytes": 196,
+      "sha256": "0f29aa4b4720b463db7a9bdac1ef55165e2892714d43eb0fa32f9769021c3fc3"
+    },
+    {
+      "path": "ACTUAL_WORK_v0_76_AR.md",
+      "bytes": 2474,
+      "sha256": "c3df7069251d1a05d34f6cd0a12c9a2bc3efe1dc8a5e554b62c77f79cb2c8cb6"
+    },
+    {
+      "path": "README_v0_76_AR.md",
+      "bytes": 780,
+      "sha256": "4d4b65d76f8ba3ccb35ec29466cf97ad012ce39bb832fe05344cea036ec226ac"
+    }
+  ]
+}

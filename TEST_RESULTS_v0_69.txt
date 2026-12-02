@@ -1,0 +1,20 @@
+AIDEN v0.69 verification results
+Date: 2026-11-29
+
+Focused tests:
+  python -m pytest -q test_catalog_readiness_audit_v0_67.py test_corolla_tsb_provenance_v0_68.py test_catalog_readiness_gate_v0_69.py
+  Result: 13 passed
+
+Backend suite:
+  python -m pytest -q backend/tests
+  Result: 108 passed, 3 subtests passed
+
+Readiness audit:
+  3 datasets; 115 records; 0 publish-ready datasets.
+  Unknown review states: 0.
+  Records without record-level source locator: GM 40; Prius 0; Corolla 0.
+  All catalog records remain pending human review.
+
+Technical values changed: none.
+Automatic approvals: none.
+Android APK/build, live backend deployment, production migration: not performed.

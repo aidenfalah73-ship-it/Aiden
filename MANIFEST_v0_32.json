@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.32.0",
+  "release_title": "Bounded and expiring DTC offline cache",
+  "base": "v0.31",
+  "changes": [
+    "SQLite cache schema v2 with saved_at index",
+    "Expire cached DTC responses after 30 days",
+    "Limit cache to newest 500 records",
+    "Use transaction for cache insert and pruning",
+    "Align Android versionCode and versionName with release"
+  ],
+  "verification": {
+    "backend_tests": "65 passed",
+    "android_static_checks": "7 passed",
+    "python_compile": "passed",
+    "android_build": "not run",
+    "device_test": "not run",
+    "apk_generated": false
+  }
+}

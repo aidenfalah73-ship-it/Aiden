@@ -1,0 +1,14 @@
+AIDEN v0.23 validation
+=====================
+Backend unittest discovery: 56 passed
+Android relay API static integration checks: 8/8 passed
+Python bytecode compilation: passed
+
+Not performed:
+- Gradle/Kotlin compilation
+- APK build/install
+- Physical Android device testing
+- Live HTTPS deployment test
+- Human validation of OEM relay/fuse source applicability
+
+Test fixture relay data is synthetic and is not automotive repair guidance.

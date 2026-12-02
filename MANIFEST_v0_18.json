@@ -1,0 +1,31 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.19.0",
+  "android_version_code": 19,
+  "focus": "Controlled DTC approval and rejection workflow",
+  "changes": [
+    "Added admin-only approval and rejection endpoints for DTC catalog, vehicle/ECU fitment, and diagnostic steps",
+    "Enforced parent approval order: catalog before fitment, fitment before diagnostic steps",
+    "Required a human review reason and pending_review state for each decision",
+    "Recorded old/new records, administrator identity, and decision reason in change_log transactionally",
+    "Rejected records retain technical content unchanged",
+    "Regenerated OpenAPI and updated Android/backend version metadata"
+  ],
+  "validation": {
+    "backend_tests": "44 passed",
+    "android_admin_dtc_static": "10/10 passed",
+    "android_dtc_static": "9/9 passed",
+    "android_vehicle_static": "9/9 passed",
+    "android_scaffold_static": "12/12 passed",
+    "python_compile": "passed"
+  },
+  "not_done": [
+    "Android approve/reject buttons are not yet wired; v0.18 screen remains read-only",
+    "Gradle/Kotlin compilation",
+    "APK build and install",
+    "physical Android device test",
+    "live HTTPS deployment test",
+    "human verification of source applicability"
+  ],
+  "backend_version": "0.9.0"
+}

@@ -1,0 +1,27 @@
+AIDEN v0.59 verification
+
+Focused integration + repair-case + migration tests:
+  python -m pytest -q test_repair_case_history_v0_54.py test_repair_case_workflow_v0_55.py test_repair_case_api_v0_56.py test_android_repair_case_v0_57.py test_android_repair_report_v0_58.py test_migration_010.py test_migration_011.py test_integration_repair_case_v0_59.py
+Result: 46 passed
+
+Backend regression:
+  PYTHONPATH=backend:. python -m pytest -q backend/tests
+Result: 97 passed, 3 subtests passed
+
+Python compilation:
+  python -m compileall -q backend/app backend/tests
+Result: passed
+
+Database migration chain:
+  Applied migrations 002 through 012 to temporary SQLite database in order.
+Result: passed; PRAGMA integrity_check = ok
+
+FastAPI OpenAPI import/schema:
+  PYTHONPATH=backend:. python -c 'from app.main import app; app.openapi()'
+Result: passed; 37 paths; repair case, full report, and vehicle resolve routes present
+
+Android Gradle/Kotlin build: NOT RUN (Gradle and Android SDK unavailable)
+APK generated: NO
+Physical device test: NOT RUN
+Backend deployment: NOT RUN
+Production database migration: NOT RUN

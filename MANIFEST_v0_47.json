@@ -1,0 +1,24 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.47",
+  "backend_version": "0.14.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Add Android technician correction-submission request model and API client method",
+    "Add a Compose correction-submission form for technicians and administrators",
+    "Validate correction targets, protected fields, record/source IDs, and reason length before submission",
+    "Add administrator correction queue status filtering and pagination while preserving pending helper",
+    "Update stale HTTPS client-source assertion to match URI-based HTTPS validation",
+    "No unverified automotive technical facts were added"
+  ],
+  "tests": {
+    "backend_pytest": "77 passed",
+    "backend_py_compile": "passed",
+    "android_correction_api_source_checks": "13 passed",
+    "android_admin_dtc_source_checks": "10 passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

@@ -1,0 +1,26 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.62",
+  "date": "2026-11-26",
+  "based_on": "AIDEN MASTER ALL FILES v0.61",
+  "changes": [
+    "Upgraded Android offline cache database schema from 3 to 4",
+    "Added persistent server withdrawal cursor and applied-event ledger",
+    "Added contiguous cursor validation and replay-safe withdrawal batch processing",
+    "Atomically invalidated DTC and shared component cache on newly received withdrawal events",
+    "Documented the client feed contract and explicit integration limitations"
+  ],
+  "tests": {
+    "withdrawal_cache_contract": "5 passed",
+    "backend_regression": "97 passed, 3 subtests passed",
+    "isolated_kotlin_syntax_type_check": "passed for DtcOfflineCache.kt against local Android/JSON stubs",
+    "android_gradle_build": false,
+    "apk_generated": false,
+    "physical_device_test": false,
+    "fastapi_withdrawal_feed": false,
+    "automatic_android_withdrawal_polling": false,
+    "production_deployment": false
+  },
+  "technical_data": "No vehicle-specific technical values changed or added.",
+  "copyright": "AIDEN Project – Iraq"
+}

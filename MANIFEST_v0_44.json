@@ -1,0 +1,22 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.44",
+  "backend_version": "0.14.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added migration 009 partial unique index: at most one pending correction per target table, record, and field",
+    "Concurrent duplicate proposal inserts now return HTTP 409 through database constraint handling",
+    "Added regression test proving the database constraint independently blocks duplicate pending proposals",
+    "No unverified automotive technical facts were added"
+  ],
+  "tests": {
+    "backend_pytest": "75 passed",
+    "backend_py_compile": "passed",
+    "ecu_consistency_source_contract": "passed",
+    "migration_009": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

@@ -1,0 +1,21 @@
+{
+  "release_version": "0.68",
+  "source": {
+    "publisher": "Toyota Motor Sales, USA",
+    "document_number": "T-SB-0009-23",
+    "date": "2023-02-09",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235216-9999.pdf"
+  },
+  "finding": "COROLLA_FUEL_PRESSURE_INSPECTION_MANUAL_NOT_LISTED",
+  "severity": "manual_lookup_required",
+  "source_locator": "PDF printed page 6, Repair Procedure step 2",
+  "affected_seed_scopes": [
+    {"model_year": 2018, "engine_code": "2ZR", "market": "USA"},
+    {"model_year": 2019, "engine_code": "2ZR", "market": "USA"},
+    {"model_year": 2020, "engine_code": "M20", "market": "USA"}
+  ],
+  "evidence_summary": "The page 6 manual-reference list names 2019/2020 Corolla Hatchback with M20-FKS for fuel-pressure inspection. It does not name an inspection-manual title for the Corolla scopes above. Printed pages 8 and 9 do separately list fuel-pump removal references for 2018/2019 Corolla (2ZR-FE) and 2019/2020 Corolla/Corolla Hatchback (M20-FKS); removal references do not fill the inspection-manual gap.",
+  "required_action": "Retrieve the VIN/year/engine-matched Toyota TIS Repair Manual inspection procedure before providing a fuel-pressure test workflow for these Corolla scopes. Do not reuse the Hatchback procedure without independent fitment verification.",
+  "technical_values_modified": false,
+  "approval_granted": false
+}

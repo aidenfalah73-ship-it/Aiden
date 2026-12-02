@@ -1,0 +1,27 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.21.0",
+  "android_version_code": 20,
+  "focus": "Android admin DTC approve/reject integration",
+  "changes": [
+    "Connected Android DTC review UI to backend approval and rejection endpoints",
+    "POST decisions require HTTPS, bearer token, valid entity type/id, and an 8+ character reason",
+    "Added explicit confirmation dialog, decision result messaging, and queue refresh",
+    "Android versionName 0.20.0 and versionCode 20"
+  ],
+  "validation": {
+    "backend_tests": "44 passed",
+    "android_dtc_decision_static": "10/10",
+    "android_dtc_lookup_static": "9/9",
+    "android_vehicle_selector_static": "9/9",
+    "android_scaffold_static": "12/12",
+    "python_compile": "passed"
+  },
+  "not_done": [
+    "Gradle/Kotlin compilation",
+    "APK build/install and physical device test",
+    "Live HTTPS deployment test; API base URL remains placeholder",
+    "Human verification of source applicability and technical correctness"
+  ],
+  "backend_version": "0.9.0"
+}

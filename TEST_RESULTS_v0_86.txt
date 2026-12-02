@@ -1,0 +1,37 @@
+AIDEN v0.86 verification
+========================
+Date: 2026-12-01
+Base: v0.85
+
+Backend pytest: 155 passed, 3 subtests passed
+Android admin evidence-link static checks: 11/11 passed
+AdminDtcEvidenceLinkApi Kotlin compile with local org.json/API dependency stubs: PASS
+MainActivity Kotlin parse scan: no Kotlin syntax diagnostics; full compile not performed because Android/Compose dependencies are unavailable
+Python compileall (backend/app and backend/tests): PASS
+OpenAPI regeneration: MATCH (48 paths; Backend API 0.20.0)
+SQLite migration chain: 16 registered migration versions, latest 018, PASS
+PRAGMA foreign_key_check: 0 violations
+
+New/updated behaviors:
+- Admin-only candidate listing for approved DTC diagnostic steps with no live direct evidence link: PASS
+- Candidate query code filter and pagination: PASS
+- Candidate list excludes steps after a live evidence link is created: PASS
+- Candidate endpoint rejects unauthenticated and technician requests: PASS
+- Approved evidence queue supports exact source_id filtering: PASS
+- Android client retrieves candidates and source-scoped approved evidence: PASS
+- Android client posts the exact step evidence-link endpoint with bearer token: PASS
+- UI filters evidence by source, make, model, model year, engine, and market: PASS
+- UI requires chassis-code confirmation, diagram-revision confirmation, and a reason: PASS
+- Backend continues to revalidate all conditions and write audit log: PASS
+
+No automotive technical values were added or changed.
+No new migration was added.
+
+Not performed:
+- Android Gradle build or APK generation
+- Physical Android device/emulator test
+- Production deployment or production database migration
+- Live OpenAI integration
+- Windows 7 test
+- Human approval of new automotive data
+Kotlin client compile with dependency stubs: PASS

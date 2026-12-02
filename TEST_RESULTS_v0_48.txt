@@ -1,0 +1,27 @@
+AIDEN v0.48 validation results
+
+Backend regression suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  83 passed
+
+Android source-level checks:
+  python test_android_admin_correction_review_v0_47.py
+  22/22 passed
+  python test_android_admin_dtc_v0_18.py
+  10/10 passed
+
+Python syntax validation:
+  python -m compileall -q backend/app backend/tests
+  passed
+
+ZIP integrity:
+  unzip -t AIDEN_v0_48_verified_target_and_source_picker_2026-11-20.zip
+  passed
+
+Not run:
+  - Gradle/Kotlin compilation (Gradle executable unavailable)
+  - Android SDK build (ANDROID_HOME / ANDROID_SDK_ROOT unset)
+  - Android emulator or physical-device test
+  - APK generation
+  - Live HTTPS deployment / end-to-end server test
+  - Human validation of source applicability to a specific vehicle configuration

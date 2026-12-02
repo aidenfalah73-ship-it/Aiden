@@ -1,0 +1,42 @@
+{
+  "version": "0.71",
+  "created_local_date": "2026-11-29",
+  "task": "Toyota Corolla 1ZZ-FE MAF wiring circuit reference RM821E A50419",
+  "files": [
+    {
+      "path": "data/toyota_corolla_1zzfe_efi_maf_wiring_rm821e_v0_1.json",
+      "sha256": "a016b90f772e22f6d12699fcad104bae1658fc2a70a339bc340d79359408c549",
+      "bytes": 3100
+    },
+    {
+      "path": "catalog_readiness_audit_v0_71.py",
+      "sha256": "e100832e33d225e841c6dd2cbf9d5b416c43f74837e726fad7bc3d7963a9ee5c",
+      "bytes": 7674
+    },
+    {
+      "path": "test_corolla_1zzfe_efi_maf_wiring_v0_71.py",
+      "sha256": "0bcf62e5aad93c19c9e31ca2429118bfca3c90a4ef2d8aa4c9a08b0b157d3861",
+      "bytes": 1957
+    },
+    {
+      "path": "ACTUAL_WORK_v0_71_AR.md",
+      "sha256": "85e99ad04931c15aaf0e1d8e38bcea45e7995ed5f4b6b98a44c61a63a13b82ff",
+      "bytes": 2763
+    },
+    {
+      "path": "README_v0_71_AR.md",
+      "sha256": "e0c9b92679828db6d4010e9ce489c07ca2d383ca563a685c4fc63551866be370",
+      "bytes": 578
+    },
+    {
+      "path": "TEST_RESULTS_v0_71.txt",
+      "sha256": "51d9f07d34537bf737c22006169ad5c6130315732b500c037c3b06f26935ee9f",
+      "bytes": 210
+    },
+    {
+      "path": "DATA_READINESS_AUDIT_v0_71.json",
+      "sha256": "0bbb1c02750bf151defe72a305ea8e55213cf43484565d61491eb485aaab5d03",
+      "bytes": 14429
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "project": "AIDEN",
+  "version": "0.87",
+  "date": "2026-12-01",
+  "based_on": "AIDEN v0.86",
+  "type": "Android build pipeline preparation and Windows environment preflight",
+  "android_gradle_plugin": "8.7.3",
+  "gradle_ci_version": "8.9",
+  "jdk_version": "17",
+  "compile_sdk": 35,
+  "android_build_tools": "34.0.0",
+  "android_version_code": 67,
+  "android_version_name": "0.67.0",
+  "github_actions_workflow_added": true,
+  "windows_preflight_script_added": true,
+  "database_migration_added": false,
+  "automotive_technical_values_modified": false,
+  "apk_built": false,
+  "github_actions_executed": false,
+  "physical_device_test": false,
+  "windows_7_test": false,
+  "production_deployed": false,
+  "tests": {
+    "backend_pytest_passed": 155,
+    "subtests_passed": 3,
+    "android_pipeline_static_tests_passed": 4,
+    "python_compileall": "passed",
+    "yaml_parse": "passed",
+    "zip_validation": "passed after final archive test"
+  },
+  "primary_change_files": [
+    ".github/workflows/android-debug-apk.yml",
+    "android/build_debug_win.bat",
+    "ANDROID_BUILD_GUIDE_v0_87_AR.md",
+    "test_android_build_pipeline_v087.py",
+    "BUILD_PIPELINE_CHECK_v0_87.json",
+    "android/build_debug_win.bat"
+  ]
+}

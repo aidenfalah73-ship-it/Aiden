@@ -1,0 +1,5 @@
+AIDEN v0.38.0
+Change: cache only non-empty status=matched JSON result sets; validate both writes and offline reads.
+Backend contract inspected: backend/app/main.py DTC, fuse and relay lookup endpoints.
+Android APK/Gradle/Kotlin compilation: NOT RUN (Android SDK/build environment not available).
+Device test: NOT RUN.

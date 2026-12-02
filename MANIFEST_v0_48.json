@@ -1,0 +1,24 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.48",
+  "backend_version": "0.13.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added authenticated allowlisted endpoint to fetch current correction-target field values",
+    "Added paginated authenticated catalogue of registered source documents",
+    "Technician correction form now loads the authoritative old value and makes it read-only",
+    "Technician selects a registered source document instead of typing a source ID",
+    "Server still rechecks old-value equality during proposal submission and requires administrator approval before applying changes"
+  ],
+  "tests": {
+    "backend_pytest": "83 passed",
+    "android_correction_source_checks": "22/22 passed",
+    "android_dtc_review_source_checks": "10/10 passed",
+    "python_compileall": "passed",
+    "zip_integrity": "passed"
+  },
+  "android_gradle_build": "not run; Gradle executable and Android SDK unavailable",
+  "device_test": "not run",
+  "apk_generated": false
+}

@@ -1,0 +1,10 @@
+AIDEN v0.35 validation report
+
+Backend tests: 65 passed
+API configuration + offline fallback regression tests: 4 passed
+Vehicle selector regression: 3 passed
+Release metadata regression: 2 passed
+Backend compileall: passed
+
+Not run: Android Gradle build, APK generation, physical-device installation, live API integration.
+Reason: Android SDK/platform is not configured in this build container; no real HTTPS backend host was supplied.

@@ -1,0 +1,11 @@
+AIDEN v0.28 test report
+=======================
+Backend regression suite: 62 passed
+Python syntax compilation: passed
+New Chinese make directory tests: 4 passed
+Android Gradle build: NOT RUN
+APK build: NOT RUN
+Physical-device test: NOT RUN
+Live HTTPS integration: NOT RUN
+New technical vehicle records added: 0
+Endpoint enhanced: GET /v1/vehicle/chinese-makes?q=<partial make name or Chinese alias>

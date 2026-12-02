@@ -1,0 +1,46 @@
+{
+  "project": "AIDEN",
+  "version": "0.84",
+  "date": "2026-12-01",
+  "type": "backend technical-record provenance integration increment",
+  "based_on": "AIDEN v0.83",
+  "integrated_read_routes": [
+    "POST /v1/fuses/lookup",
+    "POST /v1/relays/lookup",
+    "GET /v1/dtc/catalog",
+    "POST /v1/dtc/lookup",
+    "POST /v1/assistant/diagnose (DTC context gate)",
+    "POST /v1/components/lookup (component_fitments and component_tests)",
+    "POST /v1/wiring/lookup (wiring_diagrams and connector_pinouts)"
+  ],
+  "ecu_selection_requires_evidence_qualified_specific_records": true,
+  "fail_closed_without_evidence_registry": true,
+  "technical_values_modified": false,
+  "new_database_migration": false,
+  "required_migrations": [
+    15,
+    16,
+    17
+  ],
+  "apk_built": false,
+  "production_deployed": false,
+  "openai_live_integration": false,
+  "windows_7_device_test": false,
+  "tests": {
+    "pytest_passed": 146,
+    "subtests_passed": 3,
+    "focused_component_wiring_passed": 14,
+    "compileall": "passed",
+    "openapi_paths": 46,
+    "openapi_regeneration": "matched"
+  },
+  "remaining_provenance_gaps": [
+    "per-step DTC diagnostic evidence links; existing policy continues withholding unlinked steps"
+  ],
+  "primary_change_files": [
+    "backend/app/main.py",
+    "backend/openapi.json",
+    "backend/tests/test_component_lookup.py",
+    "backend/tests/test_wiring_lookup.py"
+  ]
+}

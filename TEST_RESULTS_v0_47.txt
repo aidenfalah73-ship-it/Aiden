@@ -1,0 +1,27 @@
+AIDEN v0.47 validation results
+
+Backend regression suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  77 passed
+
+Android source-level checks:
+  python test_android_admin_correction_review_v0_47.py
+  13/13 passed
+  python test_android_admin_dtc_v0_18.py
+  10/10 passed
+
+Python syntax validation:
+  python -m compileall -q backend/app
+  passed
+
+Not run:
+  - Gradle/Kotlin compilation
+  - Android emulator or physical-device test
+  - Runtime UI validation of technician submission flow
+  - APK generation
+  - Live HTTPS deployment test
+  - Human validation of automotive technical source applicability
+
+Note:
+  The Compose submission screen and API client are integrated in source. Their runtime
+  behavior remains unverified until Gradle build and device/emulator testing are available.

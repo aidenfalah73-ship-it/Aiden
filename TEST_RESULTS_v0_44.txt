@@ -1,0 +1,22 @@
+AIDEN v0.44 test results
+
+Backend suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  75 passed
+
+Python syntax compilation:
+  python -m compileall -q backend/app
+  passed
+
+ECU consistency source contract:
+  python test_ecu_consistency_v0_42.py
+  passed
+
+Migration 009 validation:
+  partial unique index exists and schema version 9 recorded
+  passed
+
+Not run:
+  Gradle build / Kotlin compilation
+  Android device or emulator test
+  APK generation

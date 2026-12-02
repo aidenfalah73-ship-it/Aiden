@@ -1,0 +1,11 @@
+AIDEN v0.26 validation results
+
+- Fuse-box guide static checks: 3 passed
+- Backend regression suite: 56 passed
+- Gradle/Kotlin compilation: not run (Gradle wrapper is not included in this project archive)
+- APK build: not run
+- Physical Android device test: not run
+- Live HTTPS/API integration test: not run
+- New technical vehicle data: none
+
+Scope: UI grouping and presentation of already-published, approved fuse records only.

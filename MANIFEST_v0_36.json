@@ -1,0 +1,19 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.36",
+  "android_version_code": 36,
+  "android_version_name": "0.36.0",
+  "changes": [
+    "API base URL validation now parses URI and requires a valid HTTPS host",
+    "Rejects embedded credentials, query strings, fragments, and placeholder host",
+    "No invented backend endpoint added"
+  ],
+  "tests": {
+    "backend_pytest": "65 passed (PYTHONPATH=. pytest -q tests)",
+    "api_url_validation": "3 static regression checks added"
+  },
+  "android_gradle_build": "not run: Android SDK/platform unavailable in build container",
+  "device_test": "not run",
+  "live_api_test": "not run: no real HTTPS backend host supplied",
+  "apk_generated": false
+}

@@ -1,0 +1,27 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.39",
+  "android_version_code": 39,
+  "android_version_name": "0.39.0",
+  "changes": [
+    "Added bounded SQLite offline cache for fuse lookup responses",
+    "Added bounded SQLite offline cache for relay lookup responses",
+    "Exact vehicle and location-aware cache keys",
+    "Offline fallback only for IO failures",
+    "Visible offline freshness warning",
+    "30-day retention and 500-entry limit for component cache",
+    "Component lookup returns expanded source provenance for fitments and test procedures",
+    "Android parses and retains expanded component source provenance",
+    "Regression tests ensure pending component fitments and tests are never exposed"
+  ],
+  "tests": {
+    "backend_pytest": "69 passed",
+    "focused_cache_config_vehicle_pytest": "8 passed",
+    "android_component_source_checks": "14/14 passed",
+    "android_wiring_source_checks": "13/13 passed",
+    "backend_compileall": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

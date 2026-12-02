@@ -1,0 +1,19 @@
+AIDEN v0.22 validation
+======================
+Backend full suite: 51 passed
+Android wiring static checks: 13/13
+Android component static checks: 12/12
+Android DTC decision static checks: 10/10
+Android DTC lookup static checks: 9/9
+Android vehicle selector static checks: 9/9
+Python compile: passed
+OpenAPI: regenerated; POST /v1/wiring/lookup present
+
+Not performed:
+- Gradle/Kotlin compilation
+- APK build/install
+- Physical device testing
+- Live HTTPS deployment test
+- Validation of real OEM wiring diagrams/pinouts
+
+Test fixture wiring data is synthetic and is not automotive repair guidance.

@@ -1,0 +1,3 @@
+PASS: migration 005 adds VDS/drivetrain scope for Toyota Corolla USA 2018-2020; exact VDS arrays verified; records remain pending_review; JSON array constraint; SQLite integrity_check=ok; foreign_key_check=empty.
+REGRESSION: migration 002 PASS; migration 003 PASS; migration 004 PASS; backend 13/13 PASS (run from backend directory with PYTHONPATH=.).
+LIMITATION: backend has not yet been updated to accept and enforce vds_code; this release adds database fields and test only. Android project/APK not built.

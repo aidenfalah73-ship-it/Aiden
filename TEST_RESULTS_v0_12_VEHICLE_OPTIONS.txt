@@ -1,0 +1,25 @@
+AIDEN v0.12 vehicle options API tests
+
+Backend command:
+  cd backend && python -m unittest discover -s tests -v
+
+Result:
+  27 tests passed, 0 failed.
+
+New tests (6):
+- authentication required
+- standard users see approved records only
+- cascading options and trim ambiguity
+- pending records admin-only
+- query values use bound parameters (SQL injection regression)
+- year range validation
+
+Current reference database audit:
+- vehicle configurations: 11
+- approved configurations: 0
+- pending_review configurations: 11
+- draft configurations: 0
+
+No vehicle record was approved or altered during this run.
+Android build/APK: not built; device test: not performed.
+OpenAI live API: not called.

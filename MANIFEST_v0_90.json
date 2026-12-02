@@ -1,0 +1,23 @@
+{
+  "project": "AIDEN",
+  "release": "0.90.0",
+  "version_code": 90,
+  "base_release": "0.89.0",
+  "date": "2026-12-01",
+  "scope": [
+    "Android release metadata alignment",
+    "Generate SHA-256 sidecar after successful debug APK build",
+    "Upload APK and checksum together",
+    "Document post-download checksum verification"
+  ],
+  "verification": {
+    "backend_tests_passed": 155,
+    "backend_subtests_passed": 3,
+    "focused_android_checks_passed": 12,
+    "python_compileall": "passed",
+    "workflow_yaml_parse": "passed",
+    "apk_built": false,
+    "apk_checksum_generated": false,
+    "device_tested": false
+  }
+}

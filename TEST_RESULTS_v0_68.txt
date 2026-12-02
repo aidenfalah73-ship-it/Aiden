@@ -1,0 +1,30 @@
+AIDEN v0.68 verification results
+Date: 2026-11-29
+
+Selected catalog/provenance tests:
+  python -m pytest -q test_catalog_readiness_audit_v0_67.py test_corolla_tsb_provenance_v0_68.py
+  Result: 9 passed
+
+Full backend suite:
+  python -m pytest -q backend/tests
+  Result: 108 passed, 3 subtests passed
+
+Python compilation:
+  python -m compileall -q catalog_readiness_audit_v0_67.py test_catalog_readiness_audit_v0_67.py test_corolla_tsb_provenance_v0_68.py backend/app backend/tests
+  Result: passed
+
+Catalog readiness:
+  3 datasets checked; 115 records; 0 publish-ready datasets.
+  Corolla: 16 explicit review states; 16 pending_review; 0 approved/published; 0 missing review states.
+
+Source review:
+  Toyota T-SB-0009-23, NHTSA-hosted PDF.
+  DTC list: printed p.3. Corolla applicability: printed p.1.
+  Fuel-pressure inspection manual-reference gap: printed p.6; retained as manual_lookup_required.
+  No pressure threshold, fuse value, sensor value, or wiring value added.
+
+Technical-value comparison:
+  Technical projection unchanged; metadata-only fields updated.
+
+Not performed:
+  Android Gradle build/APK, physical-device testing, live HTTPS deployment, production migration, or human approval.

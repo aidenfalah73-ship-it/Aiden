@@ -1,0 +1,16 @@
+{
+  "project": "AIDEN",
+  "version": "0.80",
+  "base_version": "0.79",
+  "date": "2026-12-01",
+  "change_type": "database provenance and applicability integrity",
+  "migration": "migrations_017_technical_evidence_links.sql",
+  "new_tests": "backend/tests/test_technical_evidence_links_v080.py",
+  "focused_tests": "5/5 passed",
+  "technical_values_changed": false,
+  "technical_records_approved": false,
+  "all_read_paths_integrated": false,
+  "apk_built": false,
+  "production_deployed": false,
+  "live_openai_connected": false
+}

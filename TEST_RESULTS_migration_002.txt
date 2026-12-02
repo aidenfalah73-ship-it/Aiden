@@ -1,0 +1,1 @@
+PASS: migration applies; review guard, audit log, immutability, and evidence verification constraints work.

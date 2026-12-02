@@ -1,0 +1,23 @@
+AIDEN v0.16 DTC validation
+=========================
+Backend regression: 34 passed.
+Android DTC static integration checks: 9/9 passed.
+Android vehicle selector static checks: 9/9 passed.
+Python compilation: passed.
+OpenAPI regenerated: FastAPI 0.7.0; 18 paths.
+
+Database audit (current reference DB):
+- DTC catalog: 7 pending_review, 0 approved.
+- DTC fitments: 44 pending_review, 0 approved.
+- DTC diagnostic steps: 0.
+- Published DTC view: 0 rows.
+
+Build/device validation:
+- Gradle executable: unavailable.
+- ANDROID_HOME / ANDROID_SDK_ROOT: unset.
+- APK build: not run.
+- Physical Android device test: not run.
+
+Safety note:
+No pending DTC records were promoted. No new diagnostic thresholds, pinouts,
+component-failure claims, or test procedures were invented.

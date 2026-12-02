@@ -1,0 +1,15 @@
+test_exact_link_is_publishable (backend.tests.test_provenance_gate_v081.ProvenanceGateV081Tests.test_exact_link_is_publishable) ... ok
+test_missing_link_fails_closed (backend.tests.test_provenance_gate_v081.ProvenanceGateV081Tests.test_missing_link_fails_closed) ... ok
+test_source_deactivation_removes_publication_eligibility (backend.tests.test_provenance_gate_v081.ProvenanceGateV081Tests.test_source_deactivation_removes_publication_eligibility) ... ok
+test_unknown_type_and_invalid_ids_fail_closed (backend.tests.test_provenance_gate_v081.ProvenanceGateV081Tests.test_unknown_type_and_invalid_ids_fail_closed) ... ok
+test_withdrawal_removes_publication_eligibility_but_preserves_link (backend.tests.test_provenance_gate_v081.ProvenanceGateV081Tests.test_withdrawal_removes_publication_eligibility_but_preserves_link) ... ok
+test_active_approved_exact_source_link_is_eligible (backend.tests.test_technical_evidence_links_v080.TechnicalEvidenceLinksV080Tests.test_active_approved_exact_source_link_is_eligible) ... ok
+test_link_is_immutable_and_type_allowlisted (backend.tests.test_technical_evidence_links_v080.TechnicalEvidenceLinksV080Tests.test_link_is_immutable_and_type_allowlisted) ... ok
+test_mismatched_source_cannot_be_linked (backend.tests.test_technical_evidence_links_v080.TechnicalEvidenceLinksV080Tests.test_mismatched_source_cannot_be_linked) ... ok
+test_pending_evidence_cannot_be_linked (backend.tests.test_technical_evidence_links_v080.TechnicalEvidenceLinksV080Tests.test_pending_evidence_cannot_be_linked) ... ok
+test_withdrawn_evidence_disappears_from_eligible_view (backend.tests.test_technical_evidence_links_v080.TechnicalEvidenceLinksV080Tests.test_withdrawn_evidence_disappears_from_eligible_view) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.285s
+
+OK

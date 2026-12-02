@@ -1,0 +1,25 @@
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+api = (root / "android/app/src/main/java/iq/aiden/app/auth/VehicleApi.kt").read_text(encoding="utf-8")
+main = (root / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
+gradle = (root / "android/app/build.gradle.kts").read_text(encoding="utf-8")
+
+checks = {
+    "VehicleApi sends selected ECU ID to authoritative resolve endpoint": 'body.put("ecu_id", ecuId)' in api and '"/v1/vehicle/resolve"' in api,
+    "VehicleApi parses only positive ECU option IDs": 'if (id <= 0) return@mapNotNull null' in api,
+    "VehicleApi exposes part, hardware and software identifiers": all(x in api for x in ("part_number", "hardware_number", "software_number")),
+    "Dashboard stores approved ECU choices returned by API": 'ecuOptions = vehicleApi.ecuOptions(result)' in main,
+    "Dashboard requires ECU choice when backend requests it": 'result.optBoolean("requires_ecu_choice")' in main and 'اختر وحدة التحكم ECU' in main,
+    "ECU selection repeats authoritative vehicle resolution with selected ID": 'resolveSelectedVehicle(ecu.ecuId)' in main,
+    "Dashboard handles unknown, pending and mismatched ECU statuses": all(x in main for x in ("ecu_not_found", "ecu_not_approved", "ecu_configuration_mismatch")),
+    "Dashboard displays selected ECU in confirmed vehicle identity": 'ECU: $selectedEcuLabel' in main,
+    "Android version metadata advanced with source behavior": 'versionCode = 43' in gradle and 'versionName = "0.43.0"' in gradle,
+}
+
+for label, ok in checks.items():
+    print(f"{'PASS' if ok else 'FAIL'} — {label}")
+
+print(f"{sum(checks.values())}/{len(checks)} checks passed")
+if not all(checks.values()):
+    raise SystemExit(1)

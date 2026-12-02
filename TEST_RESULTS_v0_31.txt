@@ -1,0 +1,8 @@
+AIDEN v0.31 verification
+========================
+Backend tests: 65 passed in 1.62s
+Python compile: passed (backend/app/main.py, backend/tests/test_api.py)
+Android offline-cache static checks: 6/6 passed
+Android Gradle/Kotlin build: NOT RUN (no Gradle executable or wrapper in environment)
+Physical device test: NOT RUN
+APK generated: NO

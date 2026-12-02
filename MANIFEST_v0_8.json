@@ -1,0 +1,216 @@
+{
+  "release": "AIDEN v0.8",
+  "created_date": "2026-11-17",
+  "files": [
+    {
+      "path": "AI_INTEGRATION_v0_3_AR.md",
+      "size_bytes": 8746,
+      "sha256": "e66c88f3ad4c1b42702caa00b34ede70fe28dfe224d7bfe0bddf24b5c22a5854"
+    },
+    {
+      "path": "BUILD_VALIDATION_v0_5.json",
+      "size_bytes": 927,
+      "sha256": "e4457dc334b1ef6c34ee4877192aaa3c68109ff6c1ede209048ba328c1ccf5b9"
+    },
+    {
+      "path": "BUILD_VALIDATION_v0_6.json",
+      "size_bytes": 763,
+      "sha256": "9a1c3d8f5f690ad9101265fe63392b3ff8bd1ae9b927ab2d5b0797476cf1c573"
+    },
+    {
+      "path": "CONTRIBUTION_POLICY_AR.md",
+      "size_bytes": 1227,
+      "sha256": "05d8a412dbe9aaa1270c9cd850a2ee378977f1fd1ae6338ce5ed003a563eb405"
+    },
+    {
+      "path": "COPYRIGHT.txt",
+      "size_bytes": 147,
+      "sha256": "8b60987d03fea3112b9b518e92cdb8e56b542ce7655a5e4a351cafad0cf10317"
+    },
+    {
+      "path": "LICENSE_AR.md",
+      "size_bytes": 5104,
+      "sha256": "9b040be93280640e3bb4f11e861f526ede9441a00b71fb853f6fc70ec587a453"
+    },
+    {
+      "path": "README_AR.md",
+      "size_bytes": 5171,
+      "sha256": "37deb0b00d40b04dbd891ad65053de80dc15b64dd0ca6f16e063e70b81c98a52"
+    },
+    {
+      "path": "README_v0_5_AR.md",
+      "size_bytes": 3067,
+      "sha256": "e5c2585547dd69196899ea98a0b01c875fd650fce14024ab43934c5c03741866"
+    },
+    {
+      "path": "README_v0_6_AR.md",
+      "size_bytes": 2203,
+      "sha256": "aa92d1fb8210d8d61f3b25fda1ba5216ae3514d13d39303a82be5f97555d4670"
+    },
+    {
+      "path": "README_v0_7_AR.md",
+      "size_bytes": 1935,
+      "sha256": "d7a7e2d0bd52d5499f326cfa6a97a232e379003b77835792b9a3264849be1c8e"
+    },
+    {
+      "path": "README_v0_8_AR.md",
+      "size_bytes": 3838,
+      "sha256": "10334139ceb64861e96c48371db1cf578bfe2f0b8858975c22b7a72ef6afbaa8"
+    },
+    {
+      "path": "TEST_RESULTS_backend.txt",
+      "size_bytes": 1815,
+      "sha256": "b4544546ad63f93d77d790dd7fb56b17562ce2ca04149a683391b9fd5f2ee95a"
+    },
+    {
+      "path": "TEST_RESULTS_backend_v0_3.txt",
+      "size_bytes": 1815,
+      "sha256": "a12e0e26094d82226056c76afa9757be296347e6125ae3031b69bd84b2bfcebb"
+    },
+    {
+      "path": "TEST_RESULTS_migration_002.txt",
+      "size_bytes": 108,
+      "sha256": "b2e27e2ecdf265d921ab37d3f244c196acd6f88cf26b4d77902262253ecbb540"
+    },
+    {
+      "path": "TEST_RESULTS_regression_v0_8.txt",
+      "size_bytes": 667,
+      "sha256": "a8bca66f068625145e2e2241cba4c69cc25f1e9980294e642551195a4f14310b"
+    },
+    {
+      "path": "TEST_RESULTS_v0_5.txt",
+      "size_bytes": 364,
+      "sha256": "06e2d8a30a3cae0522f5b983c38cfce819fed6c505658f9c4f2de3407b2f2f24"
+    },
+    {
+      "path": "TEST_RESULTS_v0_5_regression.txt",
+      "size_bytes": 364,
+      "sha256": "06e2d8a30a3cae0522f5b983c38cfce819fed6c505658f9c4f2de3407b2f2f24"
+    },
+    {
+      "path": "TEST_RESULTS_v0_6.txt",
+      "size_bytes": 419,
+      "sha256": "ded279b777223fe50dc1eb64484c639d7e36a92f16bdf6b3d30d368f1bfe74ac"
+    },
+    {
+      "path": "TEST_RESULTS_v0_7.txt",
+      "size_bytes": 509,
+      "sha256": "5a7c46dda023f634eb2e0d06976272cae8019f551090776b629ce3fd18ac7a04"
+    },
+    {
+      "path": "TEST_RESULTS_v0_8.txt",
+      "size_bytes": 1384,
+      "sha256": "ba54addd05f4e3dfc6442d2edafa11f529d27abcb92a22c6fe029fc3091f0254"
+    },
+    {
+      "path": "aiden_reference_v0_1.sqlite",
+      "size_bytes": 348160,
+      "sha256": "26f2404013b5b33b6d22be6f7af962a8c53ee4414a1d6cc7c9e546f706610d3b"
+    },
+    {
+      "path": "backend/.env.example",
+      "size_bytes": 365,
+      "sha256": "500eb91321593cb2e693cffee55aaa2f3846189bd07fa432f9d98328dc0991c1"
+    },
+    {
+      "path": "backend/app/main.py",
+      "size_bytes": 19459,
+      "sha256": "3ec16e11980c7889a5abb4a030baf34775a0036db746d55bae1135df1283bf0a"
+    },
+    {
+      "path": "backend/assistant-request.example.json",
+      "size_bytes": 253,
+      "sha256": "c35497e972650047eac2a98c7ff3695013b11787164134fe5c0558e7f8e1ea16"
+    },
+    {
+      "path": "backend/openapi.json",
+      "size_bytes": 16610,
+      "sha256": "b337e3dceb3d05cdf97bbb084727b0fcbc2fb00ee6f0b808d2f266f689e67624"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "size_bytes": 85,
+      "sha256": "4614d176a1aa659e09a0352ce375546e563eb734224ebce616a10f5533f92e7f"
+    },
+    {
+      "path": "backend/tests/test_api.py",
+      "size_bytes": 2357,
+      "sha256": "685526fb4a483fd035bc0e869847c0315d84c7d638c97c087389d1b32afa6d87"
+    },
+    {
+      "path": "backend/tests/test_assistant.py",
+      "size_bytes": 8841,
+      "sha256": "55825b529258b49a49814703bbaae273b842891b5ffbba1b730c7b522cce2654"
+    },
+    {
+      "path": "data/gm_18_na_118_seed_v0_5.json",
+      "size_bytes": 17405,
+      "sha256": "b14da74e760688e3ff3b4b23ba7f42b87bb25a346c10338e0dfa75d7d83ce511"
+    },
+    {
+      "path": "data/toyota_prius_2007_usa_fuses_v0_8.json",
+      "size_bytes": 35682,
+      "sha256": "98e5c6775875bcf6bfd5aa35e07bc1c51a93e9329234e03af8d2b57815d933ee"
+    },
+    {
+      "path": "data/toyota_tsb_0009_23_corolla_v0_6.json",
+      "size_bytes": 7417,
+      "sha256": "8d69f0b3728cbacdf3f6834be4d4f8e88c242269b254f9c8e83c7d4d60fd356b"
+    },
+    {
+      "path": "database_schema_v0_1.sql",
+      "size_bytes": 17744,
+      "sha256": "7905eaee947c5a0e51fc367890416c4e1413db846de4400ca766980d479dc23a"
+    },
+    {
+      "path": "migrations_002_evidence_corrections.sql",
+      "size_bytes": 3980,
+      "sha256": "aa942ef4eaa4b810bd09f9572a8018d6c1f4b47d68499c82c2bda1fecba28e4b"
+    },
+    {
+      "path": "migrations_003_oem_bulletin_seed.sql",
+      "size_bytes": 115224,
+      "sha256": "bbb3e68a33579c5ab6f44da4345fd547cd04552d8bb7763592c182c8731ce72a"
+    },
+    {
+      "path": "migrations_004_toyota_corolla_seed.sql",
+      "size_bytes": 56262,
+      "sha256": "3e17f249320994e612fc882327bcafe2f1e7a7485ef03c4e85a2fe259b850f82"
+    },
+    {
+      "path": "migrations_005_vehicle_identification.sql",
+      "size_bytes": 1570,
+      "sha256": "173053da77ca0881282e5473e692707bd6b22f387f97375af1eb529f60a6a413"
+    },
+    {
+      "path": "migrations_006_toyota_prius_2007_fuses.sql",
+      "size_bytes": 105945,
+      "sha256": "5225ce1993399dc274c1b6bbedeffe0b4a96019a95c3fc5fc2ad6e82449071f8"
+    },
+    {
+      "path": "test_migration_002.py",
+      "size_bytes": 2483,
+      "sha256": "f58ba339474a36eac5d22947d2b7ea59935e2623711342db3be7e76f2b224291"
+    },
+    {
+      "path": "test_migration_003.py",
+      "size_bytes": 4216,
+      "sha256": "078ab00c4b150bf25e3f217d0b2cb20e2e62d771ab2e88ad9f6dc8a55d7ab035"
+    },
+    {
+      "path": "test_migration_004.py",
+      "size_bytes": 4077,
+      "sha256": "1cba446e5e54658df7a841c44cbfe3282680a6826c1267196a89d1f143769186"
+    },
+    {
+      "path": "test_migration_005.py",
+      "size_bytes": 2411,
+      "sha256": "70d8510437fa0626fe300a7e8c4f452db1f820d836854ef61842a29194db8998"
+    },
+    {
+      "path": "test_migration_006.py",
+      "size_bytes": 5652,
+      "sha256": "81e2528ddda0b672b5f9765a6942aeb6fa31c8c5f25c98982c7e688700051f17"
+    }
+  ]
+}

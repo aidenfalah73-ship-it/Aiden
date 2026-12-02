@@ -1,0 +1,5 @@
+AIDEN v0.77 test report
+Focused API tests: 13 passed
+Full backend suite: 111 passed, 3 subtests passed
+Command: PYTHONPATH=backend pytest -q
+Result: PASS

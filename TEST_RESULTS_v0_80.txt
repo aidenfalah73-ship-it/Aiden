@@ -1,0 +1,9 @@
+AIDEN v0.80 focused tests: 5/5 PASS
+- approved evidence + exact active source link is eligible: PASS
+- pending evidence cannot be linked: PASS
+- mismatched source cannot be linked: PASS
+- withdrawn evidence disappears from eligible view while audit link remains: PASS
+- immutable link and allowlisted technical record types: PASS
+- Migration 017 idempotency: PASS (executed twice in isolated SQLite test setup)
+No automotive technical values modified or approved.
+APK build / production deployment / live OpenAI integration: NOT RUN.

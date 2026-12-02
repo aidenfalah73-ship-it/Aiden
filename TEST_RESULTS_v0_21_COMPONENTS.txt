@@ -1,0 +1,13 @@
+AIDEN v0.21 validation
+======================
+Backend: 46 passed
+Android component integration static checks: 12/12 passed
+Android DTC decision static checks: 10/10 passed
+Android DTC lookup static checks: 9/9 passed
+Android vehicle selector static checks: 9/9 passed
+Android scaffold static checks: 12/12 passed
+Python compilation: passed
+OpenAPI: version 0.10.0; /v1/components/lookup present
+
+Not performed: Gradle/Kotlin compile, APK build/install, physical device test, live HTTPS integration test.
+No new technical sensor data or measurement specifications were added in this release.

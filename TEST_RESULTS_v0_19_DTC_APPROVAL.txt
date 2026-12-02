@@ -1,0 +1,12 @@
+AIDEN v0.19 — DTC approval workflow test results
+
+Backend: 44 passed
+Android admin DTC static integration (v0.18): 10/10 passed
+Android DTC lookup static integration: 9/9 passed
+Android vehicle selector static integration: 9/9 passed
+Android scaffold static checks: 12/12 passed
+Python bytecode compilation: passed
+OpenAPI regenerated: backend 0.9.0
+
+Not performed: Gradle/Kotlin compilation, APK build/install, physical device testing,
+live HTTPS deployment, or human validation of technical source applicability.

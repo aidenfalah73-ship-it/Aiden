@@ -1,0 +1,20 @@
+AIDEN v0.54 — ECU-to-vehicle configuration binding
+Date: 2026-11-22
+
+Backend regression: 97 passed; 3 subtests passed
+Vehicle options API: 20 passed
+Android vehicle selector static integration: 10/10 passed
+Android admin correction review static integration: 23/23 passed
+Android correction JSON static integration: 5/5 passed
+Android admin DTC static integration: 10/10 passed
+Android ECU selection static integration: 9/9 passed
+Python compileall: passed
+OpenAPI regeneration: passed
+
+Not performed:
+- Gradle/Kotlin compilation or APK build
+- Android device installation/runtime test
+- Live HTTPS deployment/integration
+- Human validation of real OEM ECU applicability
+
+No real vehicle or ECU technical records were added. Test ECU records are synthetic fixtures only.

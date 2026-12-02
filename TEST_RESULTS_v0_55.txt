@@ -1,0 +1,4 @@
+Backend regression: 97 passed, 3 subtests passed
+Migration 010: 5 tests passed
+Python compileall: passed
+Not performed: Gradle/Kotlin compilation, APK build, Android device test, live server deployment.

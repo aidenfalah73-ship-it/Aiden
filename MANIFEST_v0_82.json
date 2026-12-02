@@ -1,0 +1,13 @@
+{
+  "project": "AIDEN",
+  "version": "0.82",
+  "date": "2026-12-01",
+  "type": "backend provenance integration increment",
+  "integrated_read_routes": ["POST /v1/fuses/lookup", "POST /v1/relays/lookup"],
+  "technical_values_modified": false,
+  "apk_built": false,
+  "production_deployed": false,
+  "openai_live_integration": false,
+  "tests": {"pytest_passed": 139, "subtests_passed": 3, "compileall": "passed"},
+  "known_gap": "DTC, components, wiring diagrams and connector pinouts still require provenance gate integration"
+}

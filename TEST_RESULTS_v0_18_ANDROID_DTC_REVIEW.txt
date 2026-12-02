@@ -1,0 +1,14 @@
+AIDEN v0.18 test report
+=======================
+Backend regression: 39 passed
+Android admin DTC review static checks: 10/10 passed
+Android DTC lookup static checks: 9/9 passed
+Android vehicle selector static checks: 9/9 passed
+Android scaffold static checks: 12/12 passed
+Python compilation: passed
+
+Not performed:
+- Gradle/Kotlin compilation (Gradle and Android SDK unavailable)
+- APK build/install
+- Physical device test
+- Live HTTPS deployment/integration

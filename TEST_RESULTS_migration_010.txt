@@ -1,0 +1,10 @@
+test_allows_generic_records_without_ecu (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_allows_generic_records_without_ecu) ... ok
+test_records_migration_version (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_records_migration_version) ... ok
+test_rejects_cross_configuration_component_fitment_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_component_fitment_insert_and_update) ... ok
+test_rejects_cross_configuration_dtc_fitment_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_dtc_fitment_insert_and_update) ... ok
+test_rejects_cross_configuration_wiring_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_wiring_insert_and_update) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.708s
+
+OK

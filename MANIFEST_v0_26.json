@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.26.0",
+  "version_code": 26,
+  "base": "0.25.0",
+  "changes": [
+    "Added a fuse-box overview grouped by approved box name and location type",
+    "Shows the count of documented fuses per box",
+    "Displays only physical location notes present in approved records",
+    "Explicitly reports missing location details and does not invent fuse-box images"
+  ],
+  "validation": {
+    "fuse_box_guide_static": "3 passed",
+    "backend_regression": "56 passed",
+    "gradle_compile": "not run",
+    "apk_build": "not run",
+    "device_test": "not run",
+    "live_api_test": "not run"
+  },
+  "data_added": false
+}

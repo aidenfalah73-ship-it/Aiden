@@ -1,0 +1,22 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.28.0",
+  "release_name": "Chinese make directory search",
+  "changes": [
+    "Optional partial search by Latin make name",
+    "Search by Chinese aliases",
+    "Explicit no_matching_make response and result_count",
+    "Blank and oversized query validation",
+    "Preserved authentication and approved-configuration-only coverage counts"
+  ],
+  "new_technical_vehicle_records": 0,
+  "tests": {
+    "backend_regression": "62 passed",
+    "python_compile": "passed",
+    "android_gradle": "not run",
+    "apk": "not built",
+    "physical_device": "not tested",
+    "live_https": "not tested"
+  },
+  "endpoint": "GET /v1/vehicle/chinese-makes?q=<query>"
+}

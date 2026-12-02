@@ -1,0 +1,20 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.27.0",
+  "release_name": "Chinese make discovery directory",
+  "changes": [
+    "Authenticated Chinese vehicle make discovery endpoint",
+    "Approved configuration counts per make",
+    "Explicit no-technical-coverage disclaimer"
+  ],
+  "new_technical_vehicle_records": 0,
+  "tests": {
+    "backend_regression": "58 passed",
+    "python_compile": "passed",
+    "android_gradle": "not run",
+    "apk": "not built",
+    "physical_device": "not tested"
+  },
+  "endpoint": "GET /v1/vehicle/chinese-makes",
+  "source_reference": "SAE J2012_202509: https://saemobilus.sae.org/standards/j2012_202509-diagnostic-trouble-code-definitions"
+}

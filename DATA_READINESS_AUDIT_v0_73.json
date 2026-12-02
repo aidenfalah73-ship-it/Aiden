@@ -1,0 +1,451 @@
+{
+  "audit_version": "0.73",
+  "mode": "read_only",
+  "technical_values_modified": false,
+  "automatic_approval_performed": false,
+  "datasets_checked": 6,
+  "publish_ready_datasets": 0,
+  "datasets": [
+    {
+      "file": "gm_18_na_118_seed_v0_5.json",
+      "dataset_version": "0.5.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10181671-9999.pdf",
+      "record_counts": {
+        "dtcs": 5,
+        "fitment_links": 35,
+        "procedures": 3
+      },
+      "total_records": 43,
+      "review_state_counts": {
+        "explicit": 43,
+        "pending": 43,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 40
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "dtcs[0] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "dtcs[1] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "dtcs[2] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "dtcs[3] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "dtcs[4] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[0] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[1] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[2] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[3] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[4] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[5] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[6] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[7] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[8] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[9] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[10] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[11] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[12] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[13] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[14] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[15] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[16] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[17] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[18] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[19] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[20] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[21] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[22] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[23] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[24] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[25] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[26] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[27] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[28] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[29] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[30] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[31] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[32] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[33] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "blocker",
+          "code": "RECORD_SOURCE_LOCATOR_MISSING",
+          "detail": "fitment_links[34] لا يحتوي موضع مصدر قابل للتتبع"
+        },
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "43 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_prius_2007_usa_fuses_v0_8.json",
+      "dataset_version": "0.8.0",
+      "declared_state": "pending_review",
+      "source_url": "https://techinfo.toyota.com/t3Portal/document/om-s/OM47568U/pdf/OM47568U.pdf",
+      "record_counts": {
+        "fuse_boxes": 4,
+        "fuse_positions": 52
+      },
+      "total_records": 56,
+      "review_state_counts": {
+        "explicit": 56,
+        "pending": 56,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "56 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_tsb_0009_23_corolla_v0_6.json",
+      "dataset_version": "0.6.1-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10235216-9999.pdf",
+      "record_counts": {
+        "dtcs": 3,
+        "fitments": 9,
+        "procedures": 4
+      },
+      "total_records": 16,
+      "review_state_counts": {
+        "explicit": 16,
+        "pending": 16,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "16 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_corolla_1zzfe_p0325_rm821e_v0_1.json",
+      "dataset_version": "0.1.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0173.pdf",
+      "record_counts": {
+        "dtcs": 1,
+        "diagnostic_procedures": 4,
+        "technical_values_for_human_review": 1
+      },
+      "total_records": 6,
+      "review_state_counts": {
+        "explicit": 6,
+        "pending": 6,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "6 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_corolla_1zzfe_efi_maf_wiring_rm821e_v0_1.json",
+      "dataset_version": "0.1.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": "https://toyotamanuals.gitlab.io/RM01J1E/htmlweb/rm01j1e/rm/rm821e/m_05_0151.pdf",
+      "record_counts": {
+        "circuits": 1
+      },
+      "total_records": 4,
+      "review_state_counts": {
+        "explicit": 4,
+        "pending": 4,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 0
+      },
+      "checks": {
+        "source_url_https": true,
+        "source_locator_present": true,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "4 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    },
+    {
+      "file": "toyota_corolla_2005_1zzfe_usa_fuses_relays_v0_1.json",
+      "dataset_version": "0.1.0-draft",
+      "declared_state": "pending_review_not_published",
+      "source_url": null,
+      "record_counts": {
+        "fuse_boxes": 2,
+        "fuse_positions": 3,
+        "relays": 1
+      },
+      "total_records": 6,
+      "review_state_counts": {
+        "explicit": 6,
+        "pending": 6,
+        "approved_or_published": 0,
+        "missing": 0,
+        "invalid": 0,
+        "missing_source_locator": 0
+      },
+      "checks": {
+        "source_url_https": false,
+        "source_locator_present": false,
+        "vehicle_scope_present": true,
+        "records_review_state_explicit": true
+      },
+      "publish_ready": false,
+      "issues": [
+        {
+          "severity": "blocker",
+          "code": "SOURCE_URL_MISSING_OR_INSECURE",
+          "detail": "المصدر لا يحتوي رابط HTTPS صالحاً"
+        },
+        {
+          "severity": "blocker",
+          "code": "SOURCE_LOCATOR_MISSING",
+          "detail": "لا توجد صفحات أو مواضع مرجعية قابلة للتتبع"
+        },
+        {
+          "severity": "review_required",
+          "code": "HUMAN_REVIEW_PENDING",
+          "detail": "6 سجل/سجلات ما زالت بانتظار المراجعة"
+        },
+        {
+          "severity": "review_required",
+          "code": "NO_APPROVED_RECORDS",
+          "detail": "لا يوجد سجل معتمد؛ يمنع النشر أو تقديمه كإرشاد إصلاح معتمد"
+        }
+      ]
+    }
+  ]
+}

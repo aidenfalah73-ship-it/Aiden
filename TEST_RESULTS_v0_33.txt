@@ -1,0 +1,11 @@
+AIDEN v0.33 test report
+
+Android source-level checks: 10/10 passed
+Backend pytest suite: 65 passed
+Python syntax check for backend/app/main.py: passed
+
+Android Gradle build: NOT RUN (Gradle executable/wrapper unavailable in this environment)
+Device installation/runtime test: NOT RUN
+APK artifact: NOT GENERATED
+
+Scope: component offline cache for approved fuse and relay lookup responses.

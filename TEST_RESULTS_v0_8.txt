@@ -1,0 +1,24 @@
+AIDEN v0.8 — verification report
+Date: 2026-11-17
+
+Fuse-data migration 006:
+- 4/4 tests passed.
+- 52 fuse-position records seeded (50 numbered positions; positions 26 and 27 each split into mutually exclusive HID/halogen variants).
+- 4 logical fuse groups created: 3 mapped from the manual diagrams and 1 unresolved schedule group (positions 15–22); the unresolved group is not asserted as a physical box.
+- 57 technical-evidence rows for this seed (52 fuse positions + 4 fuse-group location records + 1 vehicle-configuration record).
+- All new vehicle/fuse records remain pending_review.
+- Published fuse-position view returns 0 records for this vehicle until approval.
+- No relay records were created because the owner manual does not provide a relay schedule.
+- Foreign-key check passed with zero violations.
+
+Regression suite:
+- Migration 002: PASS.
+- Migration 003: PASS.
+- Migration 004: PASS.
+- Migration 005: PASS (2 tests).
+- Backend API/assistant tests: PASS (13 tests; run from backend directory).
+
+Limitations:
+- The physical location of schedule positions 15–22 is intentionally unresolved because the page's schedule heading and layout grouping are inconsistent.
+- Relay locations, wiring diagrams, pinouts and sensor test values are not included in this source and were not invented.
+- No Android project build or APK installation test was performed in this run.

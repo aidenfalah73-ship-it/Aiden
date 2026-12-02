@@ -1,0 +1,27 @@
+AIDEN v0.17 — DTC review queue validation
+========================================
+Backend regression: 39 passed.
+- 5 new admin DTC review queue tests.
+- Existing correction review, auth, vehicle options, assistant and API tests.
+
+Android static checks:
+- DTC module: 9/9 passed.
+- Vehicle selector: 9/9 passed.
+
+Python compilation: passed.
+OpenAPI regenerated: FastAPI 0.8.0; 20 paths.
+SQLite reference DB integrity_check: ok.
+
+Legacy dashboard check:
+- test_android_dashboard_v0_11.py: 4/11 passed.
+- This v0.11-era static test asserts UI labels and version markers that have since been superseded by the v0.13 vehicle selector and v0.16 DTC screen. It is stale and is not counted as a current release validation; the current DTC and vehicle-selector checks pass.
+
+Not performed:
+- Android Gradle build / APK build / physical device test.
+- Live HTTPS deployment.
+- Human review or publication of pending DTC records.
+
+Safety:
+- New DTC review endpoints are admin-only and read-only.
+- No DTC, fitment, or diagnostic-step records were promoted to approved.
+- No diagnostic values or procedures were fabricated.

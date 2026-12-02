@@ -1,0 +1,16 @@
+{
+  "vehicle_configurations": 11,
+  "dtc_catalog": 7,
+  "dtc_fitments": 44,
+  "fuse_boxes": 4,
+  "fuse_positions": 52,
+  "relay_positions": 0,
+  "technical_evidence": 142,
+  "correction_proposals": 0,
+  "vehicle_configuration_states": {
+    "pending_review": 11
+  },
+  "published_dtc": 0,
+  "published_fuses": 0,
+  "foreign_key_violations": 0
+}

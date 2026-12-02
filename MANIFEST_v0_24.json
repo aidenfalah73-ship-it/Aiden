@@ -1,0 +1,20 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "version": "0.24.0",
+  "version_code": 24,
+  "base_version": "0.23.0",
+  "changes": [
+    "Android FuseApi for authenticated HTTPS fuse lookup",
+    "Android fuse and relay screen connected to dashboard",
+    "Fuse amperage, function, location and source display",
+    "Relay position, number, function and source display"
+  ],
+  "validation": {
+    "backend_tests_passed": 56,
+    "android_static_checks_passed": 11,
+    "python_compile": true,
+    "gradle_build": false,
+    "apk_built": false,
+    "device_tested": false
+  }
+}

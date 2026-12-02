@@ -1,0 +1,18 @@
+test_allows_generic_records_without_ecu (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_allows_generic_records_without_ecu) ... ok
+test_records_migration_version (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_records_migration_version) ... ok
+test_rejects_cross_configuration_component_fitment_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_component_fitment_insert_and_update) ... ok
+test_rejects_cross_configuration_dtc_fitment_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_dtc_fitment_insert_and_update) ... ok
+test_rejects_cross_configuration_wiring_insert_and_update (test_migration_010.EcuConfigurationIntegrityMigrationTests.test_rejects_cross_configuration_wiring_insert_and_update) ... ok
+test_allows_noop_configuration_update_with_linked_records (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_allows_noop_configuration_update_with_linked_records) ... ok
+test_allows_reassignment_when_no_linked_records_exist (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_allows_reassignment_when_no_linked_records_exist) ... ok
+test_blocks_reassignment_when_component_fitment_references_ecu (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_blocks_reassignment_when_component_fitment_references_ecu) ... ok
+test_blocks_reassignment_when_dtc_fitment_references_ecu (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_blocks_reassignment_when_dtc_fitment_references_ecu) ... ok
+test_blocks_reassignment_when_wiring_diagram_references_ecu (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_blocks_reassignment_when_wiring_diagram_references_ecu) ... ok
+test_foreign_key_restricts_deleting_referenced_ecu (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_foreign_key_restricts_deleting_referenced_ecu) ... ok
+test_generic_records_do_not_block_unreferenced_ecu_reassignment (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_generic_records_do_not_block_unreferenced_ecu_reassignment) ... ok
+test_records_migration_version (test_migration_011.EcuReassignmentIntegrityMigrationTests.test_records_migration_version) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.080s
+
+OK

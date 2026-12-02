@@ -1,0 +1,51 @@
+{
+  "schema_migrations": [
+    [
+      1,
+      "initial normalized AIDEN reference schema"
+    ],
+    [
+      2,
+      "field-level technical evidence and controlled correction lifecycle"
+    ],
+    [
+      3,
+      "scoped OEM service bulletin data model and GM 18-NA-118 seed"
+    ]
+  ],
+  "vehicle_configs_from_bulletin": 7,
+  "dtc_catalog": [
+    [
+      "P0101",
+      "generic",
+      "pending_review"
+    ],
+    [
+      "P0171",
+      "generic",
+      "pending_review"
+    ],
+    [
+      "P0172",
+      "generic",
+      "pending_review"
+    ],
+    [
+      "P0300",
+      "generic",
+      "pending_review"
+    ],
+    [
+      "P1101",
+      "manufacturer_specific",
+      "pending_review"
+    ]
+  ],
+  "dtc_fitments_from_bulletin": 35,
+  "service_bulletin_scopes": 7,
+  "service_bulletin_links": 35,
+  "service_bulletin_procedures": 3,
+  "field_evidence_unverified": 59,
+  "published_dtc": 0,
+  "foreign_key_check": []
+}

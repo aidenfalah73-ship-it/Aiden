@@ -1,0 +1,12 @@
+AIDEN v0.34 — validation report
+
+Backend tests: 65 passed (PYTHONPATH=backend python -m pytest -q backend/tests)
+API configuration regression: 3 passed
+Vehicle selector regression: 3 passed
+Android source-level checks: passed for admin DTC review (10/10), component lookup (12/12), DTC lookup (9/9), DTC review decisions (10/10), DTC offline cache (6/6), component offline cache (10/10), vehicle selector, fuse/relay and wiring checks.
+Backend Python compileall: passed
+
+Not run: Android Gradle build, APK generation, installation on physical device, live API integration.
+Reason: no Android SDK/platform configured in this build container, and no real HTTPS backend host has been supplied.
+
+API endpoint is now configured via -PAIDEN_API_BASE_URL=https://REAL-HOST. Empty, non-HTTPS, or example.invalid hosts are rejected.

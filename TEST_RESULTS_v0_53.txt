@@ -1,0 +1,19 @@
+AIDEN v0.53 validation results
+
+Backend:
+  PYTHONPATH=. pytest -q tests
+  92 passed; 3 subtests passed
+
+Vehicle selector regression:
+  PYTHONPATH=backend pytest -q test_vehicle_selector_stale_filter_regression.py
+  3 passed
+
+Additional checks:
+  test_android_admin_correction_review_v0_47.py: 23/23
+  test_android_correction_json_literal_v0_50.py: 5/5
+  test_android_admin_dtc_v0_18.py: 10/10
+  python -m compileall -q backend/app backend/tests: passed
+
+Android Gradle build: not run (Android SDK/build environment unavailable)
+APK generated: no
+Physical device test: not run

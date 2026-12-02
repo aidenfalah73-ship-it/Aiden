@@ -1,0 +1,10 @@
+AIDEN v0.51 validation
+Backend: 88 passed
+Android correction review source checks: 23/23 passed
+Android correction JSON literal checks: 5/5 passed
+Android DTC review source checks: 10/10 passed
+Python compileall: passed
+ZIP integrity: passed (unzip -t)
+Android Gradle build: not run (SDK/build environment unavailable)
+Device test: not run
+APK generated: no

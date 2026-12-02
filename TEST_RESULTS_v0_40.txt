@@ -1,0 +1,22 @@
+AIDEN v0.40.0 test results
+
+Backend suite:
+  cd backend && PYTHONPATH=. python -m pytest -q tests
+  69 passed
+
+Focused wiring endpoint tests:
+  PYTHONPATH=backend python -m pytest -q backend/tests/test_wiring_lookup.py
+  5 passed
+
+Android/source contract checks:
+  python test_wiring_source_metadata_v0_40.py
+  6/6 passed
+
+Python compile:
+  python -m compileall -q backend/app
+  passed
+
+Not run:
+  Gradle build / Kotlin compilation
+  Android device test
+  APK generation

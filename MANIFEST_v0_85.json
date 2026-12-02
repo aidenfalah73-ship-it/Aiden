@@ -1,0 +1,41 @@
+{
+  "project": "AIDEN",
+  "version": "0.85",
+  "date": "2026-12-01",
+  "type": "DTC diagnostic-step evidence linking and publication gate",
+  "based_on": "AIDEN v0.84",
+  "new_database_migration": 18,
+  "required_migrations": [15, 16, 17, 18],
+  "new_record_type": "dtc_diagnostic_steps",
+  "new_admin_endpoint": "POST /v1/admin/dtc/diagnostic-steps/{step_id}/evidence-link",
+  "updated_read_endpoint": "POST /v1/dtc/lookup",
+  "openapi_paths": 47,
+  "migration_preserves_existing_links": true,
+  "technical_values_modified": false,
+  "synthetic_test_data_publishable": false,
+  "chassis_code_manual_confirmation_required": true,
+  "apk_built": false,
+  "android_gradle_build": false,
+  "android_admin_link_ui_connected": false,
+  "production_deployed": false,
+  "openai_live_integration": false,
+  "windows_7_device_test": false,
+  "tests": {
+    "pytest_passed": 151,
+    "subtests_passed": 3,
+    "new_dtc_step_and_migration_tests_passed": 5,
+    "focused_assistant_and_migration_tests_passed": 18,
+    "compileall": "passed",
+    "openapi_regeneration": "matched",
+    "sqlite_migration_chain_through_018": "passed",
+    "foreign_key_violations": 0
+  },
+  "primary_change_files": [
+    "migrations_018_dtc_diagnostic_step_evidence.sql",
+    "backend/app/main.py",
+    "backend/app/provenance_gate.py",
+    "backend/openapi.json",
+    "backend/tests/test_assistant.py",
+    "backend/tests/test_dtc_step_evidence_v085.py"
+  ]
+}

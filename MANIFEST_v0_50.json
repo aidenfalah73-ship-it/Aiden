@@ -1,0 +1,32 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.50",
+  "backend_version": "0.13.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added authenticated allowlisted endpoint to fetch current correction-target field values",
+    "Added paginated authenticated catalogue of registered source documents",
+    "Technician correction form now loads the authoritative old value and makes it read-only",
+    "Technician selects a registered source document instead of typing a source ID",
+    "Server still rechecks old-value equality during proposal submission and requires administrator approval before applying changes",
+    "Added authenticated source-catalogue search across title, publisher, document number, revision and source type",
+    "Escaped SQL LIKE wildcard characters so user search text is treated literally",
+    "Added Android source search field with URL-encoded query and selection reset on new search",
+    "Fixed Android correction form JSON serialization for string, numeric and null current database values; both initial load and field changes now use one JSON-literal serializer"
+  ],
+  "tests": {
+    "backend_pytest": "85 passed",
+    "android_correction_review_source_checks": "23/23 passed",
+    "android_correction_json_literal_regression_checks": "5/5 passed",
+    "python_compileall": "passed",
+    "zip_integrity": "passed (unzip -t)",
+    "android_gradle_build": "not run; Android SDK/build environment unavailable",
+    "device_test": "not run",
+    "apk_generated": false
+  },
+  "android_gradle_build": "not run; Gradle executable and Android SDK unavailable",
+  "device_test": "not run",
+  "apk_generated": false,
+  "notes": "Android version metadata intentionally unchanged; this is a source-level correction fix, not a verified APK release."
+}

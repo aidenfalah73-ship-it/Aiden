@@ -1,0 +1,35 @@
+AIDEN v0.60 verification — 2026-11-26
+
+Backend regression:
+  python -m pytest -q
+  Result: 97 passed, 3 subtests passed
+
+Focused repair-case / workflow / API / report / migration integration:
+  python -m pytest -q test_repair_case_history_v0_54.py test_repair_case_workflow_v0_55.py test_repair_case_api_v0_56.py test_android_repair_case_v0_57.py test_android_repair_report_v0_58.py test_migration_010.py test_migration_011.py test_integration_repair_case_v0_59.py
+  Result: 46 passed
+
+Focused migration-chain / SQLite integrity rerun:
+  Result: 17 passed (overlaps with the focused suite above; not an additive count)
+
+v0.60 offline-cache static integration checks:
+  python test_android_component_wiring_offline_cache_v0_60.py
+  Result: 19/19 passed
+
+Current ECU-selection source/manifest checks:
+  python test_android_ecu_selection_current_v0_60.py
+  Result: 9/9 passed
+
+Python compileall (backend/app and backend/tests): passed
+FastAPI OpenAPI generation: passed; 37 paths; required component, wiring, fuse, relay, DTC, and repair-report routes present
+
+Kotlin source syntax check:
+  kotlinc compiled DtcOfflineCache.kt, ComponentApi.kt, and WiringApi.kt against minimal local stubs for Android Context/SQLite and org.json.
+  Result: compiler exit 0; no syntax/type errors in these three files.
+  Scope limitation: this is not an Android SDK/Gradle build and does not compile MainActivity/Compose or exercise Android SQLite runtime.
+
+Not performed:
+  Android Gradle build / APK generation: NOT RUN (no Gradle executable or wrapper; ANDROID_HOME unset)
+  Physical Android device/emulator test: NOT RUN
+  Backend deployment / HTTPS endpoint configuration: NOT RUN
+  Production database migrations: NOT RUN (no server schema changes in v0.60)
+  Live automotive-data validation / human source approval: NOT performed by this run

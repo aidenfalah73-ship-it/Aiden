@@ -1,0 +1,8 @@
+AIDEN v0.25.0 — Test results
+
+Backend regression: 56 passed.
+Android fuse/relay search static checks: 2 passed.
+Previous fuse/relay integration static checks: 11/11 passed (executed as standalone script).
+
+Not performed: Gradle/Kotlin compilation, APK build, live HTTPS API integration, physical-device test.
+No new technical vehicle data was added.

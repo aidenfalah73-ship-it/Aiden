@@ -1,0 +1,46 @@
+{
+  "version": "0.70",
+  "created_local_date": "2026-11-29",
+  "task": "Toyota Corolla 1ZZ-FE DTC P0325/52 sourced candidate dataset",
+  "files": [
+    {
+      "path": "data/toyota_corolla_1zzfe_p0325_rm821e_v0_1.json",
+      "sha256": "492698633f011920fea0b07b529c2f4e6d389783286d1a6289c55a68d3966c77",
+      "bytes": 4574
+    },
+    {
+      "path": "catalog_readiness_audit_v0_69.py",
+      "sha256": "04b9b352fe1d376af9ea022326c77d7442c7322cc4308d2946fdcec7f3097a2b",
+      "bytes": 7602
+    },
+    {
+      "path": "test_corolla_1zzfe_p0325_v0_70.py",
+      "sha256": "9c6ccb78164049981a51c8c9e4d633982388c7119411d6225e11355844b2e9ee",
+      "bytes": 1567
+    },
+    {
+      "path": "TEST_RESULTS_v0_70.txt",
+      "sha256": "ea1ce9a68348a0a0d3ffe88c0e035ba24ac8666e7b9a7cb809029e57c0b240fa",
+      "bytes": 99
+    },
+    {
+      "path": "DATA_READINESS_AUDIT_v0_70.json",
+      "sha256": "77229245c27650693b2e2e0c2e0c6fa701ab040865041b51819c136b5c661b27",
+      "bytes": 13199
+    },
+    {
+      "path": "ACTUAL_WORK_v0_70_AR.md",
+      "sha256": "31e37d68461e21010681353b3131d8c67157ac41dcb3f54c16d29dfcf31155c7",
+      "bytes": 2407
+    },
+    {
+      "path": "README_v0_70_AR.md",
+      "sha256": "9966f55b2a323b3cd03420404b3c46a82224050fcc977851287561462c28c9a9",
+      "bytes": 884
+    }
+  ],
+  "tests": "17 passed",
+  "compileall": "passed",
+  "automatic_approval": false,
+  "published": false
+}

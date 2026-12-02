@@ -1,0 +1,22 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.22.0",
+  "android_version_code": 22,
+  "backend_version": "0.11.0",
+  "focus": "Authenticated exact-vehicle approved wiring diagram and connector pinout lookup",
+  "validation": {
+    "backend_tests": "51 passed",
+    "android_wiring_static": "13/13",
+    "android_component_static": "12/12",
+    "android_dtc_decision_static": "10/10",
+    "android_dtc_lookup_static": "9/9",
+    "android_vehicle_selector_static": "9/9"
+  },
+  "not_done": [
+    "Gradle/Kotlin compilation and APK build/install",
+    "Physical Android device testing",
+    "Live HTTPS integration test; production API URL remains a placeholder",
+    "Real OEM wiring diagrams and pinout records have not yet been added or verified",
+    "Diagram image/file rendering is not implemented; current screen displays document reference/page/revision and approved pinout metadata"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.42",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Added bounded SQLite offline cache for fuse lookup responses",
+    "Added bounded SQLite offline cache for relay lookup responses",
+    "Exact vehicle and location-aware cache keys",
+    "Offline fallback only for IO failures",
+    "Visible offline freshness warning",
+    "30-day retention and 500-entry limit for component cache",
+    "Wiring lookup now returns source document number, revision and publication date for each approved diagram",
+    "Pinout records expose their own source provenance independently from the parent diagram source",
+    "Android wiring UI displays document provenance for diagrams and individual pin assignments",
+    "ECU-specific wiring requires explicit approved ECU selection; approved ECU options are returned and selectable in Android before loading diagrams",
+    "DTC lookup now requires explicit ECU selection whenever the requested code has any approved ECU-specific fitment, even if generic fitments coexist",
+    "Component/sensor lookup now requires explicit ECU selection whenever approved ECU-specific component fitments exist, even if generic fitments coexist",
+    "Selected ECU lookup continues to include generic and matching ECU-specific records only"
+  ],
+  "tests": {
+    "backend_pytest": "72 passed",
+    "focused_component_ecu_regression": "passed (included in backend suite)",
+    "backend_py_compile": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}

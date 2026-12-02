@@ -1,0 +1,21 @@
+{
+  "project": "AIDEN Project – Iraq",
+  "release": "0.43",
+  "backend_version": "0.13.0",
+  "android_version_code": 42,
+  "android_version_name": "0.42.0",
+  "changes": [
+    "Correction proposals now record the authenticated submitter user ID",
+    "A second pending correction proposal for the same target record and field is rejected with HTTP 409",
+    "Technical data remains unchanged until an authorized administrator approves a proposal",
+    "No unverified automotive technical facts were added"
+  ],
+  "tests": {
+    "backend_pytest": "74 passed",
+    "backend_py_compile": "passed",
+    "ecu_consistency_source_contract": "passed"
+  },
+  "android_gradle_build": "not run",
+  "device_test": "not run",
+  "apk_generated": false
+}
