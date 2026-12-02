@@ -300,24 +300,49 @@ def authorize(authorization: Optional[str], request: Request):
             )
         except jwt.PyJWTError:
             raise HTTPException(401, "Invalid or expired access token")
-        if claims.get("typ") != "access":
+        token_type = claims.get("typ")
+        if token_type == "guest":
+            # Guest JWTs are short-lived and intentionally stateless. Enforce a
+            # strict endpoint allowlist because several read operations use POST.
+            guest_read_routes = {
+                ("GET", "/v1/vehicle/options"),
+                ("GET", "/v1/vehicle/chinese-makes"),
+                ("GET", "/v1/dtc/catalog"),
+                ("GET", "/v1/catalog/withdrawals"),
+                ("GET", "/v1/sources"),
+                ("POST", "/v1/vehicle/resolve"),
+                ("POST", "/v1/vehicle/applicability/check"),
+                ("POST", "/v1/dtc/lookup"),
+                ("POST", "/v1/components/lookup"),
+                ("POST", "/v1/wiring/lookup"),
+                ("POST", "/v1/fuses/lookup"),
+                ("POST", "/v1/relays/lookup"),
+            }
+            if (request.method.upper(), request.url.path) not in guest_read_routes:
+                raise HTTPException(403, "Guest access is read-only")
+            if claims.get("sub") != "guest" or claims.get("role") != "guest":
+                raise HTTPException(401, "Invalid guest token")
+            principal = {"user_id": 0, "display_name": "زائر", "role": "guest",
+                         "account_status": "active", "token_version": 0}
+        elif token_type == "access":
+            try:
+                user_id = int(claims["sub"])
+            except (ValueError, TypeError):
+                raise HTTPException(401, "Invalid access token subject")
+            with db() as conn:
+                row = conn.execute(
+                    "SELECT u.user_id,u.email_normalized,u.username_normalized,u.display_name,u.role,u.account_status,u.token_version, "
+                    "s.revoked_at,s.expires_at FROM app_users u "
+                    "JOIN auth_refresh_sessions s ON s.user_id=u.user_id "
+                    "WHERE u.user_id=? AND s.session_id=?", (user_id, claims["sid"]),
+                ).fetchone()
+                if (not row or row["account_status"] != "active"
+                        or int(row["token_version"]) != int(claims["ver"])
+                        or row["revoked_at"] is not None or int(row["expires_at"]) <= int(time.time())):
+                    raise HTTPException(401, "Account inactive or session revoked")
+                principal = dict(row)
+        else:
             raise HTTPException(401, "Invalid access token type")
-        try:
-            user_id = int(claims["sub"])
-        except (ValueError, TypeError):
-            raise HTTPException(401, "Invalid access token subject")
-        with db() as conn:
-            row = conn.execute(
-                "SELECT u.user_id,u.email_normalized,u.username_normalized,u.display_name,u.role,u.account_status,u.token_version, "
-                "s.revoked_at,s.expires_at FROM app_users u "
-                "JOIN auth_refresh_sessions s ON s.user_id=u.user_id "
-                "WHERE u.user_id=? AND s.session_id=?", (user_id, claims["sid"]),
-            ).fetchone()
-            if (not row or row["account_status"] != "active"
-                    or int(row["token_version"]) != int(claims["ver"])
-                    or row["revoked_at"] is not None or int(row["expires_at"]) <= int(time.time())):
-                raise HTTPException(401, "Account inactive or session revoked")
-            principal = dict(row)
     request.state.user = principal
     key = str(principal["user_id"])
     now = time.time()
@@ -374,6 +399,27 @@ class LogoutRequest(BaseModel):
 
 class AdminRoleRequest(BaseModel):
     role: str = Field(pattern=r"^(admin|technician|standard_user)$")
+
+
+@app.post("/v1/auth/guest")
+def auth_guest(request: Request):
+    """Issue a short-lived, read-only token without creating an account."""
+    if not _auth_configured():
+        raise HTTPException(503, "AIDEN account authentication is not configured")
+    _throttle_auth(request, "guest", request.client.host if request.client else "unknown", 20)
+    now = int(time.time())
+    payload = {
+        "iss": JWT_ISSUER, "aud": JWT_AUDIENCE,
+        "sub": "guest", "iat": now, "exp": now + min(ACCESS_TOKEN_SECONDS, 3600),
+        "jti": str(uuid.uuid4()), "ver": 0, "typ": "guest", "role": "guest",
+    }
+    return {
+        "token_type": "Bearer",
+        "access_token": jwt.encode(payload, JWT_SECRET, algorithm="HS256"),
+        "expires_in": min(ACCESS_TOKEN_SECONDS, 3600),
+        "user": {"user_id": 0, "display_name": "زائر", "role": "guest",
+                 "account_status": "active"},
+    }
 
 
 @app.post("/v1/auth/register", status_code=201)

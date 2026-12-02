@@ -35,6 +35,13 @@ class AuthApi {
         } finally { connection.disconnect() }
     }
 
+    fun guestLogin(): LoginResult {
+        val response = request("/v1/auth/guest", JSONObject())
+        val user = response.getJSONObject("user")
+        return LoginResult("", response.getString("access_token"),
+            user.optString("display_name", "زائر"), user.optString("role", "guest"))
+    }
+
     fun login(identifier: String, password: String): LoginResult {
         val response = request("/v1/auth/login", JSONObject()
             .put("identifier", identifier.trim()).put("password", password).put("device_label", "Android AIDEN"))
