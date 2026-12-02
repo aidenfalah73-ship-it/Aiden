@@ -10,6 +10,14 @@ val aidenApiBaseUrl = providers.gradleProperty("AIDEN_API_BASE_URL").orElse("").
 android {
     namespace = "iq.aiden.app"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     defaultConfig {
         applicationId = "iq.aiden.app"
         minSdk = 26
