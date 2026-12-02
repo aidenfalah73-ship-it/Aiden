@@ -33,7 +33,9 @@ jobs:
           test -d "$source_dir/android"
           test -d "$source_dir/backend"
           test -d "$source_dir/data"
-          cp -a "$source_dir/." .
+          # Keep repository-managed workflows intact. They require the separate
+          # GitHub Actions workflow permission to replace via GITHUB_TOKEN.
+          rsync -a --exclude='.github/' "$source_dir/" .
           rm -f "$archive"
 
       - name: Commit extracted source
