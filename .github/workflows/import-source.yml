@@ -3,6 +3,8 @@ name: Import AIDEN v0.95 source archive
 on:
   push:
     branches: [main]
+    paths:
+      - 'AIDEN_v095_GITHUB_SOURCE_CLEAN.zip'
   workflow_dispatch:
 
 permissions:
