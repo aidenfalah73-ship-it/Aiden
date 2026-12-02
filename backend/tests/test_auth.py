@@ -165,6 +165,31 @@ class AccountAuthTests(unittest.TestCase):
         self.assertEqual(logged_out.status_code, 200)
         self.assertEqual(self.client.get("/v1/auth/me", headers=headers).status_code, 401)
 
+
+    def test_guest_token_is_short_lived_and_read_only(self):
+        response = self.client.post("/v1/auth/guest")
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["user"]["role"], "guest")
+        self.assertNotIn("refresh_token", payload)
+        headers = {"Authorization": "Bearer " + payload["access_token"]}
+
+        # Guest can access approved vehicle catalogue reads.
+        catalogue = self.client.get("/v1/vehicle/options", headers=headers)
+        self.assertEqual(catalogue.status_code, 200)
+
+        # Guest cannot use account identity, admin or mutation endpoints.
+        identity = self.client.get("/v1/auth/me", headers=headers)
+        self.assertEqual(identity.status_code, 403)
+        admin = self.client.post("/v1/admin/users/1/activate", headers=headers)
+        self.assertEqual(admin.status_code, 403)
+        correction = self.client.post("/v1/corrections/proposals", json={
+            "target_table":"fuse_positions", "target_record_id":1,
+            "field_path":"amperage_a", "old_value":10, "proposed_new_value":15,
+            "source_id":1, "reason":"guest must not submit changes"
+        }, headers=headers)
+        self.assertEqual(correction.status_code, 403)
+
     def test_missing_jwt_secret_fails_closed(self):
         previous = main.JWT_SECRET
         try:
