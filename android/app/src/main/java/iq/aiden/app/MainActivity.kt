@@ -166,8 +166,13 @@ class MainActivity : ComponentActivity() {
                                         registerMode = false
                                     } else {
                                         val result = withContext(Dispatchers.IO) { api.login(identifier, password) }
-                                        vault.withSessionLock { vault.save(result.refreshToken) }
-                                        WithdrawalSyncScheduler.schedule(this@MainActivity)
+                                        if (result.refreshToken.isNotBlank()) {
+                                            vault.withSessionLock { vault.save(result.refreshToken) }
+                                            WithdrawalSyncScheduler.schedule(this@MainActivity)
+                                        } else {
+                                            WithdrawalSyncScheduler.cancel(this@MainActivity)
+                                            vault.withSessionLock { vault.clear() }
+                                        }
                                         signedInName = result.displayName; signedInRole = result.role; accessToken = result.accessToken
                                         password = ""
                                     }
@@ -194,6 +199,29 @@ class MainActivity : ComponentActivity() {
                         }
                         TextButton(onClick = { registerMode = !registerMode; message = "" }) {
                             Text(if (registerMode) "لديك حساب؟ تسجيل الدخول" else "إنشاء حساب جديد")
+                        }
+                        if (!registerMode) {
+                            OutlinedButton(
+                                onClick = {
+                                    busy = true
+                                    message = ""
+                                    lifecycleScope.launch {
+                                        try {
+                                            val result = withContext(Dispatchers.IO) { api.guestLogin() }
+                                            WithdrawalSyncScheduler.cancel(this@MainActivity)
+                                            vault.withSessionLock { vault.clear() }
+                                            signedInName = result.displayName
+                                            signedInRole = result.role
+                                            accessToken = result.accessToken
+                                        } catch (e: Exception) {
+                                            message = e.message?.takeIf { it.isNotBlank() }
+                                                ?: "تعذر الدخول كزائر. تحقق من اتصال الخادم."
+                                        } finally { busy = false }
+                                    }
+                                },
+                                enabled = !busy,
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(if (busy) "جارٍ الدخول..." else "الدخول كزائر") }
                         }
                         if (message.isNotBlank()) Text(message, color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium)
@@ -265,19 +293,23 @@ private fun AidenDashboard(
             }
         }
     }
-    LaunchedEffect(accessToken) {
+    LaunchedEffect(accessToken, role) {
         if (accessToken.isNotBlank()) {
-            withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
-            try {
-                val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
-                withdrawalSyncMessage = if (sync.appliedEvents > 0) {
-                    "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
-                } else {
-                    "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
+            if (role.equals("guest", ignoreCase = true)) {
+                withdrawalSyncMessage = "وضع الزائر: قراءة فقط، ولا تُحفظ جلسة حساب."
+            } else {
+                withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
+                try {
+                    val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
+                    withdrawalSyncMessage = if (sync.appliedEvents > 0) {
+                        "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
+                    } else {
+                        "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
+                    }
+                } catch (e: Exception) {
+                    // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
+                    withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
                 }
-            } catch (e: Exception) {
-                // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
-                withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
             }
             reloadOptions(null, null, null, null, null)
         }
