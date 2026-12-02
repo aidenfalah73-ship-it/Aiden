@@ -47,41 +47,42 @@ private fun jsonLiteral(value: Any?): String {
     return array.substring(1, array.length - 1)
 }
 
-@Composable
-private fun AidenEntryScreen() {
-    var splashFinished by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(1800)
-        splashFinished = true
-    }
-    if (splashFinished) {
-        AidenAuthScreen()
-    } else {
-        MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF9BB7D4))) {
-            Surface(Modifier.fillMaxSize(), color = Color(0xFF101820)) {
-                Column(
-                    Modifier.fillMaxSize().padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Image(
-                        painter = painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front),
-                        contentDescription = "BMW E34 classic sedan",
-                        modifier = Modifier.fillMaxWidth().height(190.dp),
-                        contentScale = ContentScale.Fit
-                    )
-                    Spacer(Modifier.height(22.dp))
-                    Text("AIDEN", style = MaterialTheme.typography.displaySmall,
-                        fontWeight = FontWeight.Bold, color = Color(0xFFE5EAF0))
-                    Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFF9BB7D4))
+class MainActivity : ComponentActivity() {
+    @Composable
+    private fun AidenEntryScreen() {
+        var splashFinished by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            delay(1800)
+            splashFinished = true
+        }
+        if (splashFinished) {
+            AidenAuthScreen()
+        } else {
+            MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF9BB7D4))) {
+                Surface(Modifier.fillMaxSize(), color = Color(0xFF101820)) {
+                    Column(
+                        Modifier.fillMaxSize().padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front),
+                            contentDescription = "BMW E34 classic sedan",
+                            modifier = Modifier.fillMaxWidth().height(190.dp),
+                            contentScale = ContentScale.Fit
+                        )
+                        Spacer(Modifier.height(22.dp))
+                        Text("AIDEN", style = MaterialTheme.typography.displaySmall,
+                            fontWeight = FontWeight.Bold, color = Color(0xFFE5EAF0))
+                        Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium,
+                            color = Color(0xFF9BB7D4))
+                    }
                 }
             }
         }
     }
-}
-
-class MainActivity : ComponentActivity() {
+    
+    
     private lateinit var vault: TokenVault
     private val api = AuthApi()
     override fun onCreate(savedInstanceState: Bundle?) {
