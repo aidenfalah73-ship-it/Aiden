@@ -1049,13 +1049,13 @@ private fun AdminDtcReviewQueue(token: String) {
         records.forEach { item ->
             val type = item.optString("entity_type")
             val recordId = item.optInt("record_id")
-            Card(Modifier.fillMaxWidth(), onClick = {
+            Card(onClick = {
                 selected = item; detail = null; error = ""
                 scope.launch {
                     try { detail = withContext(Dispatchers.IO) { api.detail(token, type, recordId) } }
                     catch (e: Exception) { error = e.message ?: "تعذر تحميل تفاصيل السجل" }
                 }
-            }) {
+            }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("${item.optString("code")} · ${when(type) { "catalog" -> "تعريف الكود"; "fitment" -> "انطباق السيارة"; else -> "خطوة تشخيص" }} #$recordId", fontWeight = FontWeight.Bold)
                     Text(item.optString("summary", item.optString("interpretation")), style = MaterialTheme.typography.bodySmall, maxLines = 3)
