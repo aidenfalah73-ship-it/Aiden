@@ -1,0 +1,51 @@
+name: Import AIDEN v0.95 source archive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate and extract uploaded source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="AIDEN_v095_GITHUB_SOURCE_CLEAN.zip"
+          test -s "$archive"
+          unzip -t "$archive"
+          mkdir -p /tmp/aiden-source
+          unzip -q "$archive" -d /tmp/aiden-source
+          source_dir="/tmp/aiden-source/AIDEN_v095_GITHUB_SOURCE"
+          test -d "$source_dir"
+          test -s "$source_dir/.gitignore"
+          test -d "$source_dir/android"
+          test -d "$source_dir/backend"
+          test -d "$source_dir/data"
+          cp -a "$source_dir/." .
+          rm -f "$archive"
+
+      - name: Commit extracted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Import AIDEN v0.95 source tree"
+            git push
+          fi
