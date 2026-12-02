@@ -8,6 +8,7 @@ on:
       - 'migrations_*.sql'
       - 'pytest.ini'
       - '.github/workflows/backend-tests.yml'
+      - '.github/workflows/android-debug-apk.yml'
   pull_request:
     paths:
       - 'backend/**'
