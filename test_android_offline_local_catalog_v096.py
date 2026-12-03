@@ -79,7 +79,8 @@ def test_offline_detail_queries_require_approved_records_active_sources_and_fitm
 def test_android_emulator_workflow_exercises_offline_guest_entry():
     workflow = (ROOT / ".github/workflows/android-debug-apk.yml").read_text(encoding="utf-8")
     assert "uiautomator dump /sdcard/aiden-login.xml" in workflow
-    assert 'node.attrib.get("text") == "الدخول كزائر"' in workflow
+    assert 'n.attrib.get("text")=="الدخول كزائر"' in workflow
+    assert "python3 -c" in workflow
     assert "OFFLINE_GUEST_UI: PASS" in workflow
     assert "الصلاحية: guest" in workflow
 
