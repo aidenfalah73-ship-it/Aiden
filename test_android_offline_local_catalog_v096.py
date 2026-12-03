@@ -30,6 +30,9 @@ def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
     assert "role.equals(\"guest\", ignoreCase = true)" in source
     assert "vehicleApi.options(accessToken" in source
     assert "vehicleApi.resolve(accessToken" in source
+    assert "catch (networkError: java.io.IOException)" in source
+    assert "local to true" in source
+    assert "offlineCatalogMode || role.equals(\"guest\", ignoreCase = true)" in source
 
 
 def test_offline_guest_modules_never_treat_pending_rows_as_approved_technical_data():
