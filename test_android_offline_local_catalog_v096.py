@@ -71,6 +71,9 @@ def test_offline_detail_queries_require_approved_records_active_sources_and_fitm
     assert "f.review_state='approved'" in catalog
     assert "st.review_state='approved'" in catalog
     assert "d.review_state='approved'" in catalog
+    assert "parent.source_id=f.source_id" in catalog
+    assert "parent.source_id=cf.source_id" in catalog
+    assert "parent.source_id=d.source_id" in catalog
 
 
 def test_android_emulator_workflow_exercises_offline_guest_entry():
