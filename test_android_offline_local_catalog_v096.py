@@ -52,6 +52,13 @@ def test_offline_guest_modules_never_treat_pending_rows_as_approved_technical_da
     assert "عدد السجلات $itemLabel المتاحة لهذه السيارة: $approvedCount" in source
 
 
+def test_android_emulator_workflow_exercises_offline_guest_entry():
+    workflow = (ROOT / ".github/workflows/android-debug-apk.yml").read_text(encoding="utf-8")
+    assert "uiautomator dump /sdcard/aiden-login.xml" in workflow
+    assert 'node.attrib.get("text") == "الدخول كزائر"' in workflow
+    assert "OFFLINE_GUEST_UI: PASS" in workflow
+    assert "الصلاحية: guest" in workflow
+
 def test_release_identity_and_artifact_label_match_offline_catalog_release():
     gradle = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
     workflow = (ROOT / ".github/workflows/android-debug-apk.yml").read_text(encoding="utf-8")
