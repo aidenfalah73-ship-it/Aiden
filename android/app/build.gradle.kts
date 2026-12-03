@@ -4,7 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val aidenApiBaseUrl = providers.gradleProperty("AIDEN_API_BASE_URL").orElse("").get().trim()
+val aidenApiBaseUrl = providers.gradleProperty("AIDEN_API_BASE_URL")
+    .orElse(providers.environmentVariable("AIDEN_API_BASE_URL"))
+    .orElse("https://aiden-backend-production.up.railway.app").get().trim()
     .replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
