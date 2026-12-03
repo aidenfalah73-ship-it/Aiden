@@ -49,8 +49,8 @@ jobs:
           gradle --version
           sdkmanager --list_installed
 
-      - name: Build debug APK
-        run: gradle --no-daemon --stacktrace --warning-mode all -p android :app:assembleDebug
+      - name: Build debug APK with production API endpoint
+        run: gradle --no-daemon --stacktrace --warning-mode all -p android -PAIDEN_API_BASE_URL=https://aiden-backend-production.up.railway.app :app:assembleDebug
 
       - name: Generate APK SHA-256 checksum
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
