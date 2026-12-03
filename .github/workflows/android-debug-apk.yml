@@ -52,6 +52,9 @@ jobs:
       - name: Build debug APK with production API endpoint
         run: gradle --no-daemon --stacktrace --warning-mode all -p android -PAIDEN_API_BASE_URL=https://aiden-backend-production.up.railway.app :app:assembleDebug
 
+      - name: Verify offline SQLite database is packaged in the APK
+        run: |
+          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -F 'assets/aiden_reference_v0_1.sqlite'
       - name: Generate APK SHA-256 checksum
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
 
