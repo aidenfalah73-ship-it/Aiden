@@ -23,6 +23,14 @@ def test_offline_catalog_opens_bundled_database_read_only_and_refreshes_on_relea
     assert "v_published_component_fitments" in source
 
 
+
+def test_offline_catalog_filters_vehicle_options_and_resolution_to_approved_active_sources():
+    source = (AUTH / "OfflineVehicleCatalog.kt").read_text(encoding="utf-8")
+    assert "WHERE v.record_state='approved'" in source
+    assert "src.source_state='active'" in source
+    assert "SELECT DISTINCT m.make_name $from $filters ORDER BY m.make_name" in source
+    assert "AND lower(mo.model_name)=lower(?)" in source
+
 def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
     source = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
     assert "offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)" in source
