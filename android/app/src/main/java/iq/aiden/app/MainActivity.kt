@@ -530,10 +530,10 @@ private fun AidenDashboard(
             "VEHICLE_REQUIRED" -> Text("يجب مطابقة السيارة مع قاعدة البيانات قبل فتح المعلومات الفنية.", color = MaterialTheme.colorScheme.error)
             "ADMIN_REVIEW" -> if (role.equals("admin", ignoreCase = true)) AdminCorrectionReview(accessToken) else Text("هذه الشاشة للمسؤول فقط.", color = MaterialTheme.colorScheme.error)
             "CORRECTION_SUBMIT" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) CorrectionSubmissionScreen(accessToken) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
-            "FUSES" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("الفيوزات والريليات", offlineCatalog.summary(offlineConfigurationId!!).let { it.fuses + it.relays }, "فيوز/ريليه منشور ومعتمد") else FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
-            "DTC" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("أكواد الأعطال DTC", offlineCatalog.summary(offlineConfigurationId!!).dtc, "كود/تطبيق منشور ومعتمد") else DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "SENSORS" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("الحساسات وطرق الفحص", offlineCatalog.summary(offlineConfigurationId!!).components, "مكوّن منشور ومعتمد") else ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "WIRING" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("المخططات الكهربائية", offlineCatalog.summary(offlineConfigurationId!!).wiring, "مخطط منشور ومعتمد") else WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "FUSES" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "FUSES") else FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
+            "DTC" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "DTC") else DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "SENSORS" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "SENSORS") else ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "WIRING" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "WIRING") else WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
             "REPAIR_CASES" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) RepairCaseScreen(accessToken, make, model, year, engine, market, trim.ifBlank { null }) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
             "" -> Text("اختر قسماً بعد مطابقة السيارة.", style = MaterialTheme.typography.bodySmall)
             else -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { Text("القسم: ${modules.firstOrNull { it.second == selectedModule }?.first ?: selectedModule}", fontWeight = FontWeight.SemiBold); Text("هذا القسم سيُفعّل بعد ربط بياناته الفنية المنشورة والمعتمدة.", style = MaterialTheme.typography.bodySmall) } }
@@ -555,6 +555,82 @@ private fun OfflineModuleNotice(title: String, approvedCount: Int, itemLabel: St
                 Text("السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية.")
             } else {
                 Text("توجد سجلات منشورة ومعتمدة، لكن واجهة عرض تفاصيلها المحلية ما زالت قيد الربط.")
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun OfflineCatalogDetailScreen(
+    catalog: OfflineVehicleCatalog,
+    configurationId: Int,
+    section: String
+) {
+    var records by remember(catalog, configurationId, section) {
+        mutableStateOf<List<iq.aiden.app.auth.OfflineCatalogEntry>>(emptyList())
+    }
+    var loading by remember(catalog, configurationId, section) { mutableStateOf(true) }
+    var error by remember(catalog, configurationId, section) { mutableStateOf("") }
+
+    val heading = when (section) {
+        "DTC" -> "أكواد الأعطال وإجراءات التشخيص"
+        "FUSES" -> "الفيوزات والريليات"
+        "SENSORS" -> "الحساسات والمكوّنات وطرق الفحص"
+        "WIRING" -> "المخططات والفيش وأطراف التوصيل"
+        else -> "بيانات فنية محلية"
+    }
+
+    LaunchedEffect(catalog, configurationId, section) {
+        loading = true
+        error = ""
+        try {
+            records = withContext(Dispatchers.IO) {
+                catalog.details(configurationId, section)
+            }
+        } catch (e: Exception) {
+            error = e.message ?: "تعذر قراءة قاعدة البيانات المحلية"
+            records = emptyList()
+        } finally {
+            loading = false
+        }
+    }
+
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(heading, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("المعلومات تُقرأ من SQLite داخل الجهاز، ولا تحتاج اتصالاً بالخادم.")
+        if (loading) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(10.dp))
+                Text("جاري قراءة البيانات المحلية…")
+            }
+        }
+        if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
+        if (!loading && error.isBlank() && records.isEmpty()) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("لا توجد حالياً تفاصيل منشورة ومعتمدة لهذا القسم.", fontWeight = FontWeight.SemiBold)
+                    Text("تُعرض فقط السجلات المرتبطة بمصدر فعّال ودليل انطباق معتمد. السجلات قيد المراجعة لا تظهر كتعليمات إصلاح.")
+                }
+            }
+        }
+        records.forEach { record ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(record.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    if (record.subtitle.isNotBlank()) {
+                        Text(record.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    if (record.details.isNotBlank()) Text(record.details)
+                    if (record.sourceTitle.isNotBlank()) {
+                        Divider()
+                        Text("المصدر: " + record.sourceTitle, style = MaterialTheme.typography.labelSmall)
+                    }
+                    if (record.sourceUrl.isNotBlank()) {
+                        Text(record.sourceUrl, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                    }
+                }
             }
         }
     }
