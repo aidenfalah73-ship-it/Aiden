@@ -4,7 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val aidenApiBaseUrl = providers.gradleProperty("AIDEN_API_BASE_URL").orElse("").get().trim()
+val aidenApiBaseUrl = providers.gradleProperty("AIDEN_API_BASE_URL")
+    .orElse(providers.environmentVariable("AIDEN_API_BASE_URL"))
+    .orElse("https://aiden-backend-production.up.railway.app").get().trim()
     .replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
@@ -24,8 +26,7 @@ android {
         targetSdk = 35
         versionCode = 96
         versionName = "0.96.0"
-        // Set with -PAIDEN_API_BASE_URL=https://your-real-api-host when a backend is deployed.
-        // Empty by default: the app must not silently target a fake or invented server.
+        // Defaults to the verified AIDEN production API; Gradle property or environment variable may override it.
         buildConfigField("String", "API_BASE_URL", "\"${aidenApiBaseUrl}\"")
     }
     buildFeatures { compose = true; buildConfig = true }
