@@ -20,8 +20,6 @@ jobs:
     name: Build and emulator-smoke-test Android debug APK
     runs-on: ubuntu-22.04
     timeout-minutes: 50
-    env:
-      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout AIDEN
         uses: actions/checkout@v4
@@ -76,6 +74,15 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Enable KVM access when available
+        run: |
+          if [ -e /dev/kvm ]; then
+            sudo chmod 666 /dev/kvm
+            ls -l /dev/kvm
+          else
+            echo "KVM device is not available on this runner."
+          fi
+
       - name: Install and launch AIDEN on Android emulator
         id: emulator-test
         uses: reactivecircus/android-emulator-runner@v2
@@ -87,7 +94,6 @@ jobs:
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          disable-linux-hw-accel: true
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop iq.aiden.app
