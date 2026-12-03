@@ -28,6 +28,7 @@ import iq.aiden.app.auth.AdminReviewApi
 import iq.aiden.app.auth.AdminDtcReviewApi
 import iq.aiden.app.auth.DtcApi
 import iq.aiden.app.auth.DtcRecord
+import iq.aiden.app.auth.OfflineVehicleCatalog
 import iq.aiden.app.auth.CorrectionProposal
 import iq.aiden.app.auth.CorrectionSubmission
 import iq.aiden.app.auth.SourceDocument
@@ -243,6 +244,8 @@ private fun AidenDashboard(
     var market by remember { mutableStateOf("") }
     var trim by remember { mutableStateOf("") }
     var vehicleConfirmed by remember { mutableStateOf(false) }
+    var offlineVehicle by remember { mutableStateOf(false) }
+    var offlineConfigurationId by remember { mutableStateOf<Int?>(null) }
     var selectedModule by remember { mutableStateOf("") }
     var vehicleError by remember { mutableStateOf("") }
     var options by remember { mutableStateOf(iq.aiden.app.auth.VehicleOptions()) }
@@ -256,6 +259,7 @@ private fun AidenDashboard(
     val appContext = LocalContext.current.applicationContext
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
     val vehicleApi = remember { VehicleApi() }
+    val offlineCatalog = remember(appContext) { OfflineVehicleCatalog(appContext) }
     val scope = rememberCoroutineScope()
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
@@ -267,6 +271,8 @@ private fun AidenDashboard(
     ) {
         loadingOptions = true
         vehicleConfirmed = false
+        offlineVehicle = false
+        offlineConfigurationId = null
         selectedModule = ""
         ecuOptions = emptyList()
         ecuPickerOpen = false
@@ -275,11 +281,15 @@ private fun AidenDashboard(
         scope.launch {
             try {
                 options = withContext(Dispatchers.IO) {
-                    vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                    if (role.equals("guest", ignoreCase = true)) {
+                        offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                    } else {
+                        vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                    }
                 }
                 vehicleError = ""
             } catch (e: Exception) {
-                vehicleError = e.message ?: "تعذر تحميل خيارات السيارة"
+                vehicleError = e.message ?: "تعذر تحميل خيارات السيارة من قاعدة البيانات"
             } finally {
                 loadingOptions = false
             }
@@ -287,7 +297,8 @@ private fun AidenDashboard(
     }
     LaunchedEffect(accessToken, role) {
         if (role.equals("guest", ignoreCase = true)) {
-            withdrawalSyncMessage = "وضع الزائر دون اتصال: دخول محلي بلا حساب أو سيرفر. بيانات السيارة تحتاج اتصالاً عند توفرها."
+            withdrawalSyncMessage = "وضع الزائر: قاعدة السيارات موجودة داخل الجهاز وتعمل دون إنترنت."
+            reloadOptions(null, null, null, null, null)
         } else if (accessToken.isNotBlank()) {
             withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
             try {
@@ -298,7 +309,6 @@ private fun AidenDashboard(
                     "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
                 }
             } catch (e: Exception) {
-                // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
                 withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
             }
             reloadOptions(null, null, null, null, null)
@@ -306,6 +316,41 @@ private fun AidenDashboard(
     }
 
     fun resolveSelectedVehicle(ecuId: Int? = null) {
+        if (role.equals("guest", ignoreCase = true)) {
+            vehicleError = ""
+            loadingOptions = true
+            scope.launch {
+                try {
+                    val local = withContext(Dispatchers.IO) {
+                        offlineCatalog.resolve(make, model, year, engine, market, trim.ifBlank { null })
+                    }
+                    if (local == null) {
+                        vehicleConfirmed = false
+                        offlineVehicle = false
+                        offlineConfigurationId = null
+                        vehicleError = "السيارة غير موجودة في قاعدة الجهاز أو أن اختيارها غير محدد بشكل فريد."
+                    } else if (local.candidateCount > 1) {
+                        vehicleConfirmed = false
+                        vehicleError = "توجد أكثر من تهيئة مطابقة محلياً؛ حدد الفئة بدقة."
+                    } else {
+                        vehicleConfirmed = true
+                        offlineVehicle = true
+                        offlineConfigurationId = local.configurationId
+                        selectedEcuId = null
+                        selectedEcuLabel = ""
+                        vehicleError = "تم اختيار السيارة من قاعدة الجهاز. حالة التعريف: ${local.reviewState}. السجلات الفنية غير معتمدة ما لم تظهر منشورة."
+                    }
+                } catch (e: Exception) {
+                    vehicleConfirmed = false
+                    offlineVehicle = false
+                    offlineConfigurationId = null
+                    vehicleError = e.message ?: "تعذر فتح قاعدة السيارات المحلية."
+                } finally { loadingOptions = false }
+            }
+            return
+        }
+        offlineVehicle = false
+        offlineConfigurationId = null
         vehicleError = ""
         if (ecuId == null) selectedEcuId = null
         loadingOptions = true
@@ -386,7 +431,7 @@ private fun AidenDashboard(
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("حدد السيارة من قاعدة البيانات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("الخيارات تُحمّل من الخادم؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
+                Text(if (role.equals("guest", ignoreCase = true)) "الخيارات تُحمّل من قاعدة SQLite داخل الجهاز، ولا تحتاج اتصالاً." else "الخيارات تُحمّل من قاعدة البيانات؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
                 @Composable fun pick(label: String, key: String, value: String, enabled: Boolean) {
                     OutlinedButton(onClick = { picker = key }, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text("$label: ${value.ifBlank { "اختر" }}") }
                 }
@@ -409,7 +454,7 @@ private fun AidenDashboard(
                     }
                 }, enabled = !loadingOptions && make.isNotBlank() && model.isNotBlank() && year.isNotBlank() && engine.isNotBlank() && market.isNotBlank() && (options.trims.size <= 1 || trim.isNotBlank()), modifier = Modifier.fillMaxWidth()) { Text("مطابقة السيارة مع قاعدة البيانات") }
                 if (vehicleError.isNotBlank()) Text(vehicleError, color = if (vehicleConfirmed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                if (vehicleConfirmed) Text("مطابقة معتمدة: $make $model $year — $engine — $market ${trim}" +
+                if (vehicleConfirmed) Text((if (offlineVehicle) "اختيار محلي (ليس اعتماداً فنياً): " else "مطابقة معتمدة: ") + "$make $model $year — $engine — $market ${trim}" +
                     if (selectedEcuLabel.isNotBlank()) "\nECU: $selectedEcuLabel" else "", color = MaterialTheme.colorScheme.primary)
                 if (ecuPickerOpen) AlertDialog(
                     onDismissRequest = { ecuPickerOpen = false },
@@ -466,10 +511,10 @@ private fun AidenDashboard(
             "VEHICLE_REQUIRED" -> Text("يجب مطابقة السيارة مع قاعدة البيانات قبل فتح المعلومات الفنية.", color = MaterialTheme.colorScheme.error)
             "ADMIN_REVIEW" -> if (role.equals("admin", ignoreCase = true)) AdminCorrectionReview(accessToken) else Text("هذه الشاشة للمسؤول فقط.", color = MaterialTheme.colorScheme.error)
             "CORRECTION_SUBMIT" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) CorrectionSubmissionScreen(accessToken) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
-            "FUSES" -> FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
-            "DTC" -> DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "SENSORS" -> ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "WIRING" -> WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "FUSES" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("الفيوزات والريليات", offlineCatalog.summary(offlineConfigurationId!!).let { it.fuses + it.relays }, "فيوز/ريليه منشور ومعتمد") else FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
+            "DTC" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("أكواد الأعطال DTC", offlineCatalog.summary(offlineConfigurationId!!).dtc, "كود/تطبيق منشور ومعتمد") else DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "SENSORS" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("الحساسات وطرق الفحص", offlineCatalog.summary(offlineConfigurationId!!).components, "مكوّن منشور ومعتمد") else ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "WIRING" -> if (offlineVehicle && offlineConfigurationId != null) OfflineModuleNotice("المخططات الكهربائية", offlineCatalog.summary(offlineConfigurationId!!).wiring, "مخطط منشور ومعتمد") else WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
             "REPAIR_CASES" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) RepairCaseScreen(accessToken, make, model, year, engine, market, trim.ifBlank { null }) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
             "" -> Text("اختر قسماً بعد مطابقة السيارة.", style = MaterialTheme.typography.bodySmall)
             else -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { Text("القسم: ${modules.firstOrNull { it.second == selectedModule }?.first ?: selectedModule}", fontWeight = FontWeight.SemiBold); Text("هذا القسم سيُفعّل بعد ربط بياناته الفنية المنشورة والمعتمدة.", style = MaterialTheme.typography.bodySmall) } }
@@ -478,6 +523,23 @@ private fun AidenDashboard(
     }
 }
 
+
+@Composable
+private fun OfflineModuleNotice(title: String, approvedCount: Int, itemLabel: String) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("هذه الشاشة تقرأ من قاعدة البيانات الموجودة داخل الجهاز.")
+            Text("عدد السجلات $itemLabel المتاحة لهذه السيارة: $approvedCount")
+            if (approvedCount == 0) {
+                Text("لا توجد حالياً سجلات منشورة ومعتمدة لهذا القسم في النسخة المحلية.", color = MaterialTheme.colorScheme.error)
+                Text("السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية.")
+            } else {
+                Text("توجد سجلات منشورة ومعتمدة في قاعدة الجهاز.")
+            }
+        }
+    }
+}
 
 @Composable
 private fun ComponentLookupScreen(token: String, make: String, model: String, year: String, engine: String, market: String, trim: String, ecuId: Int?) {
