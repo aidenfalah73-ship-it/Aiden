@@ -84,11 +84,8 @@ jobs:
           profile: pixel_2
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-        env:
-          ANDROID_I_WANT_MY_TCG: yes
           disable-animations: true
           disable-linux-hw-accel: true
-          env: ANDROID_I_WANT_MY_TCG: yes
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop iq.aiden.app
@@ -104,7 +101,7 @@ jobs:
             for node in root.iter("node"):
                 if node.attrib.get("text") == "الدخول كزائر":
                     bounds = node.attrib.get("bounds", "")
-                    match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
+                    match = re.fullmatch(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]", bounds)
                     if match:
                         x1, y1, x2, y2 = map(int, match.groups())
                         with open("guest-tap.txt", "w", encoding="utf-8") as f:
@@ -137,6 +134,8 @@ jobs:
             fi
             adb shell screencap -p /sdcard/aiden-emulator.png
             adb pull /sdcard/aiden-emulator.png aiden-emulator.png
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
 
       - name: Report emulator test result
         if: always()
