@@ -1,4 +1,5 @@
 from pathlib import Path
+import sqlite3
 
 ROOT = Path(__file__).resolve().parent
 AUTH = ROOT / "android/app/src/main/java/iq/aiden/app/auth"
@@ -8,6 +9,29 @@ def test_reference_database_is_bundled_as_android_asset():
     asset = ROOT / "android/app/src/main/assets/aiden_reference_v0_1.sqlite"
     assert asset.is_file()
     assert asset.stat().st_size > 100_000
+
+
+def test_bundled_sqlite_contains_all_consumer_views_and_evidence_gate():
+    asset = ROOT / "android/app/src/main/assets/aiden_reference_v0_1.sqlite"
+    db = sqlite3.connect(f"file:{asset}?mode=ro", uri=True)
+    try:
+        objects = {
+            row[0]
+            for row in db.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view')")
+        }
+    finally:
+        db.close()
+    required = {
+        "eligible_technical_evidence_links",
+        "v_published_dtc",
+        "v_published_dtc_fitments",
+        "v_published_fuse_positions",
+        "v_published_relay_positions",
+        "v_published_component_fitments",
+        "v_published_component_tests",
+        "v_published_connector_pinouts",
+    }
+    assert required <= objects, f"Missing local SQLite objects: {sorted(required - objects)}"
 
 
 def test_offline_catalog_opens_bundled_database_read_only_and_refreshes_on_release():
