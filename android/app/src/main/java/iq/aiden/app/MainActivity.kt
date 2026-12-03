@@ -444,6 +444,13 @@ private fun AidenDashboard(
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("حدد السيارة من قاعدة البيانات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                 Text(if (role.equals("guest", ignoreCase = true)) "الخيارات تُحمّل من قاعدة SQLite داخل الجهاز، ولا تحتاج اتصالاً." else "الخيارات تُحمّل من قاعدة البيانات؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
+                if (role.equals("guest", ignoreCase = true) && !loadingOptions && options.makes.isEmpty()) {
+                    Text(
+                        "قاعدة السيارات موجودة محلياً، لكن لا توجد حالياً مركبات معتمدة للعرض. السجلات قيد المراجعة مخفية حفاظاً على دقة المعلومات.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
                 @Composable fun pick(label: String, key: String, value: String, enabled: Boolean) {
                     OutlinedButton(onClick = { picker = key }, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text("$label: ${value.ifBlank { "اختر" }}") }
                 }
