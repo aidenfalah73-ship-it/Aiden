@@ -1,0 +1,70 @@
+name: AIDEN Offline Reference Database Audit
+
+on:
+  pull_request:
+    paths:
+      - 'aiden_reference_v0_1.sqlite'
+      - '.github/workflows/offline-db-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'aiden_reference_v0_1.sqlite'
+      - '.github/workflows/offline-db-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect SQLite integrity, schema, and publishable data
+        run: |
+          python3 - <<'PY'
+          import json, sqlite3
+          path = "aiden_reference_v0_1.sqlite"
+          db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+          integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+          print("SQLITE_INTEGRITY:", integrity)
+          if integrity != "ok":
+              raise SystemExit("SQLite integrity check failed")
+          tables = [r[0] for r in db.execute(
+              "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+          )]
+          views = [r[0] for r in db.execute(
+              "SELECT name FROM sqlite_master WHERE type='view' ORDER BY name"
+          )]
+          print("TABLES:", json.dumps(tables))
+          print("VIEWS:", json.dumps(views))
+          required = {"vehicle_makes", "vehicle_models", "vehicle_configurations",
+                      "source_documents", "dtc_catalog", "fuse_boxes",
+                      "fuse_positions", "relay_positions", "component_catalog",
+                      "component_fitments", "component_tests", "wiring_diagrams",
+                      "connector_pinouts"}
+          missing = sorted(required - set(tables))
+          print("MISSING_REQUIRED_TABLES:", json.dumps(missing))
+          if missing:
+              raise SystemExit("Reference database schema is incomplete")
+          for table in sorted(required):
+              count = db.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
+              print(f"ROW_COUNT {table}: {count}")
+          for table, column in [
+              ("vehicle_configurations", "record_state"),
+              ("dtc_catalog", "review_state"),
+              ("fuse_boxes", "review_state"),
+              ("fuse_positions", "review_state"),
+              ("relay_positions", "review_state"),
+              ("component_fitments", "review_state"),
+              ("component_tests", "review_state"),
+              ("wiring_diagrams", "review_state"),
+              ("connector_pinouts", "review_state"),
+          ]:
+              cols = {r[1] for r in db.execute(f'PRAGMA table_info("{table}")')}
+              if column in cols:
+                  counts = db.execute(
+                      f'SELECT "{column}", COUNT(*) FROM "{table}" GROUP BY "{column}" ORDER BY "{column}"'
+                  ).fetchall()
+                  print(f"REVIEW_STATES {table}:", json.dumps(counts))
+          db.close()
+          PY
