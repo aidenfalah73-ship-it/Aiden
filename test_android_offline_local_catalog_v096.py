@@ -41,6 +41,7 @@ def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
     assert "catch (networkError: java.io.IOException)" in source
     assert "local to true" in source
     assert "offlineCatalogMode || role.equals(\"guest\", ignoreCase = true)" in source
+    assert "لا توجد حالياً مركبات معتمدة للعرض" in source
 
 
 def test_offline_guest_modules_never_treat_pending_rows_as_approved_technical_data():
