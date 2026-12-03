@@ -181,6 +181,7 @@ class OfflineVehicleCatalog(context: Context) {
                    s.title, COALESCE(s.url,'')
             FROM dtc_diagnostic_steps st
             JOIN dtc_fitments f ON f.dtc_fitment_id=st.dtc_fitment_id AND f.review_state='approved'
+            JOIN source_documents fs ON fs.source_id=f.source_id AND fs.source_state='active'
             JOIN v_published_dtc d ON d.dtc_id=f.dtc_id
             JOIN source_documents s ON s.source_id=st.source_id AND s.source_state='active'
             JOIN eligible_technical_evidence_links el
@@ -191,6 +192,7 @@ class OfflineVehicleCatalog(context: Context) {
                   SELECT 1 FROM eligible_technical_evidence_links parent
                   WHERE parent.technical_record_type='dtc_fitments'
                     AND parent.technical_record_id=f.dtc_fitment_id
+                    AND parent.source_id=f.source_id
               )
             ORDER BY d.code, st.step_order
         """.trimIndent())
@@ -259,6 +261,12 @@ class OfflineVehicleCatalog(context: Context) {
               ON el.technical_record_type='component_tests'
              AND el.technical_record_id=t.component_test_id AND el.source_id=t.source_id
             WHERE cf.configuration_id=?
+              AND EXISTS (
+                  SELECT 1 FROM eligible_technical_evidence_links parent
+                  WHERE parent.technical_record_type='component_fitments'
+                    AND parent.technical_record_id=cf.component_fitment_id
+                    AND parent.source_id=cf.source_id
+              )
             ORDER BY c.component_name, t.test_name
         """.trimIndent())
         return fitments + tests
@@ -305,6 +313,7 @@ class OfflineVehicleCatalog(context: Context) {
                   SELECT 1 FROM eligible_technical_evidence_links parent
                   WHERE parent.technical_record_type='wiring_diagrams'
                     AND parent.technical_record_id=d.diagram_id
+                    AND parent.source_id=d.source_id
               )
             ORDER BY p.connector_ref, p.pin_label
         """.trimIndent())
