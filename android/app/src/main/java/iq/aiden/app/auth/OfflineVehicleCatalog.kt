@@ -140,7 +140,22 @@ class OfflineVehicleCatalog(context: Context) {
             fuses = count("SELECT COUNT(*) FROM v_published_fuse_positions WHERE configuration_id=?"),
             relays = count("SELECT COUNT(*) FROM v_published_relay_positions WHERE configuration_id=?"),
             components = count("SELECT COUNT(*) FROM v_published_component_fitments WHERE configuration_id=?"),
-            wiring = count("SELECT COUNT(*) FROM wiring_diagrams WHERE configuration_id=? AND review_state='approved'")
+            wiring = count("""
+                SELECT COUNT(*)
+                FROM wiring_diagrams d
+                JOIN source_documents ds ON ds.source_id=d.source_id AND ds.source_state='active'
+                JOIN vehicle_configurations v ON v.configuration_id=d.configuration_id AND v.record_state='approved'
+                WHERE d.configuration_id=? AND d.review_state='approved'
+                  AND (v.source_id IS NULL OR EXISTS (
+                      SELECT 1 FROM source_documents vs
+                      WHERE vs.source_id=v.source_id AND vs.source_state='active'
+                  ))
+                  AND (d.ecu_id IS NULL OR EXISTS (
+                      SELECT 1 FROM ecu_modules e
+                      JOIN source_documents es ON es.source_id=e.source_id AND es.source_state='active'
+                      WHERE e.ecu_id=d.ecu_id AND e.review_state='approved'
+                  ))
+            """.trimIndent())
         )
     }
 }
