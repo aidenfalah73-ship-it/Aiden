@@ -245,6 +245,7 @@ private fun AidenDashboard(
     var trim by remember { mutableStateOf("") }
     var vehicleConfirmed by remember { mutableStateOf(false) }
     var offlineVehicle by remember { mutableStateOf(false) }
+    var offlineCatalogMode by remember { mutableStateOf(false) }
     var offlineConfigurationId by remember { mutableStateOf<Int?>(null) }
     var selectedModule by remember { mutableStateOf("") }
     var vehicleError by remember { mutableStateOf("") }
@@ -282,9 +283,19 @@ private fun AidenDashboard(
             try {
                 options = withContext(Dispatchers.IO) {
                     if (role.equals("guest", ignoreCase = true)) {
+                        offlineCatalogMode = true
                         offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
                     } else {
-                        vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                        try {
+                            vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                                .also { offlineCatalogMode = false }
+                        } catch (networkError: java.io.IOException) {
+                            val local = offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                            if (local.makes.isEmpty()) throw networkError
+                            offlineCatalogMode = true
+                            withdrawalSyncMessage = "الخادم غير متاح؛ تم استخدام قاعدة السيارات المحلية على الجهاز."
+                            local
+                        }
                     }
                 }
                 vehicleError = ""
@@ -316,7 +327,7 @@ private fun AidenDashboard(
     }
 
     fun resolveSelectedVehicle(ecuId: Int? = null) {
-        if (role.equals("guest", ignoreCase = true)) {
+        if (offlineCatalogMode || role.equals("guest", ignoreCase = true)) {
             vehicleError = ""
             loadingOptions = true
             scope.launch {
@@ -535,7 +546,7 @@ private fun OfflineModuleNotice(title: String, approvedCount: Int, itemLabel: St
                 Text("لا توجد حالياً سجلات منشورة ومعتمدة لهذا القسم في النسخة المحلية.", color = MaterialTheme.colorScheme.error)
                 Text("السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية.")
             } else {
-                Text("توجد سجلات منشورة ومعتمدة في قاعدة الجهاز.")
+                Text("توجد سجلات منشورة ومعتمدة، لكن واجهة عرض تفاصيلها المحلية ما زالت قيد الربط.")
             }
         }
     }
