@@ -1,6 +1,7 @@
 package iq.aiden.app.auth
 
 import android.content.Context
+import iq.aiden.app.BuildConfig
 import android.database.sqlite.SQLiteDatabase
 import java.io.File
 import java.io.FileOutputStream
@@ -29,13 +30,16 @@ class OfflineVehicleCatalog(context: Context) {
 
     private fun databaseFile(): File {
         val target = File(appContext.filesDir, "aiden_reference_v0_1.sqlite")
-        if (!target.exists() || target.length() == 0L) {
+        val preferences = appContext.getSharedPreferences("aiden_offline_catalog", Context.MODE_PRIVATE)
+        val bundledVersion = preferences.getInt("bundled_db_version", -1)
+        if (!target.exists() || target.length() == 0L || bundledVersion != BuildConfig.VERSION_CODE) {
             val temporary = File(appContext.filesDir, "aiden_reference_v0_1.sqlite.tmp")
             appContext.assets.open("aiden_reference_v0_1.sqlite").use { input ->
                 FileOutputStream(temporary).use { output -> input.copyTo(output) }
             }
             if (target.exists()) target.delete()
             check(temporary.renameTo(target)) { "تعذر تجهيز قاعدة البيانات المحلية" }
+            preferences.edit().putInt("bundled_db_version", BuildConfig.VERSION_CODE).apply()
         }
         check(target.exists() && target.length() > 0L) { "قاعدة البيانات المحلية غير متوفرة داخل التطبيق" }
         return target
