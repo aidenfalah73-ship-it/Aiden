@@ -102,39 +102,13 @@ jobs:
             # Locate and tap the real guest button through the Android UI hierarchy.
             adb shell uiautomator dump /sdcard/aiden-login.xml >/dev/null
             adb pull /sdcard/aiden-login.xml aiden-login.xml
-            python3 - <<'PY'
-            import re
-            import xml.etree.ElementTree as ET
-            root = ET.parse("aiden-login.xml").getroot()
-            for node in root.iter("node"):
-                if node.attrib.get("text") == "الدخول كزائر":
-                    bounds = node.attrib.get("bounds", "")
-                    match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds)
-                    if match:
-                        x1, y1, x2, y2 = map(int, match.groups())
-                        with open("guest-tap.txt", "w", encoding="utf-8") as f:
-                            f.write(f"{(x1+x2)//2} {(y1+y2)//2}")
-                        break
-            else:
-                raise SystemExit("Guest button was not found in the login screen.")
-            PY
+            python3 -c 'import re, xml.etree.ElementTree as ET; root=ET.parse("aiden-login.xml").getroot(); nodes=[n.attrib for n in root.iter("node") if n.attrib.get("text")=="الدخول كزائر"]; bounds=nodes[0].get("bounds","") if nodes else ""; match=re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",bounds); assert match, "Guest button was not found in the login screen."; x1,y1,x2,y2=map(int,match.groups()); open("guest-tap.txt","w",encoding="utf-8").write(f"{(x1+x2)//2} {(y1+y2)//2}")'
             read -r guest_x guest_y < guest-tap.txt
             adb shell input tap "$guest_x" "$guest_y"
             sleep 5
             adb shell uiautomator dump /sdcard/aiden-guest.xml >/dev/null
             adb pull /sdcard/aiden-guest.xml aiden-guest.xml
-            python3 - <<'PY'
-            import xml.etree.ElementTree as ET
-            root = ET.parse("aiden-guest.xml").getroot()
-            texts = [node.attrib.get("text", "") for node in root.iter("node")]
-            if not any("أهلاً زائر" in value for value in texts):
-                raise SystemExit("Guest tap did not reach the AIDEN dashboard.")
-            if not any("الصلاحية: guest" in value for value in texts):
-                raise SystemExit("AIDEN dashboard did not enter guest role.")
-            if not any("قاعدة SQLite داخل الجهاز" in value for value in texts):
-                raise SystemExit("Guest dashboard did not confirm the local SQLite catalog.")
-            print("OFFLINE_GUEST_UI: PASS")
-            PY
+            python3 -c 'import xml.etree.ElementTree as ET; root=ET.parse("aiden-guest.xml").getroot(); texts=[n.attrib.get("text","") for n in root.iter("node")]; assert any("أهلاً زائر" in x for x in texts), "Guest tap did not reach the AIDEN dashboard."; assert any("الصلاحية: guest" in x for x in texts), "AIDEN dashboard did not enter guest role."; assert any("قاعدة SQLite داخل الجهاز" in x for x in texts), "Guest dashboard did not confirm the local SQLite catalog."; print("OFFLINE_GUEST_UI: PASS")'
             adb logcat -d -t 6000 > aiden-emulator-logcat.txt
             if grep -E "FATAL EXCEPTION|Process: iq.aiden.app" aiden-emulator-logcat.txt; then
               echo "AIDEN crashed during emulator startup."
