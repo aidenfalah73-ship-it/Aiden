@@ -1,0 +1,48 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+AUTH = ROOT / "android/app/src/main/java/iq/aiden/app/auth"
+
+
+def test_reference_database_is_bundled_as_android_asset():
+    asset = ROOT / "android/app/src/main/assets/aiden_reference_v0_1.sqlite"
+    assert asset.is_file()
+    assert asset.stat().st_size > 100_000
+
+
+def test_offline_catalog_opens_bundled_database_read_only_and_refreshes_on_release():
+    source = (AUTH / "OfflineVehicleCatalog.kt").read_text(encoding="utf-8")
+    assert 'assets.open("aiden_reference_v0_1.sqlite")' in source
+    assert "SQLiteDatabase.OPEN_READONLY" in source
+    assert "BuildConfig.VERSION_CODE" in source
+    assert "vehicle_configurations" in source
+    assert "record_state" in source
+    assert "v_published_dtc_fitments" in source
+    assert "v_published_fuse_positions" in source
+    assert "v_published_relay_positions" in source
+    assert "v_published_component_fitments" in source
+
+
+def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
+    source = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
+    assert "offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)" in source
+    assert "offlineCatalog.resolve(make, model, year, engine, market, trim.ifBlank { null })" in source
+    assert "role.equals(\"guest\", ignoreCase = true)" in source
+    assert "vehicleApi.options(accessToken" in source
+    assert "vehicleApi.resolve(accessToken" in source
+
+
+def test_offline_guest_modules_never_treat_pending_rows_as_approved_technical_data():
+    source = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
+    assert "OfflineModuleNotice(" in source
+    assert "offlineCatalog.summary(offlineConfigurationId!!)" in source
+    assert "السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية." in source
+    assert "عدد السجلات $itemLabel المتاحة لهذه السيارة: $approvedCount" in source
+
+
+def test_release_identity_and_artifact_label_match_offline_catalog_release():
+    gradle = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
+    workflow = (ROOT / ".github/workflows/android-debug-apk.yml").read_text(encoding="utf-8")
+    assert "versionCode = 96" in gradle
+    assert 'versionName = "0.96.0"' in gradle
+    assert "AIDEN-v0.96.0-debug-apk" in workflow
