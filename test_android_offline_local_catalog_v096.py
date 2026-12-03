@@ -21,12 +21,10 @@ def test_offline_catalog_opens_bundled_database_read_only_and_refreshes_on_relea
     assert "v_published_fuse_positions" in source
     assert "v_published_relay_positions" in source
     assert "v_published_component_fitments" in source
-    wiring_query = source.split("wiring = count(", 1)[1]
-    assert "source_documents ds" in wiring_query
-    assert "ds.source_state='active'" in wiring_query
-    assert "v.record_state='approved'" in wiring_query
-    assert "ecu_modules e" in wiring_query
-    assert "es.source_state='active'" in wiring_query
+    assert "eligible_technical_evidence_links" in source
+    assert "technical_record_type='wiring_diagrams'" in source
+    assert "source_documents s" in source
+    assert "s.source_state='active'" in source
 
 
 
@@ -50,12 +48,29 @@ def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
     assert "لا توجد حالياً مركبات معتمدة للعرض" in source
 
 
-def test_offline_guest_modules_never_treat_pending_rows_as_approved_technical_data():
+def test_offline_guest_modules_render_local_detail_queries_not_placeholder_notices():
     source = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
-    assert "OfflineModuleNotice(" in source
-    assert "offlineCatalog.summary(offlineConfigurationId!!)" in source
-    assert "السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية." in source
-    assert "عدد السجلات $itemLabel المتاحة لهذه السيارة: $approvedCount" in source
+    catalog = (AUTH / "OfflineVehicleCatalog.kt").read_text(encoding="utf-8")
+    for section in ("DTC", "FUSES", "SENSORS", "WIRING"):
+        assert f'OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "{section}")' in source
+    for query in ("dtcDetails", "fuseDetails", "relayDetails", "componentDetails", "wiringDetails"):
+        assert f"fun {query}" in catalog
+    assert "السجلات قيد المراجعة لا تظهر كتعليمات إصلاح" in source
+    assert "catalog.details(configurationId, section)" in source
+
+
+def test_offline_detail_queries_require_approved_records_active_sources_and_fitment_evidence():
+    catalog = (AUTH / "OfflineVehicleCatalog.kt").read_text(encoding="utf-8")
+    for record_type in (
+        "dtc_fitments", "dtc_diagnostic_steps", "fuse_positions", "relay_positions",
+        "component_fitments", "component_tests", "wiring_diagrams", "connector_pinouts"
+    ):
+        assert f"technical_record_type='{record_type}'" in catalog
+    assert "eligible_technical_evidence_links" in catalog
+    assert "s.source_state='active'" in catalog
+    assert "f.review_state='approved'" in catalog
+    assert "st.review_state='approved'" in catalog
+    assert "d.review_state='approved'" in catalog
 
 
 def test_android_emulator_workflow_exercises_offline_guest_entry():
