@@ -82,11 +82,13 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-boot-timeout: 600
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
         env:
           ANDROID_I_WANT_MY_TCG: yes
           disable-animations: true
+          disable-linux-hw-accel: true
+          env: ANDROID_I_WANT_MY_TCG: yes
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop iq.aiden.app
