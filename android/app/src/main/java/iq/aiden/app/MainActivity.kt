@@ -203,21 +203,13 @@ class MainActivity : ComponentActivity() {
                         if (!registerMode) {
                             OutlinedButton(
                                 onClick = {
-                                    busy = true
+                                    // Guest entry is deliberately local: it must never depend on the backend.
+                                    WithdrawalSyncScheduler.cancel(this@MainActivity)
+                                    vault.withSessionLock { vault.clear() }
+                                    signedInName = "زائر"
+                                    signedInRole = "guest"
+                                    accessToken = ""
                                     message = ""
-                                    lifecycleScope.launch {
-                                        try {
-                                            val result = withContext(Dispatchers.IO) { api.guestLogin() }
-                                            WithdrawalSyncScheduler.cancel(this@MainActivity)
-                                            vault.withSessionLock { vault.clear() }
-                                            signedInName = result.displayName
-                                            signedInRole = result.role
-                                            accessToken = result.accessToken
-                                        } catch (e: Exception) {
-                                            message = e.message?.takeIf { it.isNotBlank() }
-                                                ?: "تعذر الدخول كزائر. تحقق من اتصال الخادم."
-                                        } finally { busy = false }
-                                    }
                                 },
                                 enabled = !busy,
                                 modifier = Modifier.fillMaxWidth()
@@ -294,22 +286,20 @@ private fun AidenDashboard(
         }
     }
     LaunchedEffect(accessToken, role) {
-        if (accessToken.isNotBlank()) {
-            if (role.equals("guest", ignoreCase = true)) {
-                withdrawalSyncMessage = "وضع الزائر: قراءة فقط، ولا تُحفظ جلسة حساب."
-            } else {
-                withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
-                try {
-                    val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
-                    withdrawalSyncMessage = if (sync.appliedEvents > 0) {
-                        "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
-                    } else {
-                        "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
-                    }
-                } catch (e: Exception) {
-                    // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
-                    withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
+        if (role.equals("guest", ignoreCase = true)) {
+            withdrawalSyncMessage = "وضع الزائر دون اتصال: دخول محلي بلا حساب أو سيرفر. بيانات السيارة تحتاج اتصالاً عند توفرها."
+        } else if (accessToken.isNotBlank()) {
+            withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
+            try {
+                val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
+                withdrawalSyncMessage = if (sync.appliedEvents > 0) {
+                    "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
+                } else {
+                    "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
                 }
+            } catch (e: Exception) {
+                // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
+                withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
             }
             reloadOptions(null, null, null, null, null)
         }
