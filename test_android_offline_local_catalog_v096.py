@@ -57,6 +57,7 @@ def test_release_identity_and_artifact_label_match_offline_catalog_release():
     workflow = (ROOT / ".github/workflows/android-debug-apk.yml").read_text(encoding="utf-8")
     assert "versionCode = 96" in gradle
     assert 'versionName = "0.96.0"' in gradle
+    assert '.orElse("https://aiden-backend-production.up.railway.app")' in gradle
     assert "AIDEN-v0.96.0-debug-apk" in workflow
     assert "Verify offline SQLite database is packaged in the APK" in workflow
     assert "assets/aiden_reference_v0_1.sqlite" in workflow
