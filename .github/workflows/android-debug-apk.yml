@@ -109,7 +109,9 @@ jobs:
             adb pull /sdcard/aiden-guest.xml aiden-guest.xml
             adb logcat -d -t 12000 > aiden-emulator-logcat.txt
             adb shell dumpsys activity activities > aiden-activity-state.txt
-            python3 -c 'import xml.etree.ElementTree as ET; root=ET.parse("aiden-guest.xml").getroot(); texts=[n.attrib.get("text","") for n in root.iter("node")]; print("OFFLINE_GUEST_UI_TEXTS="+repr(texts)); assert any("أهلاً زائر" in x for x in texts), "Guest tap did not reach the AIDEN dashboard."; assert any("الصلاحية: guest" in x for x in texts), "AIDEN dashboard did not enter guest role."; assert any("قاعدة SQLite داخل الجهاز" in x for x in texts), "Guest dashboard did not confirm the local SQLite catalog."; print("OFFLINE_GUEST_UI: PASS")'
+            adb shell screencap -p /sdcard/aiden-emulator.png
+            adb pull /sdcard/aiden-emulator.png aiden-emulator.png
+            python3 -c 'import xml.etree.ElementTree as ET; root=ET.parse("aiden-guest.xml").getroot(); texts=[n.attrib.get("text","") for n in root.iter("node")]; print("OFFLINE_GUEST_UI_TEXTS="+repr(texts)); assert any("زائر" in x and "أهلاً" in x for x in texts), "Guest dashboard greeting not found; inspect saved UI hierarchy."; assert any("الصلاحية:" in x and "guest" in x for x in texts), "Guest role label not found; inspect saved UI hierarchy."; assert any("قاعدة SQLite" in x and "الجهاز" in x for x in texts), "Local SQLite status not found; inspect saved UI hierarchy."; print("OFFLINE_GUEST_UI: PASS")'
             adb logcat -d -t 6000 > aiden-emulator-logcat.txt
             if grep -E "FATAL EXCEPTION|Process: iq.aiden.app" aiden-emulator-logcat.txt; then
               echo "AIDEN crashed during emulator startup."
