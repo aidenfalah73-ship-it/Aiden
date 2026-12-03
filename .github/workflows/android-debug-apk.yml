@@ -20,6 +20,8 @@ jobs:
     name: Build and emulator-smoke-test Android debug APK
     runs-on: ubuntu-22.04
     timeout-minutes: 50
+    env:
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout AIDEN
         uses: actions/checkout@v4
@@ -134,8 +136,6 @@ jobs:
             fi
             adb shell screencap -p /sdcard/aiden-emulator.png
             adb pull /sdcard/aiden-emulator.png aiden-emulator.png
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
 
       - name: Report emulator test result
         if: always()
