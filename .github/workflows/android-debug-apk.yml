@@ -61,6 +61,16 @@ jobs:
           test -s android/app/build/outputs/apk/debug/app-debug.apk.sha256
           sha256sum --check android/app/build/outputs/apk/debug/app-debug.apk.sha256
 
+      - name: Upload APK and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIDEN-v0.95.0-debug-apk
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Install and launch AIDEN on Android emulator
         id: emulator-test
         continue-on-error: true
@@ -92,7 +102,7 @@ jobs:
           if [ "${{ steps.emulator-test.outcome }}" = "success" ]; then
             echo "Android emulator smoke test passed."
           else
-            echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK will still be uploaded."
+            echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK was uploaded before emulator testing."
           fi
 
       - name: Upload emulator smoke-test evidence
@@ -104,15 +114,4 @@ jobs:
             aiden-emulator.png
             aiden-emulator-logcat.txt
           if-no-files-found: warn
-          retention-days: 14
-
-      - name: Upload APK and checksum
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: AIDEN-v0.95.0-debug-apk
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/apk/debug/app-debug.apk.sha256
-          if-no-files-found: error
           retention-days: 14
