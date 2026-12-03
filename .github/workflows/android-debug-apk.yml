@@ -76,7 +76,6 @@ jobs:
 
       - name: Install and launch AIDEN on Android emulator
         id: emulator-test
-        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
