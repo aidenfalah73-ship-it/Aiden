@@ -281,22 +281,23 @@ private fun AidenDashboard(
         selectedEcuId = null
         scope.launch {
             try {
-                options = withContext(Dispatchers.IO) {
+                val loaded = withContext(Dispatchers.IO) {
                     if (role.equals("guest", ignoreCase = true)) {
-                        offlineCatalogMode = true
-                        offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                        offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter) to true
                     } else {
                         try {
-                            vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
-                                .also { offlineCatalogMode = false }
+                            vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter) to false
                         } catch (networkError: java.io.IOException) {
                             val local = offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
                             if (local.makes.isEmpty()) throw networkError
-                            offlineCatalogMode = true
-                            withdrawalSyncMessage = "الخادم غير متاح؛ تم استخدام قاعدة السيارات المحلية على الجهاز."
-                            local
+                            local to true
                         }
                     }
+                }
+                options = loaded.first
+                offlineCatalogMode = loaded.second
+                if (offlineCatalogMode && !role.equals("guest", ignoreCase = true)) {
+                    withdrawalSyncMessage = "الخادم غير متاح؛ تم استخدام قاعدة السيارات المحلية على الجهاز."
                 }
                 vehicleError = ""
             } catch (e: Exception) {
