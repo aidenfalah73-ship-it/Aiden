@@ -21,6 +21,12 @@ def test_offline_catalog_opens_bundled_database_read_only_and_refreshes_on_relea
     assert "v_published_fuse_positions" in source
     assert "v_published_relay_positions" in source
     assert "v_published_component_fitments" in source
+    wiring_query = source.split("wiring = count(", 1)[1]
+    assert "source_documents ds" in wiring_query
+    assert "ds.source_state='active'" in wiring_query
+    assert "v.record_state='approved'" in wiring_query
+    assert "ecu_modules e" in wiring_query
+    assert "es.source_state='active'" in wiring_query
 
 
 
