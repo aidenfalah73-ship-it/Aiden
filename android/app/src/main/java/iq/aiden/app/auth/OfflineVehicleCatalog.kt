@@ -68,7 +68,12 @@ class OfflineVehicleCatalog(context: Context) {
         market: String? = null
     ): VehicleOptions = read { db ->
         val filters = """
-            WHERE (? IS NULL OR lower(m.make_name)=lower(?))
+            WHERE v.record_state='approved'
+              AND (v.source_id IS NULL OR EXISTS (
+                  SELECT 1 FROM source_documents src
+                  WHERE src.source_id=v.source_id AND src.source_state='active'
+              ))
+              AND (? IS NULL OR lower(m.make_name)=lower(?))
               AND (? IS NULL OR lower(mo.model_name)=lower(?))
               AND (? IS NULL OR CAST(v.model_year AS TEXT)=?)
               AND (? IS NULL OR lower(v.engine_code)=lower(?))
@@ -80,7 +85,7 @@ class OfflineVehicleCatalog(context: Context) {
             JOIN vehicle_models mo ON mo.model_id=v.model_id
             JOIN vehicle_makes m ON m.make_id=mo.make_id
         """.trimIndent()
-        val makes = distinct(db, "SELECT DISTINCT m.make_name $from ORDER BY m.make_name", emptyArray())
+        val makes = distinct(db, "SELECT DISTINCT m.make_name $from $filters ORDER BY m.make_name", args)
         val models = distinct(db, "SELECT DISTINCT mo.model_name $from $filters ORDER BY mo.model_name", args)
         val years = distinct(db, "SELECT DISTINCT CAST(v.model_year AS TEXT) $from $filters ORDER BY v.model_year DESC", args)
         val engines = distinct(db, "SELECT DISTINCT v.engine_code $from $filters ORDER BY v.engine_code", args)
@@ -99,7 +104,12 @@ class OfflineVehicleCatalog(context: Context) {
             JOIN vehicle_models mo ON mo.model_id=v.model_id
             JOIN vehicle_makes m ON m.make_id=mo.make_id
             LEFT JOIN source_documents s ON s.source_id=v.source_id
-            WHERE lower(m.make_name)=lower(?)
+            WHERE v.record_state='approved'
+              AND (v.source_id IS NULL OR EXISTS (
+                  SELECT 1 FROM source_documents src
+                  WHERE src.source_id=v.source_id AND src.source_state='active'
+              ))
+              AND lower(m.make_name)=lower(?)
               AND lower(mo.model_name)=lower(?)
               AND v.model_year=?
               AND lower(v.engine_code)=lower(?)
