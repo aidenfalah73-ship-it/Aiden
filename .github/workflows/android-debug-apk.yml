@@ -84,6 +84,8 @@ jobs:
           profile: pixel_2
           emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+        env:
+          ANDROID_I_WANT_MY_TCG: yes
           disable-animations: true
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
