@@ -417,6 +417,13 @@ private fun AidenDashboard(
                 pick("رمز المحرك", "engine", engine, year.isNotBlank() && options.engines.isNotEmpty())
                 pick("السوق", "market", market, engine.isNotBlank() && options.markets.isNotEmpty())
                 if (options.trims.size > 1) pick("الفئة", "trim", trim, market.isNotBlank())
+                if (!loadingOptions && options.makes.isEmpty() && vehicleError.isBlank()) {
+                    Text(
+                        "لا توجد حالياً سيارات معتمدة في قاعدة البيانات. ستظهر خيارات السيارات بعد مراجعة واعتماد بياناتها من الإدارة. سجلات المسودة لا تظهر ضمن الاستخدام المجاني.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
+                }
                 if (loadingOptions) CircularProgressIndicator(Modifier.size(22.dp))
                 Button(onClick = {
                     vehicleError = ""; vehicleConfirmed = false
