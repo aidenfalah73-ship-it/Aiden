@@ -377,29 +377,7 @@ def authorize(authorization: Optional[str], request: Request):
         except jwt.PyJWTError:
             raise HTTPException(401, "Invalid or expired access token")
         token_type = claims.get("typ")
-        if token_type == "guest":
-            # Guest JWTs are short-lived and intentionally stateless. Enforce a
-            # strict endpoint allowlist because several read operations use POST.
-            guest_read_routes = {
-                ("GET", "/v1/vehicle/options"),
-                ("GET", "/v1/vehicle/chinese-makes"),
-                ("GET", "/v1/dtc/catalog"),
-                ("GET", "/v1/catalog/withdrawals"),
-                ("GET", "/v1/sources"),
-                ("POST", "/v1/vehicle/resolve"),
-                ("POST", "/v1/vehicle/applicability/check"),
-                ("POST", "/v1/dtc/lookup"),
-                ("POST", "/v1/components/lookup"),
-                ("POST", "/v1/fuses/lookup"),
-                ("POST", "/v1/relays/lookup"),
-            }
-            if (request.method.upper(), request.url.path) not in guest_read_routes:
-                raise HTTPException(403, "Guest access is read-only")
-            if claims.get("sub") != "guest" or claims.get("role") != "guest":
-                raise HTTPException(401, "Invalid guest token")
-            principal = {"user_id": 0, "display_name": "زائر", "role": "guest",
-                         "account_status": "active", "token_version": 0}
-        elif token_type == "access":
+        if token_type == "access":
             try:
                 user_id = int(claims["sub"])
             except (ValueError, TypeError):
@@ -735,14 +713,21 @@ def admin_activate_subscription(
 ):
     """Record an administrator-verified paid subscription; this endpoint does not process payments."""
     authorize(authorization, request)
-    admin = require_roles(request, "admin", "service")
+    admin = require_roles(request, "admin")
     now = int(time.time())
     starts_at = now if body.starts_at is None else int(body.starts_at)
     ends_at = int(body.ends_at)
     if ends_at <= starts_at:
         raise HTTPException(422, "Subscription expiry must be later than its start")
-    if bool(body.payment_provider) != bool(body.payment_reference):
+    payment_provider = body.payment_provider.strip() if body.payment_provider else None
+    payment_reference = body.payment_reference.strip() if body.payment_reference else None
+    note = body.note.strip()
+    if len(note) < 8:
+        raise HTTPException(422, "A meaningful activation note is required")
+    if bool(payment_provider) != bool(payment_reference):
         raise HTTPException(422, "Payment provider and payment reference must be supplied together")
+    if payment_provider is not None and (len(payment_provider) > 40 or len(payment_reference or "") > 160):
+        raise HTTPException(422, "Payment metadata exceeds its allowed length")
     with db() as conn:
         user = conn.execute(
             "SELECT user_id,account_status FROM app_users WHERE user_id=?",
@@ -762,9 +747,9 @@ def admin_activate_subscription(
                    VALUES(?,?,?,'active',?,?,?,?,?,?,?,?)""",
                 (
                     subscription_id,user_id,body.plan_code,starts_at,ends_at,
-                    body.payment_provider,body.payment_reference,
-                    int(admin["user_id"]) if admin.get("role") == "admin" else None,
-                    body.note.strip(),now,now,
+                    payment_provider,payment_reference,
+                    int(admin["user_id"]),
+                    note,now,now,
                 ),
             )
         except sqlite3.IntegrityError:
@@ -794,7 +779,7 @@ def admin_revoke_subscription(
     request: Request = None,
 ):
     authorize(authorization, request)
-    admin = require_roles(request, "admin", "service")
+    admin = require_roles(request, "admin")
     now = int(time.time())
     with db() as conn:
         row = conn.execute(
@@ -809,7 +794,7 @@ def admin_revoke_subscription(
             """UPDATE app_subscriptions SET status='revoked',revoked_by=?,revoked_at=?,
                    revoke_note=?,updated_at=? WHERE subscription_id=?""",
             (
-                int(admin["user_id"]) if admin.get("role") == "admin" else None,
+                int(admin["user_id"]),
                 now,body.note.strip(),now,subscription_id,
             ),
         )
