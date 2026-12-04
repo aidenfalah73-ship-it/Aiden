@@ -81,8 +81,10 @@ class VehicleOptionsApiTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_requires_authentication(self):
-        self.assertEqual(self.client.get("/v1/vehicle/options").status_code, 401)
+    def test_vehicle_options_are_public_and_approved_only(self):
+        response = self.client.get("/v1/vehicle/options")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["review_scope"], "approved_only")
 
     def test_regular_user_only_sees_approved_configurations(self):
         response = self.client.get("/v1/vehicle/options", headers=self.headers["standard_user"])
