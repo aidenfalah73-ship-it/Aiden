@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - 'android/**'
+      - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
 
 permissions:
@@ -103,7 +104,8 @@ jobs:
         with:
           name: AIDEN-emulator-smoke-test
           path: |
-            aiden-emulator.png
+            aiden-personal.png
+            aiden-workshop.png
             aiden-emulator-logcat.txt
           if-no-files-found: warn
           retention-days: 14
