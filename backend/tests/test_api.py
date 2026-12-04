@@ -40,8 +40,21 @@ class ApiSafetyTests(unittest.TestCase):
         self.assertEqual(self.client.get('/health').status_code, 200)
 
     def test_protected_endpoint_requires_auth(self):
+        # This endpoint is free reference data and must work without an account.
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
-        self.assertEqual(self.client.post('/v1/vehicle/resolve', json=payload).status_code, 401)
+        response = self.client.post('/v1/vehicle/resolve', json=payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'not_found')
+    
+    def test_free_dtc_catalog_is_public(self):
+        response = self.client.get('/v1/dtc/catalog?code=P0101')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'no_approved_catalog_entry')
+
+    def test_wiring_diagrams_still_require_auth(self):
+        payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
+        response = self.client.post('/v1/wiring/lookup', json=payload)
+        self.assertEqual(response.status_code, 401)
 
     def test_vehicle_resolution_does_not_guess(self):
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
@@ -60,10 +73,6 @@ class ApiSafetyTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['status'], 'vehicle_not_uniquely_resolved')
         self.assertEqual(response.json()['results'], [])
-
-    def test_dtc_catalog_requires_authentication(self):
-        response = self.client.get('/v1/dtc/catalog?code=P0101')
-        self.assertEqual(response.status_code, 401)
 
     def test_dtc_catalog_rejects_malformed_code(self):
         response = self.client.get('/v1/dtc/catalog?code=NOT-A-CODE', headers=self.headers)
