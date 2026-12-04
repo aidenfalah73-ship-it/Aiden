@@ -47,7 +47,9 @@ def test_android_api_endpoint_is_not_hardcoded_to_a_fake_or_insecure_host():
     app_gradle = _read("android/app/build.gradle.kts")
     api_config = _read("android/app/src/main/java/iq/aiden/app/auth/ApiConfig.kt")
     manifest = _read("android/app/src/main/AndroidManifest.xml")
-    assert 'orElse("")' in app_gradle
-    assert "https" in api_config
-    assert "example.invalid" in api_config
+    assert 'providers.gradleProperty("AIDEN_API_BASE_URL")' in app_gradle
+    assert 'providers.environmentVariable("AIDEN_API_BASE_URL")' in app_gradle
+    assert "aiden-backend-production.up.railway.app" in app_gradle
+    assert 'equals("https", ignoreCase = true)' in api_config
+    assert 'equals("example.invalid", ignoreCase = true)' in api_config
     assert 'android:usesCleartextTraffic="false"' in manifest
