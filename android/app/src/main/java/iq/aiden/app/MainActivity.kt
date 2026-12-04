@@ -294,25 +294,23 @@ private fun AidenDashboard(
         }
     }
     LaunchedEffect(accessToken, role) {
-        if (accessToken.isNotBlank()) {
-            if (role.equals("guest", ignoreCase = true)) {
-                withdrawalSyncMessage = "وضع الزائر: قراءة فقط، ولا تُحفظ جلسة حساب."
-            } else {
-                withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
-                try {
-                    val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
-                    withdrawalSyncMessage = if (sync.appliedEvents > 0) {
-                        "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
-                    } else {
-                        "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
-                    }
-                } catch (e: Exception) {
-                    // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
-                    withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
+        if (accessToken.isNotBlank() && !role.equals("guest", ignoreCase = true)) {
+            withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
+            try {
+                val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
+                withdrawalSyncMessage = if (sync.appliedEvents > 0) {
+                    "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
+                } else {
+                    "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
                 }
+            } catch (e: Exception) {
+                withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
             }
-            reloadOptions(null, null, null, null, null)
+        } else {
+            withdrawalSyncMessage = "الوصول المجاني المباشر: لا يتطلب حساباً."
         }
+        // Public endpoints return approved free reference data without a bearer token.
+        reloadOptions(null, null, null, null, null)
     }
 
     fun resolveSelectedVehicle(ecuId: Int? = null) {
