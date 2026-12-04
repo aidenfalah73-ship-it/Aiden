@@ -89,7 +89,7 @@ class ComponentApi(context: Context) {
             connection.connectTimeout = 12000
             connection.readTimeout = 18000
             connection.setRequestProperty("Accept", "application/json")
-            connection.setRequestProperty("Authorization", "Bearer $token")
+            connection.if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer $token")
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             connection.doOutput = true
             connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
