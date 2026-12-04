@@ -96,7 +96,7 @@ class DtcApi(context: Context) {
         try {
             c.requestMethod = "POST"; c.connectTimeout = 12000; c.readTimeout = 18000
             c.setRequestProperty("Accept", "application/json")
-            c.if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer $token")
+            if (token.isNotBlank()) c.setRequestProperty("Authorization", "Bearer $token")
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             c.doOutput = true
             c.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
