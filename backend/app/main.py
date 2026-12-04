@@ -344,7 +344,6 @@ def authorize(authorization: Optional[str], request: Request):
                 ("POST", "/v1/vehicle/applicability/check"),
                 ("POST", "/v1/dtc/lookup"),
                 ("POST", "/v1/components/lookup"),
-                ("POST", "/v1/wiring/lookup"),
                 ("POST", "/v1/fuses/lookup"),
                 ("POST", "/v1/relays/lookup"),
             }
