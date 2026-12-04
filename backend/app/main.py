@@ -285,8 +285,38 @@ def _throttle_auth(request: Request, action: str, identity: str, limit: int) -> 
 
 
 def authorize(authorization: Optional[str], request: Request):
+    # Public/free app access is intentionally anonymous. Keep this allowlist
+    # limited to read-only vehicle reference and DTC/fuse/relay/component data.
+    # Wiring diagrams and all account/admin operations remain authenticated.
+    public_read_routes = {
+        ("GET", "/v1/vehicle/options"),
+        ("GET", "/v1/vehicle/chinese-makes"),
+        ("GET", "/v1/dtc/catalog"),
+        ("GET", "/v1/catalog/withdrawals"),
+        ("GET", "/v1/sources"),
+        ("POST", "/v1/vehicle/resolve"),
+        ("POST", "/v1/vehicle/applicability/check"),
+        ("POST", "/v1/dtc/lookup"),
+        ("POST", "/v1/components/lookup"),
+        ("POST", "/v1/fuses/lookup"),
+        ("POST", "/v1/relays/lookup"),
+    }
     if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(401, "Authentication required")
+        if (request.method.upper(), request.url.path) not in public_read_routes:
+            raise HTTPException(401, "Authentication required")
+        principal = {"user_id": 0, "display_name": "مستخدم", "role": "public",
+                     "account_status": "active", "token_version": 0}
+        request.state.user = principal
+        host = request.client.host if request and request.client else "unknown"
+        key = f"public:{host}"
+        now = time.time()
+        q = _hits[key]
+        while q and q[0] <= now - 60:
+            q.popleft()
+        if len(q) >= RATE_LIMIT:
+            raise HTTPException(429, "Rate limit exceeded")
+        q.append(now)
+        return principal
     token = authorization[7:].strip()
     if ALLOW_SERVICE_TOKEN and APP_TOKEN and secrets.compare_digest(token, APP_TOKEN):
         principal = {"user_id": 0, "role": "service", "account_status": "active"}
