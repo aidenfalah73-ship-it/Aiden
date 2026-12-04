@@ -145,13 +145,13 @@ class MainActivity : ComponentActivity() {
                         Text("مرحباً بك في AIDEN", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         Text("اختر طريقة الاستخدام للبدء مباشرة دون إنشاء حساب.", style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(18.dp))
-                        Card(Modifier.fillMaxWidth(), onClick = { usageMode = "personal" }) {
+                        Card(onClick = { usageMode = "personal" }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("استخدام شخصي", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Text("حدد سيارتك الخاصة للوصول إلى معلوماتها الفنية.", style = MaterialTheme.typography.bodyMedium)
                             }
                         }
-                        Card(Modifier.fillMaxWidth(), onClick = { usageMode = "workshop" }) {
+                        Card(onClick = { usageMode = "workshop" }, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text("استخدام ورشة", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Text("اختر سيارة كلما بدأت العمل عليها، ويمكنك الانتقال بين مختلف الشركات والموديلات.", style = MaterialTheme.typography.bodyMedium)
