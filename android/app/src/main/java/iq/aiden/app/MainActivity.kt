@@ -66,9 +66,9 @@ class MainActivity : ComponentActivity() {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Image(
-                            painter = painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front),
-                            contentDescription = "BMW E34 classic sedan",
-                            modifier = Modifier.fillMaxWidth().height(190.dp),
+                            painter = painterResource(id = iq.aiden.app.R.drawable.aiden_m5_splash),
+                            contentDescription = "BMW M5 modern sedan",
+                            modifier = Modifier.fillMaxWidth().height(420.dp),
                             contentScale = ContentScale.Fit
                         )
                         Spacer(Modifier.height(22.dp))
@@ -116,12 +116,17 @@ class MainActivity : ComponentActivity() {
                         color = MaterialTheme.colorScheme.primary)
                     Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(24.dp))
-                    if (signedInName.isNotBlank() || usageMode.isNotBlank()) {
+                    if (signedInName.isNotBlank() || (usageMode.isNotBlank() && !showAccount)) {
                         AidenDashboard(
                             displayName = signedInName.ifBlank { "مستخدم" },
                             role = signedInRole.ifBlank { "public" },
                             accessToken = accessToken,
                             usageMode = usageMode.ifBlank { "personal" },
+                            onLoginRequired = {
+                                showAccount = true
+                                registerMode = false
+                                message = ""
+                            },
                             onLogout = {
                                 WithdrawalSyncScheduler.cancel(applicationContext)
                                 busy = true
@@ -244,6 +249,7 @@ private fun AidenDashboard(
     role: String,
     accessToken: String,
     usageMode: String,
+    onLoginRequired: () -> Unit,
     onLogout: () -> Unit,
     logoutEnabled: Boolean
 ) {
@@ -484,7 +490,17 @@ private fun AidenDashboard(
             "FUSES" -> FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
             "DTC" -> DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
             "SENSORS" -> ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "WIRING" -> WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "WIRING" -> if (accessToken.isBlank()) {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("المخططات الكهربائية ميزة مدفوعة.", fontWeight = FontWeight.Bold)
+                        Text("لفتح هذا القسم تحتاج إلى تسجيل الدخول واشتراك مدفوع فعّال. يمكنك متابعة استخدام أكواد الأعطال والفيوزات والريليات مجاناً دون حساب.")
+                        Button(onClick = onLoginRequired, modifier = Modifier.fillMaxWidth()) {
+                            Text("تسجيل الدخول / إنشاء حساب")
+                        }
+                    }
+                }
+            } else WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
             "REPAIR_CASES" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) RepairCaseScreen(accessToken, make, model, year, engine, market, trim.ifBlank { null }) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
             "" -> Text("اختر قسماً بعد مطابقة السيارة.", style = MaterialTheme.typography.bodySmall)
             else -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { Text("القسم: ${modules.firstOrNull { it.second == selectedModule }?.first ?: selectedModule}", fontWeight = FontWeight.SemiBold); Text("هذا القسم سيُفعّل بعد ربط بياناته الفنية المنشورة والمعتمدة.", style = MaterialTheme.typography.bodySmall) } }
@@ -670,7 +686,15 @@ private fun WiringLookupScreen(token: String, make: String, model: String, year:
             loading = true; error = ""; result = null
             scope.launch { try {
                 result = withContext(Dispatchers.IO) { api.lookup(token, make, model, year, engine, market, trim.ifBlank { null }, selectedEcuId.toIntOrNull()) }
-            } catch (e: Exception) { error = e.message ?: "تعذر تحميل المخططات" } finally { loading = false } }
+            } catch (e: Exception) {
+                error = if (e is ApiFailure && e.status == 403) {
+                    "هذا القسم يتطلب اشتراكاً مدفوعاً فعّالاً. تسجيل الدخول وحده لا يفتح المخططات."
+                } else if (e is ApiFailure && e.status == 401) {
+                    "انتهت جلسة الدخول. سجّل الدخول مرة أخرى."
+                } else {
+                    e.message ?: "تعذر تحميل المخططات"
+                }
+            } finally { loading = false } }
         }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("تحميل المخططات المعتمدة")
         }
@@ -704,7 +728,15 @@ private fun WiringLookupScreen(token: String, make: String, model: String, year:
                         loading = true; error = ""; result = null
                         scope.launch { try {
                             result = withContext(Dispatchers.IO) { api.lookup(token, make, model, year, engine, market, trim.ifBlank { null }, selectedEcuId.toIntOrNull()) }
-                        } catch (e: Exception) { error = e.message ?: "تعذر تحميل المخططات" } finally { loading = false } }
+                        } catch (e: Exception) {
+                error = if (e is ApiFailure && e.status == 403) {
+                    "هذا القسم يتطلب اشتراكاً مدفوعاً فعّالاً. تسجيل الدخول وحده لا يفتح المخططات."
+                } else if (e is ApiFailure && e.status == 401) {
+                    "انتهت جلسة الدخول. سجّل الدخول مرة أخرى."
+                } else {
+                    e.message ?: "تعذر تحميل المخططات"
+                }
+            } finally { loading = false } }
                     }, enabled = !loading && selectedEcuId.toIntOrNull() != null, modifier = Modifier.fillMaxWidth()) {
                         Text("تحميل مخططات ECU المحدد")
                     }
