@@ -1237,8 +1237,11 @@ def component_lookup(body: VehicleQuery, authorization: Optional[str] = Header(N
 
 @app.post("/v1/wiring/lookup")
 def wiring_lookup(body: VehicleQuery, authorization: Optional[str] = Header(None), request: Request = None):
-    """Return only wiring diagrams and pin assignments with exact active evidence links."""
+    """Paid wiring diagrams stay closed until server-side subscription entitlements are implemented."""
     authorize(authorization, request)
+    # Authentication alone is not proof of an active paid subscription.
+    # Fail closed rather than expose paid technical content to any signed-in account.
+    raise HTTPException(403, "An active paid subscription is required for wiring diagrams")
     with db() as conn:
         configs = vehicle_matches(conn, body)
         if len(configs) != 1:
