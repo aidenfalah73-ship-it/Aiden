@@ -6,6 +6,10 @@ on:
     branches: [main, master]
     paths:
       - 'android/**'
+      - 'data/**'
+      - 'migrations_*.sql'
+      - 'aiden_reference_v0_1.sqlite'
+      - 'prepare_android_database.py'
       - '.github/workflows/android-debug-apk.yml'
   pull_request:
     paths:
@@ -49,9 +53,15 @@ jobs:
           gradle --version
           sdkmanager --list_installed
 
+      - name: Prepare and validate corrected offline SQLite asset
+        run: python3 prepare_android_database.py
+
       - name: Build debug APK with production API endpoint
         run: gradle --no-daemon --stacktrace --warning-mode all -p android -PAIDEN_API_BASE_URL=https://aiden-backend-production.up.railway.app :app:assembleDebug
 
+      - name: Verify offline SQLite database is packaged in the APK
+        run: |
+          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -F 'assets/aiden_reference_v0_1.sqlite'
       - name: Generate APK SHA-256 checksum
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
 
@@ -64,35 +74,53 @@ jobs:
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: AIDEN-v0.95.0-debug-apk
+          name: AIDEN-v0.96.0-debug-apk
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/debug/app-debug.apk.sha256
           if-no-files-found: error
           retention-days: 14
 
+      - name: Enable KVM access when available
+        run: |
+          if [ -e /dev/kvm ]; then
+            sudo chmod 666 /dev/kvm
+            ls -l /dev/kvm
+          else
+            echo "KVM device is not available on this runner."
+          fi
+
       - name: Install and launch AIDEN on Android emulator
         id: emulator-test
-        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
-          emulator-boot-timeout: 600
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop iq.aiden.app
             adb shell monkey -p iq.aiden.app 1
-            sleep 12
+            sleep 5
+            # Locate and tap the real guest button through the Android UI hierarchy.
+            adb shell uiautomator dump /sdcard/aiden-login.xml >/dev/null
+            adb pull /sdcard/aiden-login.xml aiden-login.xml
+            python3 -c 'import re, xml.etree.ElementTree as ET; root=ET.parse("aiden-login.xml").getroot(); nodes=[n.attrib for n in root.iter("node") if n.attrib.get("text")=="الدخول كزائر"]; bounds=nodes[0].get("bounds","") if nodes else ""; match=re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",bounds); assert match, "Guest button was not found in the login screen."; x1,y1,x2,y2=map(int,match.groups()); open("guest-tap.txt","w",encoding="utf-8").write(f"{(x1+x2)//2} {(y1+y2)//2}")'
+            python3 -c 'import subprocess; x,y=map(int,open("guest-tap.txt",encoding="utf-8").read().split()); subprocess.run(["adb","shell","input","tap",str(x),str(y)],check=True)'
+            sleep 5
+            adb shell uiautomator dump /sdcard/aiden-guest.xml >/dev/null
+            adb pull /sdcard/aiden-guest.xml aiden-guest.xml
+            adb logcat -d -t 12000 > aiden-emulator-logcat.txt
+            adb shell dumpsys activity activities > aiden-activity-state.txt
+            adb shell screencap -p /sdcard/aiden-emulator.png
+            adb pull /sdcard/aiden-emulator.png aiden-emulator.png
+            python3 -c 'import xml.etree.ElementTree as ET; root=ET.parse("aiden-guest.xml").getroot(); texts=[n.attrib.get("text","") for n in root.iter("node")]; print("OFFLINE_GUEST_UI_TEXTS="+repr(texts)); assert any("زائر" in x and "أهلاً" in x for x in texts), "Guest dashboard greeting not found; inspect saved UI hierarchy."; assert any("الصلاحية:" in x and "guest" in x for x in texts), "Guest role label not found; inspect saved UI hierarchy."; assert any("قاعدة SQLite" in x and "الجهاز" in x for x in texts), "Local SQLite status not found; inspect saved UI hierarchy."; print("OFFLINE_GUEST_UI: PASS")'
             adb logcat -d -t 6000 > aiden-emulator-logcat.txt
-            if grep -E "FATAL EXCEPTION|Process: iq.aiden.app" aiden-emulator-logcat.txt; then
-              echo "AIDEN crashed during emulator startup."
-              exit 1
-            fi
+            python3 -c 'from pathlib import Path; import re; log=Path("aiden-emulator-logcat.txt").read_text(encoding="utf-8",errors="replace"); hits=[line for line in log.splitlines() if re.search(r"FATAL EXCEPTION|Process: iq\.aiden\.app",line)]; print("ANDROID_CRASH_LINES="+repr(hits[-10:])); assert not hits, "AIDEN crashed during emulator startup."'
             adb shell screencap -p /sdcard/aiden-emulator.png
             adb pull /sdcard/aiden-emulator.png aiden-emulator.png
 
@@ -113,5 +141,9 @@ jobs:
           path: |
             aiden-emulator.png
             aiden-emulator-logcat.txt
+            aiden-activity-state.txt
+            aiden-login.xml
+            aiden-guest.xml
+            guest-tap.txt
           if-no-files-found: warn
           retention-days: 14

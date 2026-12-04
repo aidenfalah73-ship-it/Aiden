@@ -24,6 +24,6 @@ def test_auth_validation_and_duplicate_account_errors_are_not_reported_as_networ
 def test_android_release_identity_matches_ci_artifact_label():
     gradle = APP_GRADLE.read_text(encoding="utf-8")
     workflow = ANDROID_WORKFLOW.read_text(encoding="utf-8")
-    assert "versionCode = 95" in gradle
-    assert 'versionName = "0.95.0"' in gradle
-    assert "AIDEN-v0.95.0-debug-apk" in workflow
+    assert "versionCode = 96" in gradle
+    assert 'versionName = "0.96.0"' in gradle
+    assert "AIDEN-v0.96.0-debug-apk" in workflow

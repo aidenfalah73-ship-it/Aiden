@@ -28,6 +28,7 @@ import iq.aiden.app.auth.AdminReviewApi
 import iq.aiden.app.auth.AdminDtcReviewApi
 import iq.aiden.app.auth.DtcApi
 import iq.aiden.app.auth.DtcRecord
+import iq.aiden.app.auth.OfflineVehicleCatalog
 import iq.aiden.app.auth.CorrectionProposal
 import iq.aiden.app.auth.CorrectionSubmission
 import iq.aiden.app.auth.SourceDocument
@@ -108,7 +109,7 @@ class MainActivity : ComponentActivity() {
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
             Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                Column(Modifier.fillMaxSize().then(if (signedInName.isBlank()) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Text("AIDEN", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary)
@@ -203,21 +204,13 @@ class MainActivity : ComponentActivity() {
                         if (!registerMode) {
                             OutlinedButton(
                                 onClick = {
-                                    busy = true
+                                    // Guest entry is deliberately local: it must never depend on the backend.
+                                    WithdrawalSyncScheduler.cancel(this@MainActivity)
+                                    vault.withSessionLock { vault.clear() }
+                                    signedInName = "زائر"
+                                    signedInRole = "guest"
+                                    accessToken = ""
                                     message = ""
-                                    lifecycleScope.launch {
-                                        try {
-                                            val result = withContext(Dispatchers.IO) { api.guestLogin() }
-                                            WithdrawalSyncScheduler.cancel(this@MainActivity)
-                                            vault.withSessionLock { vault.clear() }
-                                            signedInName = result.displayName
-                                            signedInRole = result.role
-                                            accessToken = result.accessToken
-                                        } catch (e: Exception) {
-                                            message = e.message?.takeIf { it.isNotBlank() }
-                                                ?: "تعذر الدخول كزائر. تحقق من اتصال الخادم."
-                                        } finally { busy = false }
-                                    }
                                 },
                                 enabled = !busy,
                                 modifier = Modifier.fillMaxWidth()
@@ -251,6 +244,9 @@ private fun AidenDashboard(
     var market by remember { mutableStateOf("") }
     var trim by remember { mutableStateOf("") }
     var vehicleConfirmed by remember { mutableStateOf(false) }
+    var offlineVehicle by remember { mutableStateOf(false) }
+    var offlineCatalogMode by remember { mutableStateOf(false) }
+    var offlineConfigurationId by remember { mutableStateOf<Int?>(null) }
     var selectedModule by remember { mutableStateOf("") }
     var vehicleError by remember { mutableStateOf("") }
     var options by remember { mutableStateOf(iq.aiden.app.auth.VehicleOptions()) }
@@ -264,6 +260,7 @@ private fun AidenDashboard(
     val appContext = LocalContext.current.applicationContext
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
     val vehicleApi = remember { VehicleApi() }
+    val offlineCatalog = remember(appContext) { OfflineVehicleCatalog(appContext) }
     val scope = rememberCoroutineScope()
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
@@ -275,6 +272,8 @@ private fun AidenDashboard(
     ) {
         loadingOptions = true
         vehicleConfirmed = false
+        offlineVehicle = false
+        offlineConfigurationId = null
         selectedModule = ""
         ecuOptions = emptyList()
         ecuPickerOpen = false
@@ -282,40 +281,88 @@ private fun AidenDashboard(
         selectedEcuId = null
         scope.launch {
             try {
-                options = withContext(Dispatchers.IO) {
-                    vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                val loaded = withContext(Dispatchers.IO) {
+                    if (role.equals("guest", ignoreCase = true)) {
+                        offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter) to true
+                    } else {
+                        try {
+                            vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter) to false
+                        } catch (networkError: java.io.IOException) {
+                            val local = offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                            if (local.makes.isEmpty()) throw networkError
+                            local to true
+                        }
+                    }
+                }
+                options = loaded.first
+                offlineCatalogMode = loaded.second
+                if (offlineCatalogMode && !role.equals("guest", ignoreCase = true)) {
+                    withdrawalSyncMessage = "الخادم غير متاح؛ تم استخدام قاعدة السيارات المحلية على الجهاز."
                 }
                 vehicleError = ""
             } catch (e: Exception) {
-                vehicleError = e.message ?: "تعذر تحميل خيارات السيارة"
+                vehicleError = e.message ?: "تعذر تحميل خيارات السيارة من قاعدة البيانات"
             } finally {
                 loadingOptions = false
             }
         }
     }
     LaunchedEffect(accessToken, role) {
-        if (accessToken.isNotBlank()) {
-            if (role.equals("guest", ignoreCase = true)) {
-                withdrawalSyncMessage = "وضع الزائر: قراءة فقط، ولا تُحفظ جلسة حساب."
-            } else {
-                withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
-                try {
-                    val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
-                    withdrawalSyncMessage = if (sync.appliedEvents > 0) {
-                        "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
-                    } else {
-                        "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
-                    }
-                } catch (e: Exception) {
-                    // Do not advance the cursor on failure. Surface the stale-cache risk explicitly.
-                    withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
+        if (role.equals("guest", ignoreCase = true)) {
+            withdrawalSyncMessage = "وضع الزائر: قاعدة السيارات موجودة داخل الجهاز وتعمل دون إنترنت."
+            reloadOptions(null, null, null, null, null)
+        } else if (accessToken.isNotBlank()) {
+            withdrawalSyncMessage = "جارٍ التحقق من تحديثات المصادر..."
+            try {
+                val sync = withContext(Dispatchers.IO) { withdrawalSyncClient.synchronize(accessToken) }
+                withdrawalSyncMessage = if (sync.appliedEvents > 0) {
+                    "تم تحديث صلاحية المصادر وإبطال ${sync.appliedEvents} سجل محلي."
+                } else {
+                    "مصادر البيانات المحلية متزامنة (المؤشر ${sync.cursor})."
                 }
+            } catch (e: Exception) {
+                withdrawalSyncMessage = "تعذر التحقق من سحب المصادر؛ لا تعتمد البيانات المحفوظة دون اتصال حتى نجاح المزامنة."
             }
             reloadOptions(null, null, null, null, null)
         }
     }
 
     fun resolveSelectedVehicle(ecuId: Int? = null) {
+        if (offlineCatalogMode || role.equals("guest", ignoreCase = true)) {
+            vehicleError = ""
+            loadingOptions = true
+            scope.launch {
+                try {
+                    val local = withContext(Dispatchers.IO) {
+                        offlineCatalog.resolve(make, model, year, engine, market, trim.ifBlank { null })
+                    }
+                    if (local == null) {
+                        vehicleConfirmed = false
+                        offlineVehicle = false
+                        offlineConfigurationId = null
+                        vehicleError = "السيارة غير موجودة في قاعدة الجهاز أو أن اختيارها غير محدد بشكل فريد."
+                    } else if (local.candidateCount > 1) {
+                        vehicleConfirmed = false
+                        vehicleError = "توجد أكثر من تهيئة مطابقة محلياً؛ حدد الفئة بدقة."
+                    } else {
+                        vehicleConfirmed = true
+                        offlineVehicle = true
+                        offlineConfigurationId = local.configurationId
+                        selectedEcuId = null
+                        selectedEcuLabel = ""
+                        vehicleError = "تم اختيار السيارة من قاعدة الجهاز. حالة التعريف: ${local.reviewState}. السجلات الفنية غير معتمدة ما لم تظهر منشورة."
+                    }
+                } catch (e: Exception) {
+                    vehicleConfirmed = false
+                    offlineVehicle = false
+                    offlineConfigurationId = null
+                    vehicleError = e.message ?: "تعذر فتح قاعدة السيارات المحلية."
+                } finally { loadingOptions = false }
+            }
+            return
+        }
+        offlineVehicle = false
+        offlineConfigurationId = null
         vehicleError = ""
         if (ecuId == null) selectedEcuId = null
         loadingOptions = true
@@ -396,7 +443,14 @@ private fun AidenDashboard(
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("حدد السيارة من قاعدة البيانات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("الخيارات تُحمّل من الخادم؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
+                Text(if (role.equals("guest", ignoreCase = true)) "الخيارات تُحمّل من قاعدة SQLite داخل الجهاز، ولا تحتاج اتصالاً." else "الخيارات تُحمّل من قاعدة البيانات؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
+                if (role.equals("guest", ignoreCase = true) && !loadingOptions && options.makes.isEmpty()) {
+                    Text(
+                        "قاعدة السيارات موجودة محلياً، لكن لا توجد حالياً مركبات معتمدة للعرض. السجلات قيد المراجعة مخفية حفاظاً على دقة المعلومات.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
                 @Composable fun pick(label: String, key: String, value: String, enabled: Boolean) {
                     OutlinedButton(onClick = { picker = key }, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text("$label: ${value.ifBlank { "اختر" }}") }
                 }
@@ -419,7 +473,7 @@ private fun AidenDashboard(
                     }
                 }, enabled = !loadingOptions && make.isNotBlank() && model.isNotBlank() && year.isNotBlank() && engine.isNotBlank() && market.isNotBlank() && (options.trims.size <= 1 || trim.isNotBlank()), modifier = Modifier.fillMaxWidth()) { Text("مطابقة السيارة مع قاعدة البيانات") }
                 if (vehicleError.isNotBlank()) Text(vehicleError, color = if (vehicleConfirmed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
-                if (vehicleConfirmed) Text("مطابقة معتمدة: $make $model $year — $engine — $market ${trim}" +
+                if (vehicleConfirmed) Text((if (offlineVehicle) "اختيار محلي (ليس اعتماداً فنياً): " else "مطابقة معتمدة: ") + "$make $model $year — $engine — $market ${trim}" +
                     if (selectedEcuLabel.isNotBlank()) "\nECU: $selectedEcuLabel" else "", color = MaterialTheme.colorScheme.primary)
                 if (ecuPickerOpen) AlertDialog(
                     onDismissRequest = { ecuPickerOpen = false },
@@ -476,10 +530,10 @@ private fun AidenDashboard(
             "VEHICLE_REQUIRED" -> Text("يجب مطابقة السيارة مع قاعدة البيانات قبل فتح المعلومات الفنية.", color = MaterialTheme.colorScheme.error)
             "ADMIN_REVIEW" -> if (role.equals("admin", ignoreCase = true)) AdminCorrectionReview(accessToken) else Text("هذه الشاشة للمسؤول فقط.", color = MaterialTheme.colorScheme.error)
             "CORRECTION_SUBMIT" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) CorrectionSubmissionScreen(accessToken) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
-            "FUSES" -> FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
-            "DTC" -> DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "SENSORS" -> ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
-            "WIRING" -> WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "FUSES" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "FUSES") else FuseRelayLookupScreen(accessToken, make, model, year, engine, market, trim)
+            "DTC" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "DTC") else DtcLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "SENSORS" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "SENSORS") else ComponentLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
+            "WIRING" -> if (offlineVehicle && offlineConfigurationId != null) OfflineCatalogDetailScreen(offlineCatalog, offlineConfigurationId!!, "WIRING") else WiringLookupScreen(accessToken, make, model, year, engine, market, trim, selectedEcuId)
             "REPAIR_CASES" -> if (role.equals("technician", ignoreCase = true) || role.equals("admin", ignoreCase = true)) RepairCaseScreen(accessToken, make, model, year, engine, market, trim.ifBlank { null }) else Text("هذه الشاشة للفنيين والمسؤولين فقط.", color = MaterialTheme.colorScheme.error)
             "" -> Text("اختر قسماً بعد مطابقة السيارة.", style = MaterialTheme.typography.bodySmall)
             else -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(14.dp)) { Text("القسم: ${modules.firstOrNull { it.second == selectedModule }?.first ?: selectedModule}", fontWeight = FontWeight.SemiBold); Text("هذا القسم سيُفعّل بعد ربط بياناته الفنية المنشورة والمعتمدة.", style = MaterialTheme.typography.bodySmall) } }
@@ -488,6 +542,99 @@ private fun AidenDashboard(
     }
 }
 
+
+@Composable
+private fun OfflineModuleNotice(title: String, approvedCount: Int, itemLabel: String) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("هذه الشاشة تقرأ من قاعدة البيانات الموجودة داخل الجهاز.")
+            Text("عدد السجلات $itemLabel المتاحة لهذه السيارة: $approvedCount")
+            if (approvedCount == 0) {
+                Text("لا توجد حالياً سجلات منشورة ومعتمدة لهذا القسم في النسخة المحلية.", color = MaterialTheme.colorScheme.error)
+                Text("السجلات قيد المراجعة لا تُعرض كتعليمات إصلاح أو قيم فنية.")
+            } else {
+                Text("توجد سجلات منشورة ومعتمدة، لكن واجهة عرض تفاصيلها المحلية ما زالت قيد الربط.")
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun OfflineCatalogDetailScreen(
+    catalog: OfflineVehicleCatalog,
+    configurationId: Int,
+    section: String
+) {
+    var records by remember(catalog, configurationId, section) {
+        mutableStateOf<List<iq.aiden.app.auth.OfflineCatalogEntry>>(emptyList())
+    }
+    var loading by remember(catalog, configurationId, section) { mutableStateOf(true) }
+    var error by remember(catalog, configurationId, section) { mutableStateOf("") }
+
+    val heading = when (section) {
+        "DTC" -> "أكواد الأعطال وإجراءات التشخيص"
+        "FUSES" -> "الفيوزات والريليات"
+        "SENSORS" -> "الحساسات والمكوّنات وطرق الفحص"
+        "WIRING" -> "المخططات والفيش وأطراف التوصيل"
+        else -> "بيانات فنية محلية"
+    }
+
+    LaunchedEffect(catalog, configurationId, section) {
+        loading = true
+        error = ""
+        try {
+            records = withContext(Dispatchers.IO) {
+                catalog.details(configurationId, section)
+            }
+        } catch (e: Exception) {
+            error = e.message ?: "تعذر قراءة قاعدة البيانات المحلية"
+            records = emptyList()
+        } finally {
+            loading = false
+        }
+    }
+
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(heading, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text("المعلومات تُقرأ من SQLite داخل الجهاز، ولا تحتاج اتصالاً بالخادم.")
+        if (loading) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(10.dp))
+                Text("جاري قراءة البيانات المحلية…")
+            }
+        }
+        if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
+        if (!loading && error.isBlank() && records.isEmpty()) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("لا توجد حالياً تفاصيل منشورة ومعتمدة لهذا القسم.", fontWeight = FontWeight.SemiBold)
+                    Text("تُعرض فقط السجلات المرتبطة بمصدر فعّال ودليل انطباق معتمد. السجلات قيد المراجعة لا تظهر كتعليمات إصلاح.")
+                }
+            }
+        }
+        records.forEach { record ->
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(record.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    if (record.subtitle.isNotBlank()) {
+                        Text(record.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    if (record.details.isNotBlank()) Text(record.details)
+                    if (record.sourceTitle.isNotBlank()) {
+                        Divider()
+                        Text("المصدر: " + record.sourceTitle, style = MaterialTheme.typography.labelSmall)
+                    }
+                    if (record.sourceUrl.isNotBlank()) {
+                        Text(record.sourceUrl, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun ComponentLookupScreen(token: String, make: String, model: String, year: String, engine: String, market: String, trim: String, ecuId: Int?) {
