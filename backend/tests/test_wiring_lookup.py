@@ -122,6 +122,8 @@ class WiringLookupTests(unittest.TestCase):
         self.assertEqual(r.status_code,401)
 
     def test_authenticated_account_without_subscription_is_denied(self):
+        with main.db() as conn:
+            conn.execute("DELETE FROM app_subscriptions WHERE user_id=?", (self.uid,))
         r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
         self.assertEqual(r.status_code,403)
         self.assertIn("subscription", r.text.lower())
