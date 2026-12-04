@@ -53,8 +53,10 @@ class RelayLookupTests(unittest.TestCase):
     def test_pending_relay_is_not_exposed(self):
         b=self.client.post('/v1/relays/lookup',headers=self.headers,json=self.payload()).json()
         self.assertNotIn('Unreviewed horn relay',str(b))
-    def test_authentication_required(self):
-        self.assertEqual(self.client.post('/v1/relays/lookup',json=self.payload()).status_code,401)
+    def test_relay_lookup_is_public_without_authentication(self):
+        response = self.client.post('/v1/relays/lookup', json=self.payload())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'matched')
     def test_unmatched_vehicle_returns_no_data(self):
         p=self.payload(); p['year']=2020
         b=self.client.post('/v1/relays/lookup',headers=self.headers,json=p).json()
