@@ -212,6 +212,41 @@ def validate_correction_value(field: str, value: Any) -> None:
     raise HTTPException(422, "Correction field has no value-validation rule")
 
 
+def _ensure_subscription_schema(conn: sqlite3.Connection) -> None:
+    """Apply the additive subscription schema safely to existing SQLite volumes."""
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS app_subscriptions (
+            subscription_id TEXT PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES app_users(user_id) ON DELETE RESTRICT,
+            plan_code TEXT NOT NULL CHECK(length(trim(plan_code)) BETWEEN 1 AND 40),
+            status TEXT NOT NULL CHECK(status IN ('active','pending_payment','expired','cancelled','revoked')),
+            starts_at INTEGER NOT NULL,
+            ends_at INTEGER NOT NULL,
+            payment_provider TEXT,
+            payment_reference TEXT,
+            activated_by INTEGER REFERENCES app_users(user_id) ON DELETE RESTRICT,
+            activation_note TEXT NOT NULL CHECK(length(trim(activation_note)) BETWEEN 8 AND 500),
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            revoked_by INTEGER REFERENCES app_users(user_id) ON DELETE RESTRICT,
+            revoked_at INTEGER,
+            revoke_note TEXT,
+            CHECK(ends_at > starts_at),
+            CHECK((payment_provider IS NULL AND payment_reference IS NULL)
+               OR (payment_provider IS NOT NULL AND payment_reference IS NOT NULL)),
+            CHECK((status='revoked' AND revoked_at IS NOT NULL AND revoked_by IS NOT NULL)
+               OR status<>'revoked')
+        );
+        CREATE INDEX IF NOT EXISTS idx_app_subscriptions_user_status_expiry
+            ON app_subscriptions(user_id,status,starts_at,ends_at);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_app_subscriptions_payment_reference
+            ON app_subscriptions(payment_provider,payment_reference)
+            WHERE payment_provider IS NOT NULL AND payment_reference IS NOT NULL;
+        INSERT OR IGNORE INTO schema_migrations(version,name)
+            VALUES(19,'Paid subscription entitlements and auditable admin activation ledger');
+    """)
+
+
 @contextmanager
 def db():
     """Open a short-lived SQLite connection and always close it."""
@@ -219,6 +254,7 @@ def db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     try:
+        _ensure_subscription_schema(conn)
         yield conn
         conn.commit()
     except Exception:
@@ -226,6 +262,17 @@ def db():
         raise
     finally:
         conn.close()
+
+
+def _active_subscription(conn: sqlite3.Connection, user_id: int, now: Optional[int] = None):
+    current = int(time.time()) if now is None else int(now)
+    return conn.execute(
+        """SELECT subscription_id,plan_code,status,starts_at,ends_at,payment_provider
+           FROM app_subscriptions
+           WHERE user_id=? AND status='active' AND starts_at<=? AND ends_at>?
+           ORDER BY ends_at DESC,created_at DESC LIMIT 1""",
+        (user_id,current,current),
+    ).fetchone()
 
 
 def _auth_configured() -> bool:
@@ -427,6 +474,17 @@ class LogoutRequest(BaseModel):
 
 class AdminRoleRequest(BaseModel):
     role: str = Field(pattern=r"^(admin|technician|standard_user)$")
+
+class AdminSubscriptionActivateRequest(BaseModel):
+    plan_code: str = Field(min_length=1, max_length=40, pattern=r"^[a-z0-9][a-z0-9._-]*$")
+    ends_at: int = Field(gt=0)
+    starts_at: Optional[int] = Field(default=None, ge=0)
+    payment_provider: Optional[str] = Field(default=None, min_length=1, max_length=40)
+    payment_reference: Optional[str] = Field(default=None, min_length=1, max_length=160)
+    note: str = Field(min_length=8, max_length=500)
+
+class AdminSubscriptionRevokeRequest(BaseModel):
+    note: str = Field(min_length=8, max_length=500)
 
 
 @app.post("/v1/auth/guest")
@@ -631,6 +689,136 @@ def admin_set_user_role(user_id: int, body: AdminRoleRequest, authorization: Opt
         conn.execute("UPDATE app_users SET role=?,token_version=token_version+1,updated_at=? WHERE user_id=?", (body.role, now, user_id))
         _audit(conn, user_id, "role_changed", {"old_role": old_role, "new_role": body.role, "by_user_id": admin["user_id"]})
     return {"user_id": user_id, "role": body.role, "sessions_revoked": True}
+
+
+@app.get("/v1/subscription/status")
+def subscription_status(authorization: Optional[str] = Header(None), request: Request = None):
+    """Return the signed-in user's current paid entitlement without exposing payment secrets."""
+    principal = authorize(authorization, request)
+    try:
+        user_id = int(principal.get("user_id", 0))
+    except (TypeError, ValueError):
+        user_id = 0
+    if user_id <= 0:
+        raise HTTPException(401, "A signed-in account is required")
+    now = int(time.time())
+    with db() as conn:
+        active = _active_subscription(conn, user_id, now)
+        latest = active or conn.execute(
+            """SELECT subscription_id,plan_code,status,starts_at,ends_at,payment_provider
+               FROM app_subscriptions WHERE user_id=?
+               ORDER BY created_at DESC LIMIT 1""",
+            (user_id,),
+        ).fetchone()
+    if not latest:
+        return {"status": "inactive", "active": False, "plan_code": None, "starts_at": None, "ends_at": None}
+    status = "active" if active else (
+        "expired" if latest["status"] == "active" and int(latest["ends_at"]) <= now else latest["status"]
+    )
+    return {
+        "status": status,
+        "active": bool(active),
+        "subscription_id": latest["subscription_id"],
+        "plan_code": latest["plan_code"],
+        "starts_at": latest["starts_at"],
+        "ends_at": latest["ends_at"],
+        "payment_provider": latest["payment_provider"],
+    }
+
+
+@app.post("/v1/admin/users/{user_id}/subscriptions", status_code=201)
+def admin_activate_subscription(
+    user_id: int,
+    body: AdminSubscriptionActivateRequest,
+    authorization: Optional[str] = Header(None),
+    request: Request = None,
+):
+    """Record an administrator-verified paid subscription; this endpoint does not process payments."""
+    authorize(authorization, request)
+    admin = require_roles(request, "admin", "service")
+    now = int(time.time())
+    starts_at = now if body.starts_at is None else int(body.starts_at)
+    ends_at = int(body.ends_at)
+    if ends_at <= starts_at:
+        raise HTTPException(422, "Subscription expiry must be later than its start")
+    if bool(body.payment_provider) != bool(body.payment_reference):
+        raise HTTPException(422, "Payment provider and payment reference must be supplied together")
+    with db() as conn:
+        user = conn.execute(
+            "SELECT user_id,account_status FROM app_users WHERE user_id=?",
+            (user_id,),
+        ).fetchone()
+        if not user:
+            raise HTTPException(404, "User not found")
+        if user["account_status"] != "active":
+            raise HTTPException(409, "The account must be active before a subscription can be granted")
+        subscription_id = str(uuid.uuid4())
+        try:
+            conn.execute(
+                """INSERT INTO app_subscriptions(
+                       subscription_id,user_id,plan_code,status,starts_at,ends_at,
+                       payment_provider,payment_reference,activated_by,activation_note,
+                       created_at,updated_at)
+                   VALUES(?,?,?,'active',?,?,?,?,?,?,?,?)""",
+                (
+                    subscription_id,user_id,body.plan_code,starts_at,ends_at,
+                    body.payment_provider,body.payment_reference,
+                    int(admin["user_id"]) if admin.get("role") == "admin" else None,
+                    body.note.strip(),now,now,
+                ),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(409, "This payment reference has already been recorded") from None
+        _audit(conn, user_id, "subscription_activated", {
+            "subscription_id": subscription_id,
+            "plan_code": body.plan_code,
+            "starts_at": starts_at,
+            "ends_at": ends_at,
+            "by_user_id": admin.get("user_id"),
+        })
+    return {
+        "subscription_id": subscription_id,
+        "user_id": user_id,
+        "plan_code": body.plan_code,
+        "status": "active",
+        "starts_at": starts_at,
+        "ends_at": ends_at,
+    }
+
+
+@app.post("/v1/admin/subscriptions/{subscription_id}/revoke")
+def admin_revoke_subscription(
+    subscription_id: str,
+    body: AdminSubscriptionRevokeRequest,
+    authorization: Optional[str] = Header(None),
+    request: Request = None,
+):
+    authorize(authorization, request)
+    admin = require_roles(request, "admin", "service")
+    now = int(time.time())
+    with db() as conn:
+        row = conn.execute(
+            "SELECT subscription_id,user_id,status FROM app_subscriptions WHERE subscription_id=?",
+            (subscription_id,),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404, "Subscription not found")
+        if row["status"] != "active":
+            raise HTTPException(409, "Only an active subscription can be revoked")
+        conn.execute(
+            """UPDATE app_subscriptions SET status='revoked',revoked_by=?,revoked_at=?,
+                   revoke_note=?,updated_at=? WHERE subscription_id=?""",
+            (
+                int(admin["user_id"]) if admin.get("role") == "admin" else None,
+                now,body.note.strip(),now,subscription_id,
+            ),
+        )
+        _audit(conn, row["user_id"], "subscription_revoked", {
+            "subscription_id": subscription_id,
+            "by_user_id": admin.get("user_id"),
+            "note": body.note.strip(),
+        })
+    return {"subscription_id": subscription_id, "status": "revoked"}
 
 
 @app.get("/health")
@@ -1222,16 +1410,25 @@ def component_lookup(body: VehicleQuery, authorization: Optional[str] = Header(N
 
 @app.post("/v1/wiring/lookup")
 def wiring_lookup(body: VehicleQuery, authorization: Optional[str] = Header(None), request: Request = None):
-    """Paid wiring diagrams stay closed until server-side subscription entitlements are implemented."""
-    authorize(authorization, request)
-    # Authentication alone is not proof of an active paid subscription.
-    # Fail closed rather than expose paid technical content to any signed-in account.
-    raise HTTPException(403, "An active paid subscription is required for wiring diagrams")
+    """Return wiring data only after verifying an active server-side paid subscription."""
+    principal = authorize(authorization, request)
+    try:
+        user_id = int(principal.get("user_id", 0))
+    except (TypeError, ValueError):
+        user_id = 0
+    if user_id <= 0:
+        raise HTTPException(401, "A signed-in account is required")
+    with db() as conn:
+        subscription = _active_subscription(conn, user_id)
+    if not subscription:
+        raise HTTPException(403, "An active paid subscription is required for wiring diagrams")
+    return _wiring_lookup_paid_content(body, authorization, request)
 
 
 def _wiring_lookup_paid_content(body: VehicleQuery, authorization: Optional[str] = Header(None), request: Request = None):
-    """Retained implementation; do not expose until entitlement verification is added."""
-    authorize(authorization, request)
+    """Internal content query; the public route enforces active subscription access."""
+    if request is None or not getattr(request.state, "user", None):
+        authorize(authorization, request)
     with db() as conn:
         configs = vehicle_matches(conn, body)
         if len(configs) != 1:
