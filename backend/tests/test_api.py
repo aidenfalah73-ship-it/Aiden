@@ -60,6 +60,29 @@ class ApiSafetyTests(unittest.TestCase):
         response = self.client.post('/v1/auth/guest')
         self.assertEqual(response.status_code, 410)
 
+    def test_legacy_guest_jwt_is_rejected(self):
+        now = int(__import__("time").time())
+        token = main.jwt.encode({
+            "iss": main.JWT_ISSUER,
+            "aud": main.JWT_AUDIENCE,
+            "sub": "guest",
+            "iat": now,
+            "exp": now + 60,
+            "jti": "legacy-guest-token-test",
+            "ver": 0,
+            "typ": "guest",
+            "role": "guest",
+        }, main.JWT_SECRET, algorithm="HS256")
+        response = self.client.get(
+            "/v1/dtc/catalog?code=P0101",
+            headers={"Authorization": "Bearer " + token},
+        )
+        self.assertEqual(response.status_code, 401)
+
+    def test_subscription_status_requires_account(self):
+        response = self.client.get("/v1/subscription/status")
+        self.assertEqual(response.status_code, 401)
+
     def test_authenticated_account_without_subscription_cannot_access_paid_wiring(self):
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
         response = self.client.post('/v1/wiring/lookup', json=payload, headers=self.headers)
