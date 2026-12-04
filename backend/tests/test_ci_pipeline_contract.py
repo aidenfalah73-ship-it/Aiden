@@ -16,3 +16,10 @@ def test_backend_ci_installs_dependencies_compiles_and_runs_pytest():
     assert "python -m pip install -r backend/requirements.txt pytest" in workflow
     assert "python -m compileall -q backend/app backend/tests" in workflow
     assert "python -m pytest -q --disable-warnings --maxfail=1" in workflow
+
+
+def test_fastapi_runtime_is_pinned_to_the_verified_compatibility_line():
+    root = Path(__file__).resolve().parents[2]
+    requirements = (root / "backend/requirements.txt").read_text(encoding="utf-8")
+    assert "fastapi==0.115.12" in requirements
+    assert "fastapi>=0.110,<1.0" not in requirements
