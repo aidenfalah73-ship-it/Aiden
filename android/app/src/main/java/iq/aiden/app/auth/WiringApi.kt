@@ -21,6 +21,12 @@ data class EcuOption(val id: Int, val system: String, val module: String,
 data class WiringLookupResult(val status: String, val note: String, val safety: String,
                               val diagrams: List<WiringDiagramRecord>, val ecuOptions: List<EcuOption> = emptyList(),
                               val offline: Boolean = false)
+data class SubscriptionEntitlement(
+    val active: Boolean,
+    val status: String,
+    val planCode: String,
+    val endsAt: Long?
+)
 
 class WiringApi(context: Context) {
     private val cache = DtcOfflineCache(context.applicationContext)
@@ -60,6 +66,33 @@ class WiringApi(context: Context) {
         val cached = cache.getComponent(cacheKey)?.takeIf(::isApprovedWiringCachePayload) ?: throw cause
         val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw cause }
         return parse(cachedJson, offline = true)
+    }
+
+    fun subscriptionStatus(token: String): SubscriptionEntitlement {
+        val base = ApiConfig.baseUrl()
+        val connection = URL("$base/v1/subscription/status").openConnection() as HttpURLConnection
+        try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = 12000
+            connection.readTimeout = 12000
+            connection.setRequestProperty("Accept", "application/json")
+            connection.setRequestProperty("Authorization", "Bearer $token")
+            val statusCode = connection.responseCode
+            val stream = if (statusCode in 200..299) connection.inputStream else connection.errorStream
+            val raw = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
+            val json = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
+            if (statusCode !in 200..299) {
+                throw ApiFailure(statusCode, json.optString("detail").ifBlank { "تعذر التحقق من الاشتراك ($statusCode)" })
+            }
+            return SubscriptionEntitlement(
+                active = json.optBoolean("active", false),
+                status = json.optString("status", "unknown"),
+                planCode = json.optString("plan_code", ""),
+                endsAt = if (json.isNull("ends_at") || !json.has("ends_at")) null else json.optLong("ends_at")
+            )
+        } finally {
+            connection.disconnect()
+        }
     }
 
     fun lookup(
