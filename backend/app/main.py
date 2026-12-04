@@ -214,6 +214,14 @@ def validate_correction_value(field: str, value: Any) -> None:
 
 def _ensure_subscription_schema(conn: sqlite3.Connection) -> None:
     """Apply the additive subscription schema safely to existing SQLite volumes."""
+    table_exists = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='app_subscriptions'"
+    ).fetchone()
+    migration_applied = conn.execute(
+        "SELECT 1 FROM schema_migrations WHERE version=19"
+    ).fetchone()
+    if table_exists and migration_applied:
+        return
     conn.executescript("""
         CREATE TABLE IF NOT EXISTS app_subscriptions (
             subscription_id TEXT PRIMARY KEY,
