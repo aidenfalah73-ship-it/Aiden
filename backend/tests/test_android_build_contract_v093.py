@@ -62,3 +62,4 @@ def test_emulator_smoke_test_waits_for_online_booted_device_before_install():
     assert "sys.boot_completed" in smoke_script
     assert "timeout 120s adb install -r" in smoke_script
     assert "bash scripts/android-emulator-smoke.sh" in workflow
+    assert "scripts/android-emulator-smoke.sh" in workflow
