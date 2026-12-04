@@ -1242,6 +1242,11 @@ def wiring_lookup(body: VehicleQuery, authorization: Optional[str] = Header(None
     # Authentication alone is not proof of an active paid subscription.
     # Fail closed rather than expose paid technical content to any signed-in account.
     raise HTTPException(403, "An active paid subscription is required for wiring diagrams")
+
+
+def _wiring_lookup_paid_content(body: VehicleQuery, authorization: Optional[str] = Header(None), request: Request = None):
+    """Retained implementation; do not expose until entitlement verification is added."""
+    authorize(authorization, request)
     with db() as conn:
         configs = vehicle_matches(conn, body)
         if len(configs) != 1:
