@@ -208,8 +208,11 @@ class VehicleOptionsApiTests(unittest.TestCase):
         self.assertEqual(response.json()["status"], "ecu_not_found")
         self.assertFalse(response.json()["technical_data_allowed"])
 
-    def test_chinese_make_directory_requires_authentication(self):
-        self.assertEqual(self.client.get("/v1/vehicle/chinese-makes").status_code, 401)
+    def test_chinese_make_directory_is_public(self):
+        response = self.client.get("/v1/vehicle/chinese-makes")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["status"], "directory_available")
+        self.assertTrue(all(x["technical_data_claimed"] is False for x in response.json()["results"]))
 
     def test_chinese_make_directory_does_not_claim_technical_coverage(self):
         response = self.client.get("/v1/vehicle/chinese-makes", headers=self.headers["technician"])
