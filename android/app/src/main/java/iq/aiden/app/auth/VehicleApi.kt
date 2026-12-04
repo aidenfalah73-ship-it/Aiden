@@ -32,7 +32,7 @@ class VehicleApi {
         val connection = (URL(base + path).openConnection() as HttpURLConnection).apply {
             requestMethod = method; connectTimeout = 12000; readTimeout = 15000
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("Authorization", "Bearer $token")
+            if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer $token")
             if (body != null) { doOutput = true; setRequestProperty("Content-Type", "application/json; charset=utf-8") }
         }
         return try {
