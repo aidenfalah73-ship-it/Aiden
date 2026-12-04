@@ -122,7 +122,7 @@ class WiringLookupTests(unittest.TestCase):
         self.assertEqual(r.status_code,401)
 
     def test_authenticated_account_without_subscription_is_denied(self):
-        r=self.lookup_paid_content(self.payload())
+        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
         self.assertEqual(r.status_code,403)
         self.assertIn("subscription", r.text.lower())
     def test_unmatched_vehicle_does_not_return_data(self):
