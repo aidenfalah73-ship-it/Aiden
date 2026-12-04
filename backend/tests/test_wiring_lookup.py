@@ -1,6 +1,8 @@
 import sqlite3, tempfile, time, unittest, uuid
 from pathlib import Path
 from fastapi.testclient import TestClient
+from starlette.requests import Request
+from fastapi import HTTPException
 from app import main
 
 
@@ -18,6 +20,17 @@ def _link_evidence(conn, user_id, source_id, record_type, record_id, now):
         VALUES(?,?,?,?,?,?,?)""",
         (record_type, record_id, evidence_id, source_id, user_id, now,
          'Exact record evidence link reviewed'))
+
+
+class _DirectResponse:
+    def __init__(self, status_code, body):
+        import json
+        self.status_code = status_code
+        self._body = body
+        self.text = json.dumps(body, ensure_ascii=False)
+
+    def json(self):
+        return self._body
 
 
 class WiringLookupTests(unittest.TestCase):
@@ -55,11 +68,35 @@ class WiringLookupTests(unittest.TestCase):
             user=dict(db.execute('SELECT * FROM app_users WHERE user_id=?',(uid,)).fetchone())
             token=main._issue_session(db,user,'wiring tests')['access_token']
         cls.headers={'Authorization':'Bearer '+token}
+    def lookup_paid_content(self, payload=None, authenticated=True):
+        payload = payload or self.payload()
+        authorization = self.headers["Authorization"] if authenticated else None
+        headers = []
+        if authorization:
+            headers.append((b"authorization", authorization.encode("latin-1")))
+        scope = {
+            "type": "http", "http_version": "1.1", "method": "POST",
+            "scheme": "http", "path": "/v1/wiring/lookup",
+            "raw_path": b"/v1/wiring/lookup", "query_string": b"",
+            "headers": headers, "server": ("testserver", 80),
+            "client": ("testclient", 12345), "root_path": "",
+        }
+        request = Request(scope)
+        try:
+            body = main._wiring_lookup_paid_content(
+                main.VehicleQuery(**payload),
+                authorization=authorization,
+                request=request,
+            )
+            return _DirectResponse(200, body)
+        except HTTPException as exc:
+            return _DirectResponse(exc.status_code, {"detail": exc.detail})
+
     @classmethod
     def tearDownClass(cls): cls.tmp.cleanup()
     def payload(self): return {'make':'Wire Motors','model':'W1','year':2020,'engine_code':'W20','market_code':'NA','trim_name':'Base'}
     def test_returns_approved_diagram_and_pin_with_source(self):
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
+        r=self.lookup_paid_content(self.payload())
         self.assertEqual(r.status_code,200,r.text); body=r.json()
         self.assertEqual(body['status'],'matched'); self.assertEqual(len(body['results']),1)
         self.assertEqual(body['results'][0]['diagram_title'],'Crank sensor circuit')
@@ -83,9 +120,14 @@ class WiringLookupTests(unittest.TestCase):
     def test_authentication_required(self):
         r=self.client.post('/v1/wiring/lookup',json=self.payload())
         self.assertEqual(r.status_code,401)
+
+    def test_authenticated_account_without_subscription_is_denied(self):
+        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
+        self.assertEqual(r.status_code,403)
+        self.assertIn("subscription", r.text.lower())
     def test_unmatched_vehicle_does_not_return_data(self):
         p=self.payload(); p['year']=2019
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=p)
+        r=self.lookup_paid_content(p)
         self.assertEqual(r.status_code,200); self.assertEqual(r.json()['status'],'vehicle_not_uniquely_resolved'); self.assertEqual(r.json()['results'],[])
     def create_ecu_specific_diagram(self):
         with sqlite3.connect(self.db_path) as c:
@@ -107,7 +149,7 @@ class WiringLookupTests(unittest.TestCase):
             diagram_id = 990000001
             c.execute("INSERT INTO wiring_diagrams(diagram_id,configuration_id,ecu_id,system_name,diagram_title,confidence,review_state,source_id) VALUES(?,?,?,?,?,?,?,?)", (diagram_id, self.config, ecu_id, 'Engine management', 'Unlinked ECU diagram', 'high', 'approved', self.source))
         try:
-            response = self.client.post('/v1/wiring/lookup', headers=self.headers, json=self.payload())
+            response = self.lookup_paid_content(self.payload())
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()['status'], 'matched')
             self.assertEqual(len(response.json()['results']), 1)
@@ -127,7 +169,7 @@ class WiringLookupTests(unittest.TestCase):
     def test_selected_ecu_returns_generic_and_matching_specific_diagrams_only(self):
         ecu_id=self.create_ecu_specific_diagram()
         p=self.payload(); p['ecu_id']=ecu_id
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=p)
+        r=self.lookup_paid_content(p)
         self.assertEqual(r.status_code,200,r.text)
         titles={x['diagram_title'] for x in r.json()['results']}
         self.assertEqual(titles,{'Crank sensor circuit','ECM-specific diagram'})
