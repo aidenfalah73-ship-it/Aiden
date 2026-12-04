@@ -44,7 +44,7 @@ class WiringLookupTests(unittest.TestCase):
         c.executescript((root/'migrations_007_auth_accounts.sql').read_text())
         c.executescript((root / "migrations_013_catalog_withdrawal_feed.sql").read_text(encoding="utf-8"))
         c.executescript((root / "migrations_014_refresh_retry_recovery.sql").read_text(encoding="utf-8"))
-        for migration in ('migrations_015_vehicle_fitment_evidence_registry.sql', 'migrations_016_vehicle_fitment_evidence_withdrawal.sql', 'migrations_017_technical_evidence_links.sql'):
+        for migration in ('migrations_015_vehicle_fitment_evidence_registry.sql', 'migrations_016_vehicle_fitment_evidence_withdrawal.sql', 'migrations_017_technical_evidence_links.sql', 'migrations_019_paid_subscriptions.sql'):
             c.executescript((root / migration).read_text(encoding='utf-8'))
         now=int(time.time())
         uid=c.execute("INSERT INTO app_users(email_normalized,display_name,password_hash,role,account_status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",('wiring-admin@test.invalid','Wiring Admin','unused','admin','active',now,now)).lastrowid
@@ -125,6 +125,47 @@ class WiringLookupTests(unittest.TestCase):
         r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
         self.assertEqual(r.status_code,403)
         self.assertIn("subscription", r.text.lower())
+
+    def test_admin_can_activate_subscription_and_read_status(self):
+        now = int(time.time())
+        payload = {
+            "plan_code": "test-monthly",
+            "starts_at": now - 5,
+            "ends_at": now + 3600,
+            "payment_provider": "manual-test",
+            "payment_reference": "wiring-test-" + uuid.uuid4().hex,
+            "note": "Payment verified by test administrator",
+        }
+        activated = self.client.post(
+            f"/v1/admin/users/{self.uid}/subscriptions",
+            headers=self.headers,
+            json=payload,
+        )
+        self.assertEqual(activated.status_code, 201, activated.text)
+        self.assertEqual(activated.json()["status"], "active")
+        status = self.client.get("/v1/subscription/status", headers=self.headers)
+        self.assertEqual(status.status_code, 200, status.text)
+        self.assertTrue(status.json()["active"])
+        self.assertEqual(status.json()["plan_code"], "test-monthly")
+
+    def test_active_subscription_unlocks_wiring_lookup(self):
+        now = int(time.time())
+        with main.db() as conn:
+            conn.execute(
+                """INSERT INTO app_subscriptions(
+                    subscription_id,user_id,plan_code,status,starts_at,ends_at,
+                    activation_note,created_at,updated_at)
+                   VALUES(?,?,'test-active','active',?,?,?,?,?)""",
+                (str(uuid.uuid4()),self.uid,now-5,now+3600,
+                 "Verified subscription fixture",now,now),
+            )
+        response = self.client.post(
+            "/v1/wiring/lookup",
+            headers=self.headers,
+            json=self.payload(),
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["status"], "matched")
     def test_unmatched_vehicle_does_not_return_data(self):
         p=self.payload(); p['year']=2019
         r=self.lookup_paid_content(p)
