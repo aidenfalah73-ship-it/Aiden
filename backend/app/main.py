@@ -278,7 +278,7 @@ def _active_subscription(conn: sqlite3.Connection, user_id: int, now: Optional[i
         """SELECT subscription_id,plan_code,status,starts_at,ends_at,payment_provider
            FROM app_subscriptions
            WHERE user_id=? AND status='active' AND starts_at<=? AND ends_at>?
-           ORDER BY ends_at DESC,created_at DESC LIMIT 1""",
+           ORDER BY created_at DESC,ends_at DESC LIMIT 1""",
         (user_id,current,current),
     ).fetchone()
 
