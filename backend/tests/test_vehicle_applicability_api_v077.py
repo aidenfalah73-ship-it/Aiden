@@ -2,10 +2,14 @@ from fastapi.testclient import TestClient
 from app import main
 
 
-def test_applicability_check_requires_authentication():
+def test_applicability_check_is_public_and_fails_closed():
     client = TestClient(main.app)
     payload = {"make":"Toyota","model":"Corolla","year":2005,"engine_code":"1ZZ-FE","market_code":"GCC"}
-    assert client.post("/v1/vehicle/applicability/check", json=payload).status_code == 401
+    response = client.post("/v1/vehicle/applicability/check", json=payload)
+    assert response.status_code == 200
+    assert response.json()["status"] == "blocked"
+    assert response.json()["technical_data_allowed"] is False
+    assert "SERVER_APPROVED_FITMENT_REGISTRY_NOT_AVAILABLE" in response.json()["blockers"]
 
 
 def test_applicability_check_fails_closed_even_when_client_claims_verified():
