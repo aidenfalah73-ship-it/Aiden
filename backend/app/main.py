@@ -292,7 +292,6 @@ def authorize(authorization: Optional[str], request: Request):
         ("GET", "/v1/vehicle/options"),
         ("GET", "/v1/vehicle/chinese-makes"),
         ("GET", "/v1/dtc/catalog"),
-        ("GET", "/v1/catalog/withdrawals"),
         ("GET", "/v1/sources"),
         ("POST", "/v1/vehicle/resolve"),
         ("POST", "/v1/vehicle/applicability/check"),
