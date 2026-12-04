@@ -77,7 +77,7 @@ jobs:
         id: emulator-test
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_2
@@ -85,7 +85,23 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            for attempt in $(seq 1 60); do
+              state="$(adb get-state 2>/dev/null || true)"
+              boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+              if [ "$state" = "device" ] && [ "$boot" = "1" ]; then
+                break
+              fi
+              adb reconnect offline >/dev/null 2>&1 || true
+              sleep 5
+            done
+            adb devices -l
+            state="$(adb get-state 2>/dev/null || true)"
+            boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [ "$state" != "device" ] || [ "$boot" != "1" ]; then
+              echo "Android emulator did not reach the online, boot-complete state."
+              exit 1
+            fi
+            timeout 120s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop iq.aiden.app
             adb shell monkey -p iq.aiden.app 1
             sleep 12

@@ -53,3 +53,11 @@ def test_android_api_endpoint_is_not_hardcoded_to_a_fake_or_insecure_host():
     assert 'equals("https", ignoreCase = true)' in api_config
     assert 'equals("example.invalid", ignoreCase = true)' in api_config
     assert 'android:usesCleartextTraffic="false"' in manifest
+
+
+def test_emulator_smoke_test_waits_for_online_booted_device_before_install():
+    workflow = _read(".github/workflows/android-debug-apk.yml")
+    assert "api-level: 34" in workflow
+    assert "adb get-state" in workflow
+    assert "sys.boot_completed" in workflow
+    assert "timeout 120s adb install -r" in workflow
