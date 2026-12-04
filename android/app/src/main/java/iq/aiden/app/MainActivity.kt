@@ -104,6 +104,8 @@ class MainActivity : ComponentActivity() {
         var signedInName by remember { mutableStateOf("") }
         var signedInRole by remember { mutableStateOf("") }
         var accessToken by remember { mutableStateOf("") }
+        var usageMode by remember { mutableStateOf("") }
+        var showAccount by remember { mutableStateOf(false) }
         val passwordValid = if (registerMode) password.length in 12..128 else password.length in 1..128
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
@@ -114,11 +116,12 @@ class MainActivity : ComponentActivity() {
                         color = MaterialTheme.colorScheme.primary)
                     Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(24.dp))
-                    if (signedInName.isNotBlank()) {
+                    if (signedInName.isNotBlank() || usageMode.isNotBlank()) {
                         AidenDashboard(
-                            displayName = signedInName,
-                            role = signedInRole,
+                            displayName = signedInName.ifBlank { "مستخدم" },
+                            role = signedInRole.ifBlank { "public" },
                             accessToken = accessToken,
+                            usageMode = usageMode.ifBlank { "personal" },
                             onLogout = {
                                 WithdrawalSyncScheduler.cancel(applicationContext)
                                 busy = true
@@ -138,6 +141,25 @@ class MainActivity : ComponentActivity() {
                             },
                             logoutEnabled = !busy
                         )
+                    } else if (!showAccount) {
+                        Text("مرحباً بك في AIDEN", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        Text("اختر طريقة الاستخدام للبدء مباشرة دون إنشاء حساب.", style = MaterialTheme.typography.bodyMedium)
+                        Spacer(Modifier.height(18.dp))
+                        Card(Modifier.fillMaxWidth(), onClick = { usageMode = "personal" }) {
+                            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text("استخدام شخصي", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                Text("حدد سيارتك الخاصة للوصول إلى معلوماتها الفنية.", style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        Card(Modifier.fillMaxWidth(), onClick = { usageMode = "workshop" }) {
+                            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text("استخدام ورشة", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                Text("اختر سيارة كلما بدأت العمل عليها، ويمكنك الانتقال بين مختلف الشركات والموديلات.", style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        OutlinedButton(onClick = { showAccount = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text("تسجيل الدخول / إنشاء حساب للميزات المدفوعة")
+                        }
                     } else {
                         Text(if (registerMode) "إنشاء حساب" else "تسجيل الدخول", style = MaterialTheme.typography.headlineSmall)
                         Spacer(Modifier.height(16.dp))
@@ -200,28 +222,8 @@ class MainActivity : ComponentActivity() {
                         TextButton(onClick = { registerMode = !registerMode; message = "" }) {
                             Text(if (registerMode) "لديك حساب؟ تسجيل الدخول" else "إنشاء حساب جديد")
                         }
-                        if (!registerMode) {
-                            OutlinedButton(
-                                onClick = {
-                                    busy = true
-                                    message = ""
-                                    lifecycleScope.launch {
-                                        try {
-                                            val result = withContext(Dispatchers.IO) { api.guestLogin() }
-                                            WithdrawalSyncScheduler.cancel(this@MainActivity)
-                                            vault.withSessionLock { vault.clear() }
-                                            signedInName = result.displayName
-                                            signedInRole = result.role
-                                            accessToken = result.accessToken
-                                        } catch (e: Exception) {
-                                            message = e.message?.takeIf { it.isNotBlank() }
-                                                ?: "تعذر الدخول كزائر. تحقق من اتصال الخادم."
-                                        } finally { busy = false }
-                                    }
-                                },
-                                enabled = !busy,
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text(if (busy) "جارٍ الدخول..." else "الدخول كزائر") }
+                        TextButton(onClick = { showAccount = false; registerMode = false; message = "" }) {
+                            Text("رجوع لاختيار الاستخدام المجاني")
                         }
                         if (message.isNotBlank()) Text(message, color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium)
@@ -241,6 +243,7 @@ private fun AidenDashboard(
     displayName: String,
     role: String,
     accessToken: String,
+    usageMode: String,
     onLogout: () -> Unit,
     logoutEnabled: Boolean
 ) {
@@ -386,15 +389,19 @@ private fun AidenDashboard(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Column { Text("AIDEN", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary); Text("أهلاً $displayName"); Text("الصلاحية: $role", style = MaterialTheme.typography.bodySmall) }
-            TextButton(onClick = onLogout, enabled = logoutEnabled) { Text("خروج") }
+            Column {
+                Text("AIDEN", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text("أهلاً $displayName")
+                Text(if (usageMode == "workshop") "وضع الاستخدام: ورشة" else "وضع الاستخدام: شخصي", style = MaterialTheme.typography.bodySmall)
+            }
+            if (accessToken.isNotBlank()) TextButton(onClick = onLogout, enabled = logoutEnabled) { Text("خروج") }
         }
         Text(withdrawalSyncMessage, style = MaterialTheme.typography.bodySmall,
             color = if (withdrawalSyncMessage.startsWith("تعذر")) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("حدد السيارة من قاعدة البيانات", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("الخيارات تُحمّل من الخادم؛ لا تُقبل الكتابة الحرة كبديل عن تعريف المركبة.", style = MaterialTheme.typography.bodySmall)
+                Text(if (usageMode == "workshop") "حدد السيارة التي تعمل عليها الآن" else "حدد سيارتك الشخصية", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                Text(if (usageMode == "workshop") "يمكنك تغيير السيارة عند بدء العمل على مركبة أخرى. الخيارات تُحمّل من قاعدة البيانات." else "اختر الشركة والموديل والسنة والمحرك لمطابقة سيارتك مع قاعدة البيانات.", style = MaterialTheme.typography.bodySmall)
                 @Composable fun pick(label: String, key: String, value: String, enabled: Boolean) {
                     OutlinedButton(onClick = { picker = key }, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text("$label: ${value.ifBlank { "اختر" }}") }
                 }
