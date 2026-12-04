@@ -602,7 +602,7 @@ private fun FuseRelayLookupScreen(token: String, make: String, model: String, ye
                 if (tab == "fuses") fuseResult = withContext(Dispatchers.IO) { fuseApi.lookup(token, make, model, year, engine, market, trim.ifBlank { null }) }
                 else relayResult = withContext(Dispatchers.IO) { relayApi.lookup(token, make, model, year, engine, market, trim.ifBlank { null }) }
             } catch (e: Exception) { error = e.message ?: "تعذر تحميل البيانات" } finally { loading = false } }
-        }, enabled = !loading && subscriptionStatus?.active == true, modifier = Modifier.fillMaxWidth()) {
+        }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
             else Text(if (tab == "fuses") "تحميل الفيوزات المعتمدة" else "تحميل الريليات المعتمدة")
         }
@@ -732,7 +732,7 @@ private fun WiringLookupScreen(token: String, make: String, model: String, year:
                     e.message ?: "تعذر تحميل المخططات"
                 }
             } finally { loading = false } }
-        }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {
+        }, enabled = !loading && subscriptionStatus?.active == true && !subscriptionCheckLoading, modifier = Modifier.fillMaxWidth()) {
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("تحميل المخططات المعتمدة")
         }
         if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
