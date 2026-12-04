@@ -6,6 +6,7 @@ on:
     branches: [main, master]
     paths:
       - 'android/**'
+      - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
   pull_request:
     paths:
