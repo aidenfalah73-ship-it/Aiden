@@ -602,7 +602,7 @@ private fun FuseRelayLookupScreen(token: String, make: String, model: String, ye
                 if (tab == "fuses") fuseResult = withContext(Dispatchers.IO) { fuseApi.lookup(token, make, model, year, engine, market, trim.ifBlank { null }) }
                 else relayResult = withContext(Dispatchers.IO) { relayApi.lookup(token, make, model, year, engine, market, trim.ifBlank { null }) }
             } catch (e: Exception) { error = e.message ?: "تعذر تحميل البيانات" } finally { loading = false } }
-        }, enabled = !loading, modifier = Modifier.fillMaxWidth()) {
+        }, enabled = !loading && subscriptionStatus?.active == true, modifier = Modifier.fillMaxWidth()) {
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
             else Text(if (tab == "fuses") "تحميل الفيوزات المعتمدة" else "تحميل الريليات المعتمدة")
         }
@@ -675,13 +675,50 @@ private fun WiringLookupScreen(token: String, make: String, model: String, year:
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
+    var subscriptionStatus by remember(token) { mutableStateOf<iq.aiden.app.auth.SubscriptionEntitlement?>(null) }
+    var subscriptionCheckLoading by remember(token) { mutableStateOf(true) }
+    var subscriptionCheckError by remember(token) { mutableStateOf("") }
     var result by remember { mutableStateOf<iq.aiden.app.auth.WiringLookupResult?>(null) }
     var pinQuery by remember { mutableStateOf("") }
+
+    LaunchedEffect(token) {
+        subscriptionCheckLoading = true
+        subscriptionCheckError = ""
+        try {
+            subscriptionStatus = withContext(Dispatchers.IO) { api.subscriptionStatus(token) }
+        } catch (e: Exception) {
+            subscriptionStatus = null
+            subscriptionCheckError = e.message ?: "تعذر التحقق من الاشتراك"
+        } finally {
+            subscriptionCheckLoading = false
+        }
+    }
     var selectedEcuId by remember(ecuId) { mutableStateOf(ecuId?.toString().orEmpty()) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("المخططات الكهربائية وأطراف الفيش", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text("السيارة: $make $model $year — $engine — $market $trim", style = MaterialTheme.typography.bodySmall)
         Text("تظهر المخططات وأرقام الأطراف المنشورة والمعتمدة لهذه التهيئة فقط.", style = MaterialTheme.typography.bodySmall)
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    when {
+                        subscriptionCheckLoading -> "جارٍ التحقق من حالة الاشتراك..."
+                        subscriptionStatus?.active == true -> "الاشتراك فعّال — ${subscriptionStatus?.planCode.orEmpty()}"
+                        subscriptionCheckError.isNotBlank() -> "تعذر التحقق من الاشتراك: $subscriptionCheckError"
+                        else -> "لا يوجد اشتراك مدفوع فعّال لهذا الحساب."
+                    },
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (subscriptionStatus?.active == true) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                )
+                if (subscriptionStatus?.active != true) {
+                    Text("المخططات تحتاج حساباً واشتراكاً فعّالاً. تسجيل الحساب وحده لا يفتح هذا القسم؛ يتم تفعيل الاشتراك بعد تأكيد الدفع من الإدارة.",
+                        style = MaterialTheme.typography.bodySmall)
+                } else {
+                    Text("ينتهي الاشتراك في: ${subscriptionStatus?.endsAt?.let { java.text.DateFormat.getDateInstance().format(java.util.Date(it * 1000)) } ?: "غير محدد"}",
+                        style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
         Button(onClick = {
             loading = true; error = ""; result = null
             scope.launch { try {
@@ -737,7 +774,7 @@ private fun WiringLookupScreen(token: String, make: String, model: String, year:
                     e.message ?: "تعذر تحميل المخططات"
                 }
             } finally { loading = false } }
-                    }, enabled = !loading && selectedEcuId.toIntOrNull() != null, modifier = Modifier.fillMaxWidth()) {
+                    }, enabled = !loading && subscriptionStatus?.active == true && selectedEcuId.toIntOrNull() != null, modifier = Modifier.fillMaxWidth()) {
                         Text("تحميل مخططات ECU المحدد")
                     }
                 }
