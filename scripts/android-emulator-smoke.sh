@@ -14,7 +14,7 @@ state="$(adb get-state 2>/dev/null || true)"
 boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
 if [[ "$state" != "device" || "$boot" != "1" ]]; then echo "Android emulator did not boot."; exit 1; fi
 dump_ui() {
-  adb shell uiautomator dump /sdcard/aiden-window.xml >/dev/null 2>&1 || true
+  timeout 30s adb shell uiautomator dump /sdcard/aiden-window.xml >/dev/null 2>&1 || true
   adb pull /sdcard/aiden-window.xml build/aiden-smoke/window.xml >/dev/null 2>&1 || true
 }
 tap_text() {
@@ -38,7 +38,7 @@ tap_required() {
 launch_app() {
   adb shell am force-stop "$APP_ID"
   adb shell monkey -p "$APP_ID" 1
-  sleep 6
+  sleep 10
   adb shell pidof "$APP_ID" >/dev/null
 }
 timeout 120s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
@@ -48,7 +48,7 @@ adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 launch_app
 dump_ui
-if grep -q "System UI isn't responding" build/aiden-smoke/window.xml 2>/dev/null; then
+if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
   point="$(tap_text "Wait" || true)"; if [[ -n "$point" ]]; then adb shell input tap $point; sleep 8; fi
 fi
 tap_required "استخدام شخصي"
@@ -61,7 +61,7 @@ adb shell screencap -p /sdcard/aiden-personal.png
 adb pull /sdcard/aiden-personal.png aiden-personal.png >/dev/null
 launch_app
 dump_ui
-if grep -q "System UI isn't responding" build/aiden-smoke/window.xml 2>/dev/null; then
+if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
   point="$(tap_text "Wait" || true)"; if [[ -n "$point" ]]; then adb shell input tap $point; sleep 8; fi
 fi
 tap_required "استخدام ورشة"
