@@ -114,7 +114,7 @@ class WiringLookupTests(unittest.TestCase):
         self.assertEqual(body['results'][0]['pinouts'][0]['source_document_number'],'WDM-2020-01')
         self.assertEqual(body['results'][0]['pinouts'][0]['source_document_revision'],'Rev B')
     def test_pending_diagram_is_not_exposed(self):
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
+        r=self.lookup_paid_content(self.payload())
         self.assertEqual(len(r.json()['results']),1)
         self.assertNotIn('Unreviewed ABS diagram',str(r.json()))
     def test_authentication_required(self):
@@ -122,7 +122,7 @@ class WiringLookupTests(unittest.TestCase):
         self.assertEqual(r.status_code,401)
 
     def test_authenticated_account_without_subscription_is_denied(self):
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
+        r=self.lookup_paid_content(self.payload())
         self.assertEqual(r.status_code,403)
         self.assertIn("subscription", r.text.lower())
     def test_unmatched_vehicle_does_not_return_data(self):
@@ -161,7 +161,7 @@ class WiringLookupTests(unittest.TestCase):
 
     def test_ecu_selection_required_even_when_generic_diagram_exists(self):
         self.create_ecu_specific_diagram()
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=self.payload())
+        r=self.lookup_paid_content(self.payload())
         self.assertEqual(r.status_code,200)
         self.assertEqual(r.json()['status'],'ecu_required')
         self.assertEqual(r.json()['results'],[])
@@ -203,5 +203,5 @@ class WiringLookupTests(unittest.TestCase):
 
     def test_invalid_ecu_rejected(self):
         p=self.payload(); p['ecu_id']=99999
-        r=self.client.post('/v1/wiring/lookup',headers=self.headers,json=p)
+        r=self.lookup_paid_content(p)
         self.assertEqual(r.status_code,422)
