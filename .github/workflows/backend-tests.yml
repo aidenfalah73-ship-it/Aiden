@@ -6,6 +6,10 @@ on:
     paths:
       - 'backend/**'
       - 'migrations_*.sql'
+      - 'test_*.py'
+      - 'data/**'
+      - 'aiden_reference_v0_1.sqlite'
+      - 'android/app/src/main/assets/aiden_reference_v0_1.sqlite'
       - 'pytest.ini'
       - '.github/workflows/backend-tests.yml'
       - '.github/workflows/android-debug-apk.yml'
