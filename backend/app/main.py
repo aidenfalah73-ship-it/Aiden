@@ -430,24 +430,9 @@ class AdminRoleRequest(BaseModel):
 
 
 @app.post("/v1/auth/guest")
-def auth_guest(request: Request):
-    """Issue a short-lived, read-only token without creating an account."""
-    if not _auth_configured():
-        raise HTTPException(503, "AIDEN account authentication is not configured")
-    _throttle_auth(request, "guest", request.client.host if request.client else "unknown", 20)
-    now = int(time.time())
-    payload = {
-        "iss": JWT_ISSUER, "aud": JWT_AUDIENCE,
-        "sub": "guest", "iat": now, "exp": now + min(ACCESS_TOKEN_SECONDS, 3600),
-        "jti": str(uuid.uuid4()), "ver": 0, "typ": "guest", "role": "guest",
-    }
-    return {
-        "token_type": "Bearer",
-        "access_token": jwt.encode(payload, JWT_SECRET, algorithm="HS256"),
-        "expires_in": min(ACCESS_TOKEN_SECONDS, 3600),
-        "user": {"user_id": 0, "display_name": "زائر", "role": "guest",
-                 "account_status": "active"},
-    }
+def auth_guest():
+    """Guest-token authentication was retired; free access is anonymous and tokenless."""
+    raise HTTPException(410, "Guest access has been retired; use the app's direct free mode")
 
 
 @app.post("/v1/auth/register", status_code=201)
