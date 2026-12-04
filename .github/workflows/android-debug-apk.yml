@@ -82,7 +82,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           cores: 4
-          emulator-boot-timeout: 600
+          emulator-boot-timeout: 720
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: bash scripts/android-emulator-smoke.sh
