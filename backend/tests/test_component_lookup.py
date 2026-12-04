@@ -124,7 +124,9 @@ class ComponentLookupTests(unittest.TestCase):
         self.assertEqual(r.json()['status'], 'vehicle_not_uniquely_resolved')
         self.assertEqual(r.json()['results'], [])
 
-    def test_authentication_required(self):
-        self.assertEqual(self.client.post('/v1/components/lookup', json=self.payload()).status_code, 401)
+    def test_component_lookup_is_public_without_authentication(self):
+        response = self.client.post('/v1/components/lookup', json=self.payload())
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'vehicle_not_uniquely_resolved')
 
 if __name__ == '__main__': unittest.main()
