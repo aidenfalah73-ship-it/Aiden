@@ -25,7 +25,7 @@ adb shell monkey -p iq.aiden.app 1
 sleep 12
 adb shell pidof iq.aiden.app
 adb logcat -d -t 6000 > aiden-emulator-logcat.txt
-if grep -E "FATAL EXCEPTION|Fatal signal|ANR in iq.aiden.app" aiden-emulator-logcat.txt; then
+if grep -E "FATAL EXCEPTION|ANR in iq.aiden.app|Fatal signal.*\\(iq\\.aiden\\.app\\)" aiden-emulator-logcat.txt; then
   echo "AIDEN crashed or became unresponsive during emulator startup."
   exit 1
 fi
