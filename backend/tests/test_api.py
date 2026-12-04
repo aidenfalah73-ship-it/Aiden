@@ -63,9 +63,11 @@ class ApiSafetyTests(unittest.TestCase):
         self.assertEqual(r.json()['status'], 'not_found')
         self.assertFalse(r.json()['technical_data_allowed'])
 
-    def test_component_lookup_requires_authentication(self):
+    def test_free_component_lookup_is_public(self):
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
-        self.assertEqual(self.client.post('/v1/components/lookup', json=payload).status_code, 401)
+        response = self.client.post('/v1/components/lookup', json=payload)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'vehicle_not_uniquely_resolved')
 
     def test_component_lookup_does_not_guess_unknown_vehicle(self):
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
