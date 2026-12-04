@@ -56,6 +56,14 @@ class ApiSafetyTests(unittest.TestCase):
         response = self.client.post('/v1/wiring/lookup', json=payload)
         self.assertEqual(response.status_code, 401)
 
+    def test_guest_cannot_access_paid_wiring_diagrams(self):
+        guest = self.client.post('/v1/auth/guest')
+        self.assertEqual(guest.status_code, 200)
+        headers = {"Authorization": "Bearer " + guest.json()["access_token"]}
+        payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
+        response = self.client.post('/v1/wiring/lookup', json=payload, headers=headers)
+        self.assertEqual(response.status_code, 403)
+
     def test_vehicle_resolution_does_not_guess(self):
         payload = {"make":"Toyota","model":"Corolla","year":2022,"engine_code":"M20A-FKS","market_code":"US"}
         r = self.client.post('/v1/vehicle/resolve', json=payload, headers=self.headers)
