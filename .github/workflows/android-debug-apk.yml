@@ -79,7 +79,7 @@ jobs:
           retention-days: 14
 
       - name: Install and launch AIDEN on Android emulator
-        timeout-minutes: 15
+        timeout-minutes: 20
         id: emulator-test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -87,10 +87,10 @@ jobs:
           target: google_apis
           arch: x86
           profile: pixel_2
-          cores: 2
-          ram-size: 2048M
-          heap-size: 256M
-          emulator-boot-timeout: 360
+          cores: 4
+          ram-size: 3072M
+          heap-size: 512M
+          emulator-boot-timeout: 480
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics -wipe-data
           disable-animations: true
           script: bash scripts/android-emulator-smoke.sh
@@ -98,7 +98,7 @@ jobs:
       - name: Report emulator test result
         if: always()
         run: |
-          if [ "${{ steps.emulator-test.outcome }}" = "success" ]; then
+          if [ "\${{ steps.emulator-test.outcome }}" = "success" ]; then
             echo "Android emulator smoke test passed."
           else
             echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK was uploaded before emulator testing."
@@ -113,5 +113,7 @@ jobs:
             aiden-personal.png
             aiden-workshop.png
             aiden-emulator-logcat.txt
+            aiden-final-window.xml
+            aiden-final-screen.png
           if-no-files-found: warn
           retention-days: 14
