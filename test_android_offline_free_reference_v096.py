@@ -40,6 +40,16 @@ def test_dashboard_uses_context_bound_vehicle_cache_and_marks_offline_data():
     assert "خيارات السيارة محفوظة محلياً" in main
     assert 'result.optBoolean("_offline")' in main
 
+
+def test_android_back_returns_from_dashboard_and_closes_nested_flows():
+    main = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
+    assert "import androidx.activity.compose.BackHandler" in main
+    assert "BackHandler(enabled = showAccount || usageMode.isNotBlank())" in main
+    assert "BackHandler(enabled = picker.isNotBlank() || ecuPickerOpen || selectedModule.isNotBlank())" in main
+    assert 'usageMode = ""' in main
+    assert 'selectedModule = ""' in main
+
+
 def test_free_dtc_fuse_relay_and_component_lookups_fall_back_on_server_5xx():
     dtc = (AUTH / "DtcApi.kt").read_text(encoding="utf-8")
     component = (AUTH / "ComponentApi.kt").read_text(encoding="utf-8")
@@ -56,6 +66,7 @@ if __name__ == "__main__":
         test_vehicle_cache_is_invalidated_with_source_withdrawals,
         test_paid_wiring_has_no_offline_cache_or_fallback,
         test_dashboard_uses_context_bound_vehicle_cache_and_marks_offline_data,
+        test_android_back_returns_from_dashboard_and_closes_nested_flows,
         test_free_dtc_fuse_relay_and_component_lookups_fall_back_on_server_5xx,
     ]
     for check in checks:
