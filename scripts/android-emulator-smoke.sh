@@ -117,8 +117,11 @@ adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-personal.png
 adb pull /sdcard/aiden-personal.png aiden-personal.png >/dev/null
 
-launch_app
+# Android Back from the personal vehicle picker must return to the usage chooser, not exit AIDEN.
+adb shell input keyevent 4
 wait_for_text "استخدام ورشة"
+adb shell pidof "$APP_ID" >/dev/null
+
 tap_required "استخدام ورشة"
 wait_for_text "حدد السيارة التي تعمل عليها الآن"
 dump_ui
@@ -126,6 +129,11 @@ grep -q "الشركة: اختر" build/aiden-smoke/window.xml
 adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-workshop.png
 adb pull /sdcard/aiden-workshop.png aiden-workshop.png >/dev/null
+
+# Android Back from the workshop picker must also return to the chooser.
+adb shell input keyevent 4
+wait_for_text "استخدام شخصي"
+adb shell pidof "$APP_ID" >/dev/null
 
 adb logcat -d -t 14000 > aiden-emulator-logcat.txt
 if grep -E "FATAL EXCEPTION|ANR in iq.aiden.app|Fatal signal.*\\(iq\\.aiden\\.app\\)" aiden-emulator-logcat.txt; then
