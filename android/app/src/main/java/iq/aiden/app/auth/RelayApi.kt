@@ -51,6 +51,11 @@ class RelayApi(context: android.content.Context) {
             if (code !in 200..299) throw ApiFailure(code, json.optString("detail").ifBlank { "تعذر تحميل بيانات الريليات ($code)" })
             if (isApprovedCachePayload(raw)) cache.putComponent(cacheKey, raw)
             return parse(json)
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            val cached = cache.getComponent(cacheKey)?.takeIf(::isApprovedCachePayload) ?: throw e
+            val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
+            return parse(cachedJson, offline = true)
         } catch (e: java.io.IOException) {
             val cached = cache.getComponent(cacheKey)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }

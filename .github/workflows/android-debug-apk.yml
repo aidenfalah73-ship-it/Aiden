@@ -53,6 +53,9 @@ jobs:
           gradle --version
           sdkmanager --list_installed
 
+      - name: Run offline free-reference regression checks
+        run: python3 test_android_offline_free_reference_v096.py
+
       - name: Build debug APK with production API endpoint
         run: gradle --no-daemon --stacktrace --warning-mode all -p android -PAIDEN_API_BASE_URL=https://aiden-backend-production.up.railway.app :app:assembleDebug
 
@@ -76,19 +79,19 @@ jobs:
           retention-days: 14
 
       - name: Install and launch AIDEN on Android emulator
-        timeout-minutes: 15
+        timeout-minutes: 20
         id: emulator-test
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 28
-          target: google_apis
+          target: default
           arch: x86
           profile: pixel_2
           cores: 2
-          ram-size: 2048M
-          heap-size: 256M
-          emulator-boot-timeout: 360
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics -wipe-data
+          ram-size: 4096M
+          heap-size: 512M
+          emulator-boot-timeout: 480
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics -wipe-data -skin 720x1280
           disable-animations: true
           script: bash scripts/android-emulator-smoke.sh
 
@@ -110,5 +113,7 @@ jobs:
             aiden-personal.png
             aiden-workshop.png
             aiden-emulator-logcat.txt
+            aiden-final-window.xml
+            aiden-final-screen.png
           if-no-files-found: warn
           retention-days: 14
