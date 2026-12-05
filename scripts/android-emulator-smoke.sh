@@ -75,7 +75,9 @@ launch_app() {
   adb shell pidof "$APP_ID" >/dev/null
 }
 
-timeout 120s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+echo "Installing AIDEN APK (up to 300 seconds; emulator startup can leave ADB temporarily slow)."
+timeout 300s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+echo "AIDEN APK installation completed."
 adb shell settings put system font_scale 1.0
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
