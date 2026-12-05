@@ -2,6 +2,19 @@
 set -euo pipefail
 APP_ID="iq.aiden.app"
 mkdir -p build/aiden-smoke
+
+# Always preserve diagnostics, including when a UI assertion fails.
+collect_evidence() {
+  local status=$?
+  adb logcat -d -t 12000 > aiden-emulator-logcat.txt 2>/dev/null || true
+  timeout 20s adb shell uiautomator dump /sdcard/aiden-final-window.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/aiden-final-window.xml aiden-final-window.xml >/dev/null 2>&1 || true
+  adb shell screencap -p /sdcard/aiden-final-screen.png >/dev/null 2>&1 || true
+  adb pull /sdcard/aiden-final-screen.png aiden-final-screen.png >/dev/null 2>&1 || true
+  echo "AIDEN emulator smoke test exit status: $status"
+  return "$status"
+}
+trap collect_evidence EXIT
 for attempt in $(seq 1 90); do
   state="$(adb get-state 2>/dev/null || true)"
   boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
@@ -46,11 +59,31 @@ adb shell settings put system font_scale 1.0
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+recover_system_anr() {
+  local attempt point
+  for attempt in 1 2 3 4 5; do
+    dump_ui
+    if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
+      return 0
+    fi
+    echo "System ANR dialog detected; requesting Wait (attempt $attempt/5)."
+    point="$(tap_text "Wait" || true)"
+    if [[ -n "$point" ]]; then
+      adb shell input tap $point
+      sleep 10
+    else
+      sleep 5
+    fi
+  done
+  dump_ui
+  if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
+    echo "Android system remains unresponsive after five recovery attempts."
+    cat build/aiden-smoke/window.xml || true
+    return 1
+  fi
+}
 launch_app
-dump_ui
-if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
-  point="$(tap_text "Wait" || true)"; if [[ -n "$point" ]]; then adb shell input tap $point; sleep 8; fi
-fi
+recover_system_anr
 tap_required "استخدام شخصي"
 sleep 6
 dump_ui
@@ -60,10 +93,7 @@ adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-personal.png
 adb pull /sdcard/aiden-personal.png aiden-personal.png >/dev/null
 launch_app
-dump_ui
-if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
-  point="$(tap_text "Wait" || true)"; if [[ -n "$point" ]]; then adb shell input tap $point; sleep 8; fi
-fi
+recover_system_anr
 tap_required "استخدام ورشة"
 sleep 6
 dump_ui
