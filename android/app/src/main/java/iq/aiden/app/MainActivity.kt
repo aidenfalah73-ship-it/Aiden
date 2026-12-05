@@ -681,7 +681,7 @@ private fun FuseRelayLookupScreen(token: String, make: String, model: String, ye
 @Composable
 private fun WiringLookupScreen(token: String, make: String, model: String, year: String, engine: String, market: String, trim: String, ecuId: Int?) {
     val appContext = LocalContext.current
-    val api = remember(appContext) { iq.aiden.app.auth.WiringApi(appContext) }
+    val api = remember(appContext) { iq.aiden.app.auth.WiringApi() }
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
