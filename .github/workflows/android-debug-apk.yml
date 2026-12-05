@@ -91,7 +91,7 @@ jobs:
           ram-size: 4096M
           heap-size: 512M
           emulator-boot-timeout: 480
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics -wipe-data
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics -wipe-data -skin 720x1280
           disable-animations: true
           script: bash scripts/android-emulator-smoke.sh
 
