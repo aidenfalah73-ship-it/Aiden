@@ -90,18 +90,19 @@ wait_for_text() {
 
 # This repository currently has no approved vehicle records. The picker must
 # therefore show the explicit empty-state notice rather than an enabled make
-# selector. Scroll the dashboard to that notice and verify it in both modes.
+# selector. Keep the dashboard at the top: swiping upward would hide the picker.
 assert_vehicle_empty_state() {
   local attempt
-  for attempt in $(seq 1 6); do
+  for attempt in $(seq 1 5); do
     if dump_ui && grep -q "لا توجد حالياً سيارات معتمدة" build/aiden-smoke/window.xml; then
       echo "UI ready: approved-vehicle empty state (attempt $attempt)"
       return 0
     fi
-    adb shell input swipe 360 1000 360 350 500
+    # Return toward the top of the scroll view so the vehicle card is visible.
+    adb shell input swipe 360 350 360 1000 400
     sleep 2
   done
-  echo "Missing approved-vehicle empty-state notice."
+  echo "Missing approved-vehicle empty-state notice at dashboard top."
   cat build/aiden-smoke/window.xml || true
   return 1
 }
