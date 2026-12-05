@@ -76,6 +76,10 @@ class VehicleApi(context: android.content.Context) {
             val json = call(path, token)
             if (approvedOptions(json)) cache.putVehicle(key, json.toString())
             parseOptions(json)
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            val cached = cache.getVehicle(key) ?: throw e
+            parseOptions(JSONObject(cached), offline = true)
         } catch (e: java.io.IOException) {
             val cached = cache.getVehicle(key) ?: throw e
             parseOptions(JSONObject(cached), offline = true)
@@ -94,6 +98,10 @@ class VehicleApi(context: android.content.Context) {
             val result = call("/v1/vehicle/resolve", token, "POST", body)
             if (result.optString("status") == "resolved") cache.putVehicle(key, result.toString())
             result
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            val cached = cache.getVehicle(key) ?: throw e
+            JSONObject(cached).put("_offline", true)
         } catch (e: java.io.IOException) {
             val cached = cache.getVehicle(key) ?: throw e
             JSONObject(cached).put("_offline", true)
