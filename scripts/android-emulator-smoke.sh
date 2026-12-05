@@ -85,12 +85,12 @@ adb shell settings put global animator_duration_scale 0
 
 recover_system_anr() {
   local attempt point
-  for attempt in 1 2 3 4 5; do
+  for attempt in $(seq 1 12); do
     dump_ui
     if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
       return 0
     fi
-    echo "System ANR dialog detected; requesting Wait (attempt $attempt/5)."
+    echo "System ANR dialog detected; requesting Wait (attempt $attempt/12)."
     point="$(tap_text "Wait" || true)"
     if [[ -n "$point" ]]; then
       adb shell input tap $point
