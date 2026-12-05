@@ -87,6 +87,24 @@ wait_for_text() {
   cat build/aiden-smoke/window.xml || true
   return 1
 }
+
+# This repository currently has no approved vehicle records. The picker must
+# therefore show the explicit empty-state notice rather than an enabled make
+# selector. Scroll the dashboard to that notice and verify it in both modes.
+assert_vehicle_empty_state() {
+  local attempt
+  for attempt in $(seq 1 6); do
+    if dump_ui && grep -q "لا توجد حالياً سيارات معتمدة" build/aiden-smoke/window.xml; then
+      echo "UI ready: approved-vehicle empty state (attempt $attempt)"
+      return 0
+    fi
+    adb shell input swipe 360 1000 360 350 500
+    sleep 2
+  done
+  echo "Missing approved-vehicle empty-state notice."
+  cat build/aiden-smoke/window.xml || true
+  return 1
+}
 launch_app() {
   local attempt
   adb shell am force-stop "$APP_ID"
@@ -172,8 +190,7 @@ wait_for_text "استخدام شخصي"
 tap_required "استخدام شخصي"
 echo "Personal mode tap sent; waiting for vehicle picker."
 wait_for_text "حدد سيارتك الشخصية"
-dump_ui
-grep -q "الشركة: اختر" build/aiden-smoke/window.xml
+assert_vehicle_empty_state
 adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-personal.png
 adb pull /sdcard/aiden-personal.png aiden-personal.png >/dev/null
@@ -186,8 +203,7 @@ adb shell pidof "$APP_ID" >/dev/null
 tap_required "استخدام ورشة"
 echo "Workshop mode tap sent; waiting for vehicle picker."
 wait_for_text "حدد السيارة التي تعمل عليها الآن"
-dump_ui
-grep -q "الشركة: اختر" build/aiden-smoke/window.xml
+assert_vehicle_empty_state
 adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-workshop.png
 adb pull /sdcard/aiden-workshop.png aiden-workshop.png >/dev/null
