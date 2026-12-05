@@ -101,26 +101,39 @@ adb shell settings put global animator_duration_scale 0
 
 recover_system_anr() {
   local attempt point
-  for attempt in $(seq 1 12); do
+  for attempt in $(seq 1 4); do
     dump_ui
     if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
       return 0
     fi
-    echo "System ANR dialog detected; requesting Wait (attempt $attempt/12)."
+    echo "System ANR dialog detected; requesting Wait (attempt $attempt/4)."
     point="$(tap_text "Wait" || true)"
-    if [[ -n "$point" ]]; then
-      adb shell input tap $point
-      sleep 5
-    else
-      sleep 5
-    fi
+    if [[ -n "$point" ]]; then adb shell input tap $point; fi
+    sleep 6
   done
+
   dump_ui
   if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
-    echo "Android system remains unresponsive after five recovery attempts."
-    cat build/aiden-smoke/window.xml || true
-    return 1
+    echo "System UI stayed blocked; requesting its restart so the AIDEN test can continue."
+    point="$(tap_text "Close app" || true)"
+    if [[ -n "$point" ]]; then
+      adb shell input tap $point
+      sleep 12
+    fi
   fi
+
+  for attempt in $(seq 1 6); do
+    dump_ui
+    if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
+      echo "System UI recovered; continuing AIDEN UI checks."
+      return 0
+    fi
+    sleep 5
+  done
+
+  echo "Android System UI remained unresponsive after wait and restart recovery."
+  cat build/aiden-smoke/window.xml || true
+  return 1
 }
 
 launch_app
