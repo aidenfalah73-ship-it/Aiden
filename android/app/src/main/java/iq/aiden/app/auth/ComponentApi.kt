@@ -102,6 +102,9 @@ class ComponentApi(context: Context) {
             }
             if (isApprovedComponentCachePayload(raw)) cache.putComponent(cacheKey, raw)
             return parse(json)
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            return offlineResult(cacheKey, IOException(e.message, e))
         } catch (e: IOException) {
             return offlineResult(cacheKey, e)
         } finally {
