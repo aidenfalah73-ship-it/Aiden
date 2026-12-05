@@ -88,6 +88,11 @@ class DtcApi(context: Context) {
         }
         val c = try {
             URL("$base/v1/dtc/lookup").openConnection() as HttpURLConnection
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
+            val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
+            return parseResult(cachedJson, offline = true)
         } catch (e: IOException) {
             val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
