@@ -4,6 +4,7 @@ import androidx.compose.ui.platform.LocalContext
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import iq.aiden.app.auth.ApiConfigurationException
@@ -107,6 +108,18 @@ class MainActivity : ComponentActivity() {
         var usageMode by remember { mutableStateOf("") }
         var showAccount by remember { mutableStateOf(false) }
         val passwordValid = if (registerMode) password.length in 12..128 else password.length in 1..128
+
+        // Android system Back should return from account/dashboard flows instead of closing AIDEN.
+        BackHandler(enabled = showAccount || usageMode.isNotBlank()) {
+            if (showAccount) {
+                showAccount = false
+                registerMode = false
+                message = ""
+            } else {
+                usageMode = ""
+                message = ""
+            }
+        }
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
             Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
@@ -274,6 +287,15 @@ private fun AidenDashboard(
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
     val vehicleApi = remember(appContext) { VehicleApi(appContext) }
     val scope = rememberCoroutineScope()
+
+    // Consume Back locally for dialogs and open modules; let the parent return to mode selection.
+    BackHandler(enabled = picker.isNotBlank() || ecuPickerOpen || selectedModule.isNotBlank()) {
+        when {
+            picker.isNotBlank() -> picker = ""
+            ecuPickerOpen -> ecuPickerOpen = false
+            selectedModule.isNotBlank() -> selectedModule = ""
+        }
+    }
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
     // but values captured by this callback still refer to the previous recomposition.
