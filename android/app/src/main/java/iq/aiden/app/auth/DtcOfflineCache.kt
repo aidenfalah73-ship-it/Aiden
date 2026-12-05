@@ -62,7 +62,7 @@ internal fun isApprovedWiringCachePayload(payload: String): Boolean = runCatchin
 }.getOrDefault(false)
 
 /** Bounded cache for successful responses tied to an exact vehicle + DTC query. */
-class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offline.db", null, 4) {
+class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offline.db", null, 5) {
     companion object {
         private const val MAX_ENTRIES = 500
         private const val MAX_AGE_SECONDS = 30L * 24L * 60L * 60L
@@ -76,6 +76,8 @@ class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offli
         db.execSQL("CREATE TABLE withdrawal_sync_state(singleton_id INTEGER PRIMARY KEY CHECK(singleton_id=1), cursor INTEGER NOT NULL)")
         db.execSQL("INSERT INTO withdrawal_sync_state(singleton_id,cursor) VALUES(1,0)")
         db.execSQL("CREATE TABLE applied_withdrawal_events(event_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL UNIQUE, applied_at INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE vehicle_cache(cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL, saved_at INTEGER NOT NULL)")
+        db.execSQL("CREATE INDEX idx_vehicle_cache_saved_at ON vehicle_cache(saved_at)")
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -90,6 +92,10 @@ class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offli
             db.execSQL("CREATE TABLE IF NOT EXISTS withdrawal_sync_state(singleton_id INTEGER PRIMARY KEY CHECK(singleton_id=1), cursor INTEGER NOT NULL)")
             db.execSQL("INSERT OR IGNORE INTO withdrawal_sync_state(singleton_id,cursor) VALUES(1,0)")
             db.execSQL("CREATE TABLE IF NOT EXISTS applied_withdrawal_events(event_id TEXT PRIMARY KEY, cursor INTEGER NOT NULL UNIQUE, applied_at INTEGER NOT NULL)")
+        }
+        if (oldVersion < 5) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS vehicle_cache(cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL, saved_at INTEGER NOT NULL)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS idx_vehicle_cache_saved_at ON vehicle_cache(saved_at)")
         }
     }
 
@@ -146,6 +152,7 @@ class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offli
             // Conservative invalidation: DTC, component/sensor, fuse/relay and wiring/pinout.
             db.delete("dtc_cache", null, null)
             db.delete("component_cache", null, null)
+            db.delete("vehicle_cache", null, null)
             db.execSQL("UPDATE withdrawal_sync_state SET cursor=? WHERE singleton_id=1", arrayOf(nextCursor))
             db.setTransactionSuccessful()
             return true
@@ -164,12 +171,40 @@ class DtcOfflineCache(context: Context) : SQLiteOpenHelper(context, "aiden_offli
         try {
             db.delete("dtc_cache", null, null)
             db.delete("component_cache", null, null)
+            db.delete("vehicle_cache", null, null)
             db.delete("applied_withdrawal_events", null, null)
             db.execSQL("UPDATE withdrawal_sync_state SET cursor=0 WHERE singleton_id=1")
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
         }
+    }
+
+    /** Approved vehicle selector responses for offline reuse; withdrawals invalidate this cache. */
+    fun getVehicle(key: String): String? {
+        val now = System.currentTimeMillis() / 1000L
+        val maxAge = 30L * 24L * 60L * 60L
+        writableDatabase.delete("vehicle_cache", "saved_at < ?", arrayOf((now - maxAge).toString()))
+        return readableDatabase.rawQuery(
+            "SELECT payload FROM vehicle_cache WHERE cache_key=? AND saved_at>=?",
+            arrayOf(key, (now - maxAge).toString())
+        ).use { if (it.moveToFirst()) it.getString(0) else null }
+    }
+
+    fun putVehicle(key: String, payload: String) {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.execSQL(
+                "INSERT OR REPLACE INTO vehicle_cache(cache_key,payload,saved_at) VALUES(?,?,strftime('%s','now'))",
+                arrayOf(key, payload)
+            )
+            db.execSQL(
+                "DELETE FROM vehicle_cache WHERE cache_key NOT IN (SELECT cache_key FROM vehicle_cache ORDER BY saved_at DESC LIMIT ?)",
+                arrayOf(500)
+            )
+            db.setTransactionSuccessful()
+        } finally { db.endTransaction() }
     }
 
     /** Expired records are removed and never returned as valid offline results. */

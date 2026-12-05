@@ -3,7 +3,9 @@ package iq.aiden.app
 import androidx.compose.ui.platform.LocalContext
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import iq.aiden.app.auth.ApiConfigurationException
@@ -52,8 +54,10 @@ class MainActivity : ComponentActivity() {
     private fun AidenEntryScreen() {
         var splashFinished by remember { mutableStateOf(false) }
         LaunchedEffect(Unit) {
+            Log.i("AIDEN_BOOT", "Entry composable started; splash timer begins")
             delay(1800)
             splashFinished = true
+            Log.i("AIDEN_BOOT", "Splash timer completed; auth screen should render")
         }
         if (splashFinished) {
             AidenAuthScreen()
@@ -87,9 +91,13 @@ class MainActivity : ComponentActivity() {
     private val api = AuthApi()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.i("AIDEN_BOOT", "onCreate entered")
         vault = TokenVault(this)
+        Log.i("AIDEN_BOOT", "TokenVault initialized")
         if (!vault.read().isNullOrBlank()) WithdrawalSyncScheduler.schedule(this)
+        Log.i("AIDEN_BOOT", "before setContent")
         setContent { AidenEntryScreen() }
+        Log.i("AIDEN_BOOT", "setContent returned")
     }
 
     @Composable private fun AidenAuthScreen() {
@@ -107,6 +115,18 @@ class MainActivity : ComponentActivity() {
         var usageMode by remember { mutableStateOf("") }
         var showAccount by remember { mutableStateOf(false) }
         val passwordValid = if (registerMode) password.length in 12..128 else password.length in 1..128
+
+        // Android system Back should return from account/dashboard flows instead of closing AIDEN.
+        BackHandler(enabled = showAccount || usageMode.isNotBlank()) {
+            if (showAccount) {
+                showAccount = false
+                registerMode = false
+                message = ""
+            } else {
+                usageMode = ""
+                message = ""
+            }
+        }
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
             Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
@@ -272,8 +292,17 @@ private fun AidenDashboard(
     var withdrawalSyncMessage by remember { mutableStateOf("جارٍ التحقق من تحديثات المصادر...") }
     val appContext = LocalContext.current.applicationContext
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
-    val vehicleApi = remember { VehicleApi() }
+    val vehicleApi = remember(appContext) { VehicleApi(appContext) }
     val scope = rememberCoroutineScope()
+
+    // Consume Back locally for dialogs and open modules; let the parent return to mode selection.
+    BackHandler(enabled = picker.isNotBlank() || ecuPickerOpen || selectedModule.isNotBlank()) {
+        when {
+            picker.isNotBlank() -> picker = ""
+            ecuPickerOpen -> ecuPickerOpen = false
+            selectedModule.isNotBlank() -> selectedModule = ""
+        }
+    }
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
     // but values captured by this callback still refer to the previous recomposition.
@@ -294,7 +323,8 @@ private fun AidenDashboard(
                 options = withContext(Dispatchers.IO) {
                     vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
                 }
-                vehicleError = ""
+                vehicleError = if (options.offline) "خيارات السيارة محفوظة محلياً من آخر اتصال؛ قد لا تشمل أحدث التحديثات."
+                    else ""
             } catch (e: Exception) {
                 vehicleError = e.message ?: "تعذر تحميل خيارات السيارة"
             } finally {
@@ -343,14 +373,16 @@ private fun AidenDashboard(
                             } else {
                                 vehicleConfirmed = true
                                 selectedEcuLabel = ""
-                                vehicleError = "تمت مطابقة السيارة مع سجل الخادم."
+                                vehicleError = if (result.optBoolean("_offline")) "تمت مطابقة السيارة من سجل محلي محفوظ سابقاً."
+                                    else "تمت مطابقة السيارة مع سجل الخادم."
                             }
                         } else {
                             selectedEcuId = ecuId
                             vehicleConfirmed = true
                             selectedEcuLabel = ecuOptions.firstOrNull { it.ecuId == ecuId }?.displayLabel.orEmpty()
                             ecuPickerOpen = false
-                            vehicleError = if (ecuId != null) "تمت مطابقة السيارة ووحدة التحكم المعتمدة."
+                            vehicleError = if (result.optBoolean("_offline")) "تمت مطابقة السيارة من سجل محلي محفوظ سابقاً."
+                                else if (ecuId != null) "تمت مطابقة السيارة ووحدة التحكم المعتمدة."
                                 else "تمت مطابقة السيارة مع سجل الخادم."
                         }
                     }
@@ -678,7 +710,7 @@ private fun FuseRelayLookupScreen(token: String, make: String, model: String, ye
 @Composable
 private fun WiringLookupScreen(token: String, make: String, model: String, year: String, engine: String, market: String, trim: String, ecuId: Int?) {
     val appContext = LocalContext.current
-    val api = remember(appContext) { iq.aiden.app.auth.WiringApi(appContext) }
+    val api = remember(appContext) { iq.aiden.app.auth.WiringApi() }
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }

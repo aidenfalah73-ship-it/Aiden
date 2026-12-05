@@ -108,6 +108,11 @@ class DtcApi(context: Context) {
                 json.optString("detail").ifBlank { "تعذر البحث عن الكود ($statusCode)" })
             if (isApprovedCachePayload(raw)) cache.put(key, raw)
             return parseResult(json)
+        } catch (e: ApiFailure) {
+            if (e.status < 500) throw e
+            val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
+            val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
+            return parseResult(cachedJson, offline = true)
         } catch (e: IOException) {
             val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
