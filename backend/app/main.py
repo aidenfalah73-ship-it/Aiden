@@ -212,6 +212,35 @@ def validate_correction_value(field: str, value: Any) -> None:
     raise HTTPException(422, "Correction field has no value-validation rule")
 
 
+def _ensure_catalog_withdrawal_schema(conn: sqlite3.Connection) -> None:
+    """Apply migration 013 on persistent SQLite volumes before catalog queries run."""
+    tables = {row["name"] for row in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'"
+    ).fetchall()}
+    if "source_documents" not in tables or "schema_migrations" not in tables:
+        raise RuntimeError("AIDEN base schema is missing; cannot apply catalog migration 013")
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(source_documents)")}
+    applied = conn.execute(
+        "SELECT 1 FROM schema_migrations WHERE version=13"
+    ).fetchone()
+    if "source_state" in columns and applied:
+        return
+    if "source_state" in columns or applied:
+        raise RuntimeError(
+            "AIDEN migration 013 is partially applied; refusing an unsafe automatic repair"
+        )
+    migration_path = Path(__file__).resolve().parents[2] / "migrations_013_catalog_withdrawal_feed.sql"
+    if not migration_path.is_file():
+        raise RuntimeError("Required AIDEN migration 013 file is missing from the deployment")
+    migration_sql = migration_path.read_text(encoding="utf-8")
+    try:
+        conn.executescript("BEGIN IMMEDIATE;\n" + migration_sql + "\nCOMMIT;")
+    except Exception:
+        if conn.in_transaction:
+            conn.rollback()
+        raise
+
+
 def _ensure_subscription_schema(conn: sqlite3.Connection) -> None:
     """Apply the additive subscription schema safely to existing SQLite volumes."""
     table_exists = conn.execute(
@@ -262,6 +291,7 @@ def db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     try:
+        _ensure_catalog_withdrawal_schema(conn)
         _ensure_subscription_schema(conn)
         yield conn
         conn.commit()
