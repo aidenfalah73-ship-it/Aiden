@@ -29,8 +29,6 @@ data class SubscriptionEntitlement(
 )
 
 class WiringApi(context: Context) {
-    private val cache = DtcOfflineCache(context.applicationContext)
-
     private fun parse(json: JSONObject, offline: Boolean = false): WiringLookupResult {
         val arr = json.optJSONArray("results") ?: JSONArray()
         val diagrams = (0 until arr.length()).mapNotNull { i -> arr.optJSONObject(i)?.let { d ->
@@ -60,12 +58,6 @@ class WiringApi(context: Context) {
         } }
         return WiringLookupResult(json.optString("status"), json.optString("note"),
             json.optString("safety"), diagrams, ecuOptions, offline)
-    }
-
-    private fun offlineResult(cacheKey: String, cause: IOException): WiringLookupResult {
-        val cached = cache.getComponent(cacheKey)?.takeIf(::isApprovedWiringCachePayload) ?: throw cause
-        val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw cause }
-        return parse(cachedJson, offline = true)
     }
 
     fun subscriptionStatus(token: String): SubscriptionEntitlement {
@@ -106,14 +98,8 @@ class WiringApi(context: Context) {
         val cacheKey = OfflineCacheKey.of(
             "wiring/lookup", make, model, year, engine, market, trim.orEmpty(), ecuId?.toString().orEmpty()
         )
-        val base = try { ApiConfig.baseUrl() } catch (e: IOException) {
-            return offlineResult(cacheKey, e)
-        }
-        val connection = try {
-            URL("$base/v1/wiring/lookup").openConnection() as HttpURLConnection
-        } catch (e: IOException) {
-            return offlineResult(cacheKey, e)
-        }
+        val base = ApiConfig.baseUrl()
+        val connection = URL("$base/v1/wiring/lookup").openConnection() as HttpURLConnection
         try {
             connection.requestMethod = "POST"
             connection.connectTimeout = 12000
@@ -130,10 +116,7 @@ class WiringApi(context: Context) {
             if (statusCode !in 200..299) {
                 throw ApiFailure(statusCode, json.optString("detail").ifBlank { "تعذر تحميل المخططات ($statusCode)" })
             }
-            if (isApprovedWiringCachePayload(raw)) cache.putComponent(cacheKey, raw)
             return parse(json)
-        } catch (e: IOException) {
-            return offlineResult(cacheKey, e)
         } finally {
             connection.disconnect()
         }
