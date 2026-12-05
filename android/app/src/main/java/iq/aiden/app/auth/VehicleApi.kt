@@ -44,7 +44,8 @@ class VehicleApi(context: android.content.Context) {
     private fun approvedOptions(json: JSONObject): Boolean =
         json.optString("status") == "options_available" &&
             json.optInt("candidate_count") > 0 &&
-            (json.optJSONObject("options")?.optJSONArray("makes")?.length() ?: 0) > 0
+            listOf("makes", "models", "years", "engines", "markets", "trims")
+                .any { (json.optJSONObject("options")?.optJSONArray(it)?.length() ?: 0) > 0 }
     private fun call(path: String, token: String, method: String = "GET", body: JSONObject? = null): JSONObject {
         val base = ApiConfig.baseUrl()
         val connection = (URL(base + path).openConnection() as HttpURLConnection).apply {
