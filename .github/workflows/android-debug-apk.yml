@@ -84,7 +84,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 28
-          target: google_apis
+          target: default
           arch: x86
           profile: pixel_2
           cores: 4
@@ -98,7 +98,7 @@ jobs:
       - name: Report emulator test result
         if: always()
         run: |
-          if [ "\${{ steps.emulator-test.outcome }}" = "success" ]; then
+          if [ "${{ steps.emulator-test.outcome }}" = "success" ]; then
             echo "Android emulator smoke test passed."
           else
             echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK was uploaded before emulator testing."
