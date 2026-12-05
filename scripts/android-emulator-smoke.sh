@@ -31,6 +31,8 @@ if [[ "$state" != "device" || "$boot" != "1" ]]; then echo "Android emulator did
 
 dump_ui() {
   local result=0
+  rm -f build/aiden-smoke/window.xml
+  adb shell rm -f /sdcard/aiden-window.xml >/dev/null 2>&1 || true
   timeout 15s adb shell uiautomator dump --compressed /sdcard/aiden-window.xml >/dev/null 2>&1 || result=$?
   adb pull /sdcard/aiden-window.xml build/aiden-smoke/window.xml >/dev/null 2>&1 || true
   if [[ ! -s build/aiden-smoke/window.xml ]]; then
@@ -99,10 +101,16 @@ adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
 
+# A failed UIAutomator dump during slow emulator startup is transient, not a
+# reason to terminate the whole smoke test under bash's errexit setting.
 recover_system_anr() {
   local attempt point
   for attempt in $(seq 1 4); do
-    dump_ui
+    if ! dump_ui; then
+      echo "System UI hierarchy not ready during ANR check (attempt $attempt/4); retrying."
+      sleep 3
+      continue
+    fi
     if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
       return 0
     fi
@@ -112,7 +120,10 @@ recover_system_anr() {
     sleep 6
   done
 
-  dump_ui
+  if ! dump_ui; then
+    echo "UI hierarchy still unavailable; defer to the normal screen wait/retry loop."
+    return 0
+  fi
   if grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
     echo "System UI stayed blocked; requesting its restart so the AIDEN test can continue."
     point="$(tap_text "Close app" || true)"
@@ -123,7 +134,11 @@ recover_system_anr() {
   fi
 
   for attempt in $(seq 1 6); do
-    dump_ui
+    if ! dump_ui; then
+      echo "UI hierarchy unavailable during System UI recovery (attempt $attempt/6); retrying."
+      sleep 3
+      continue
+    fi
     if ! grep -Eq "System UI isn.t responding|Process system isn.t responding" build/aiden-smoke/window.xml 2>/dev/null; then
       echo "System UI recovered; continuing AIDEN UI checks."
       return 0
@@ -131,6 +146,10 @@ recover_system_anr() {
     sleep 5
   done
 
+  if ! dump_ui; then
+    echo "Could not confirm System UI recovery; normal UI wait will collect further evidence."
+    return 0
+  fi
   echo "Android System UI remained unresponsive after wait and restart recovery."
   cat build/aiden-smoke/window.xml || true
   return 1
