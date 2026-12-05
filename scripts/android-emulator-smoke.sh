@@ -88,9 +88,20 @@ wait_for_text() {
   return 1
 }
 launch_app() {
+  local attempt
   adb shell am force-stop "$APP_ID"
   adb shell monkey -p "$APP_ID" 1
-  adb shell pidof "$APP_ID" >/dev/null
+  # `monkey` returns after sending the launch intent, before Android has
+  # necessarily created the app process. Avoid a racy immediate pidof check.
+  for attempt in $(seq 1 30); do
+    if adb shell pidof "$APP_ID" >/dev/null 2>&1; then
+      echo "AIDEN process started (attempt $attempt)."
+      return 0
+    fi
+    sleep 1
+  done
+  echo "AIDEN process did not start within 30 seconds after launch intent."
+  return 1
 }
 
 echo "Installing AIDEN APK (up to 300 seconds; emulator startup can leave ADB temporarily slow)."
