@@ -39,3 +39,13 @@ def test_dashboard_uses_context_bound_vehicle_cache_and_marks_offline_data():
     assert "remember(appContext) { VehicleApi(appContext) }" in main
     assert "خيارات السيارة محفوظة محلياً" in main
     assert 'result.optBoolean("_offline")' in main
+
+def test_free_dtc_fuse_relay_and_component_lookups_fall_back_on_server_5xx():
+    dtc = (AUTH / "DtcApi.kt").read_text(encoding="utf-8")
+    component = (AUTH / "ComponentApi.kt").read_text(encoding="utf-8")
+    fuse = (AUTH / "FuseApi.kt").read_text(encoding="utf-8")
+    relay = (AUTH / "RelayApi.kt").read_text(encoding="utf-8")
+    for source in (dtc, component, fuse, relay):
+        assert "catch (e: ApiFailure)" in source
+        assert "if (e.status < 500) throw e" in source
+        assert "offline = true" in source
