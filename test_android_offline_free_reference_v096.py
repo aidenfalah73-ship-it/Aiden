@@ -49,3 +49,15 @@ def test_free_dtc_fuse_relay_and_component_lookups_fall_back_on_server_5xx():
         assert "catch (e: ApiFailure)" in source
         assert "if (e.status < 500) throw e" in source
         assert "offline = true" in source
+
+if __name__ == "__main__":
+    checks = [
+        test_vehicle_selector_caches_only_approved_server_options_and_resolutions,
+        test_vehicle_cache_is_invalidated_with_source_withdrawals,
+        test_paid_wiring_has_no_offline_cache_or_fallback,
+        test_dashboard_uses_context_bound_vehicle_cache_and_marks_offline_data,
+        test_free_dtc_fuse_relay_and_component_lookups_fall_back_on_server_5xx,
+    ]
+    for check in checks:
+        check()
+        print(f"PASS: {check.__name__}")
