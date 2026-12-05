@@ -88,9 +88,9 @@ wait_for_text() {
   return 1
 }
 
-# This repository currently has no approved vehicle records. The picker must
-# therefore show the explicit empty-state notice rather than an enabled make
-# selector. Keep the dashboard at the top: swiping upward would hide the picker.
+# The vehicle card begins near the bottom of the initial viewport. Scroll
+# its contents upward by a limited distance, starting inside the ScrollView,
+# to expose the empty-state notice without scrolling the whole card away.
 assert_vehicle_empty_state() {
   local attempt
   for attempt in $(seq 1 5); do
@@ -98,8 +98,8 @@ assert_vehicle_empty_state() {
       echo "UI ready: approved-vehicle empty state (attempt $attempt)"
       return 0
     fi
-    # Return toward the top of the scroll view so the vehicle card is visible.
-    adb shell input swipe 360 350 360 1000 400
+    # Scroll within the dashboard (bounds begin around y=358) by 300 px.
+    adb shell input swipe 360 950 360 650 350
     sleep 2
   done
   echo "Missing approved-vehicle empty-state notice at dashboard top."
