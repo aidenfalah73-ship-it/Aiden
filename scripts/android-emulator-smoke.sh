@@ -6,7 +6,7 @@ mkdir -p build/aiden-smoke
 # Always preserve diagnostics, including when a UI assertion fails.
 collect_evidence() {
   local status=$?
-  adb logcat -d -t 12000 > aiden-emulator-logcat.txt 2>/dev/null || true
+  adb logcat -d -t 16000 > aiden-emulator-logcat.txt 2>/dev/null || true
   timeout 20s adb shell uiautomator dump /sdcard/aiden-final-window.xml >/dev/null 2>&1 || true
   adb pull /sdcard/aiden-final-window.xml aiden-final-window.xml >/dev/null 2>&1 || true
   adb shell screencap -p /sdcard/aiden-final-screen.png >/dev/null 2>&1 || true
@@ -15,6 +15,7 @@ collect_evidence() {
   return "$status"
 }
 trap collect_evidence EXIT
+
 for attempt in $(seq 1 90); do
   state="$(adb get-state 2>/dev/null || true)"
   boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
@@ -26,6 +27,7 @@ adb devices -l
 state="$(adb get-state 2>/dev/null || true)"
 boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
 if [[ "$state" != "device" || "$boot" != "1" ]]; then echo "Android emulator did not boot."; exit 1; fi
+
 dump_ui() {
   timeout 30s adb shell uiautomator dump /sdcard/aiden-window.xml >/dev/null 2>&1 || true
   adb pull /sdcard/aiden-window.xml build/aiden-smoke/window.xml >/dev/null 2>&1 || true
@@ -48,17 +50,37 @@ tap_required() {
   if ! point="$(tap_text "$1")"; then echo "Missing UI control: $1"; cat build/aiden-smoke/window.xml || true; return 1; fi
   adb shell input tap $point
 }
+wait_for_text() {
+  local expected="$1" attempt
+  for attempt in $(seq 1 60); do
+    recover_system_anr || return 1
+    dump_ui
+    if tap_text "$expected" >/dev/null 2>&1; then
+      echo "UI ready: $expected (attempt $attempt)"
+      return 0
+    fi
+    if ! adb shell pidof "$APP_ID" >/dev/null 2>&1; then
+      echo "AIDEN process exited while waiting for: $expected"
+      return 1
+    fi
+    sleep 3
+  done
+  echo "Timed out waiting for UI text: $expected"
+  cat build/aiden-smoke/window.xml || true
+  return 1
+}
 launch_app() {
   adb shell am force-stop "$APP_ID"
   adb shell monkey -p "$APP_ID" 1
-  sleep 10
   adb shell pidof "$APP_ID" >/dev/null
 }
+
 timeout 120s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell settings put system font_scale 1.0
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+
 recover_system_anr() {
   local attempt point
   for attempt in 1 2 3 4 5; do
@@ -70,7 +92,7 @@ recover_system_anr() {
     point="$(tap_text "Wait" || true)"
     if [[ -n "$point" ]]; then
       adb shell input tap $point
-      sleep 10
+      sleep 5
     else
       sleep 5
     fi
@@ -82,27 +104,28 @@ recover_system_anr() {
     return 1
   fi
 }
+
 launch_app
-recover_system_anr
+wait_for_text "استخدام شخصي"
 tap_required "استخدام شخصي"
-sleep 6
+wait_for_text "حدد سيارتك الشخصية"
 dump_ui
-grep -q "حدد سيارتك الشخصية" build/aiden-smoke/window.xml
 grep -q "الشركة: اختر" build/aiden-smoke/window.xml
 adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-personal.png
 adb pull /sdcard/aiden-personal.png aiden-personal.png >/dev/null
+
 launch_app
-recover_system_anr
+wait_for_text "استخدام ورشة"
 tap_required "استخدام ورشة"
-sleep 6
+wait_for_text "حدد السيارة التي تعمل عليها الآن"
 dump_ui
-grep -q "حدد السيارة التي تعمل عليها الآن" build/aiden-smoke/window.xml
 grep -q "الشركة: اختر" build/aiden-smoke/window.xml
 adb shell pidof "$APP_ID" >/dev/null
 adb shell screencap -p /sdcard/aiden-workshop.png
 adb pull /sdcard/aiden-workshop.png aiden-workshop.png >/dev/null
-adb logcat -d -t 10000 > aiden-emulator-logcat.txt
+
+adb logcat -d -t 14000 > aiden-emulator-logcat.txt
 if grep -E "FATAL EXCEPTION|ANR in iq.aiden.app|Fatal signal.*\\(iq\\.aiden\\.app\\)" aiden-emulator-logcat.txt; then
   echo "AIDEN crashed during vehicle-picker test."; exit 1
 fi
