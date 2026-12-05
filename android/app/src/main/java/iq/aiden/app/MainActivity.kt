@@ -272,7 +272,7 @@ private fun AidenDashboard(
     var withdrawalSyncMessage by remember { mutableStateOf("جارٍ التحقق من تحديثات المصادر...") }
     val appContext = LocalContext.current.applicationContext
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
-    val vehicleApi = remember { VehicleApi() }
+    val vehicleApi = remember(appContext) { VehicleApi(appContext) }
     val scope = rememberCoroutineScope()
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
@@ -294,7 +294,8 @@ private fun AidenDashboard(
                 options = withContext(Dispatchers.IO) {
                     vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
                 }
-                vehicleError = ""
+                vehicleError = if (options.offline) "خيارات السيارة محفوظة محلياً من آخر اتصال؛ قد لا تشمل أحدث التحديثات."
+                    else ""
             } catch (e: Exception) {
                 vehicleError = e.message ?: "تعذر تحميل خيارات السيارة"
             } finally {
@@ -343,14 +344,16 @@ private fun AidenDashboard(
                             } else {
                                 vehicleConfirmed = true
                                 selectedEcuLabel = ""
-                                vehicleError = "تمت مطابقة السيارة مع سجل الخادم."
+                                vehicleError = if (result.optBoolean("_offline")) "تمت مطابقة السيارة من سجل محلي محفوظ سابقاً."
+                                    else "تمت مطابقة السيارة مع سجل الخادم."
                             }
                         } else {
                             selectedEcuId = ecuId
                             vehicleConfirmed = true
                             selectedEcuLabel = ecuOptions.firstOrNull { it.ecuId == ecuId }?.displayLabel.orEmpty()
                             ecuPickerOpen = false
-                            vehicleError = if (ecuId != null) "تمت مطابقة السيارة ووحدة التحكم المعتمدة."
+                            vehicleError = if (result.optBoolean("_offline")) "تمت مطابقة السيارة من سجل محلي محفوظ سابقاً."
+                                else if (ecuId != null) "تمت مطابقة السيارة ووحدة التحكم المعتمدة."
                                 else "تمت مطابقة السيارة مع سجل الخادم."
                         }
                     }
