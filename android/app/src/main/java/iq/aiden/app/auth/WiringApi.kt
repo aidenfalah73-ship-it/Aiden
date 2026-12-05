@@ -1,9 +1,7 @@
 package iq.aiden.app.auth
 
-import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -28,7 +26,7 @@ data class SubscriptionEntitlement(
     val endsAt: Long?
 )
 
-class WiringApi(context: Context) {
+class WiringApi {
     private fun parse(json: JSONObject, offline: Boolean = false): WiringLookupResult {
         val arr = json.optJSONArray("results") ?: JSONArray()
         val diagrams = (0 until arr.length()).mapNotNull { i -> arr.optJSONObject(i)?.let { d ->
@@ -95,9 +93,6 @@ class WiringApi(context: Context) {
             .put("engine_code", engine).put("market_code", market)
         if (!trim.isNullOrBlank()) body.put("trim_name", trim)
         if (ecuId != null) body.put("ecu_id", ecuId)
-        val cacheKey = OfflineCacheKey.of(
-            "wiring/lookup", make, model, year, engine, market, trim.orEmpty(), ecuId?.toString().orEmpty()
-        )
         val base = ApiConfig.baseUrl()
         val connection = URL("$base/v1/wiring/lookup").openConnection() as HttpURLConnection
         try {
