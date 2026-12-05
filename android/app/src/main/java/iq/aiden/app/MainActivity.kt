@@ -3,6 +3,7 @@ package iq.aiden.app
 import androidx.compose.ui.platform.LocalContext
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -53,8 +54,10 @@ class MainActivity : ComponentActivity() {
     private fun AidenEntryScreen() {
         var splashFinished by remember { mutableStateOf(false) }
         LaunchedEffect(Unit) {
+            Log.i("AIDEN_BOOT", "Entry composable started; splash timer begins")
             delay(1800)
             splashFinished = true
+            Log.i("AIDEN_BOOT", "Splash timer completed; auth screen should render")
         }
         if (splashFinished) {
             AidenAuthScreen()
@@ -88,9 +91,13 @@ class MainActivity : ComponentActivity() {
     private val api = AuthApi()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.i("AIDEN_BOOT", "onCreate entered")
         vault = TokenVault(this)
+        Log.i("AIDEN_BOOT", "TokenVault initialized")
         if (!vault.read().isNullOrBlank()) WithdrawalSyncScheduler.schedule(this)
+        Log.i("AIDEN_BOOT", "before setContent")
         setContent { AidenEntryScreen() }
+        Log.i("AIDEN_BOOT", "setContent returned")
     }
 
     @Composable private fun AidenAuthScreen() {
