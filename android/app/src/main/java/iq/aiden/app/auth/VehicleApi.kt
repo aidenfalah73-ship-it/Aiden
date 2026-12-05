@@ -9,7 +9,7 @@ data class VehicleOptions(
     val makes: List<String> = emptyList(), val models: List<String> = emptyList(),
     val years: List<String> = emptyList(), val engines: List<String> = emptyList(),
     val markets: List<String> = emptyList(), val trims: List<String> = emptyList(),
-    val candidateCount: Int = 0, val status: String = ""
+    val candidateCount: Int = 0, val status: String = "", val offline: Boolean = false
 )
 
 data class VehicleEcuOption(
@@ -26,7 +26,25 @@ data class VehicleEcuOption(
             .filter { it.isNotBlank() }.joinToString(" — ")
 }
 
-class VehicleApi {
+class VehicleApi(context: android.content.Context) {
+    private val cache = DtcOfflineCache(context.applicationContext)
+
+    private fun cacheKey(kind: String, vararg parts: String): String =
+        OfflineCacheKey.of(kind, *parts)
+
+    private fun parseOptions(json: JSONObject, offline: Boolean = false): VehicleOptions {
+        val o = json.optJSONObject("options") ?: JSONObject()
+        fun values(key: String) = o.optJSONArray(key)?.let { a ->
+            (0 until a.length()).map { a.optString(it) }
+        } ?: emptyList()
+        return VehicleOptions(values("makes"), values("models"), values("years"), values("engines"),
+            values("markets"), values("trims"), json.optInt("candidate_count"), json.optString("status"), offline)
+    }
+
+    private fun approvedOptions(json: JSONObject): Boolean =
+        json.optString("status") == "options_available" &&
+            json.optInt("candidate_count") > 0 &&
+            (json.optJSONObject("options")?.optJSONArray("makes")?.length() ?: 0) > 0
     private fun call(path: String, token: String, method: String = "GET", body: JSONObject? = null): JSONObject {
         val base = ApiConfig.baseUrl()
         val connection = (URL(base + path).openConnection() as HttpURLConnection).apply {
@@ -50,11 +68,18 @@ class VehicleApi {
         val q = mutableListOf<String>()
         fun add(k: String, v: String?) { if (!v.isNullOrBlank()) q += "$k=${URLEncoder.encode(v, "UTF-8")}" }
         add("make", make); add("model", model); add("year", year); add("engine_code", engine); add("market_code", market)
-        val json = call("/v1/vehicle/options" + if (q.isEmpty()) "" else "?" + q.joinToString("&"), token)
-        val o = json.optJSONObject("options") ?: JSONObject()
-        fun values(key: String) = o.optJSONArray(key)?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList()
-        return VehicleOptions(values("makes"), values("models"), values("years"), values("engines"),
-            values("markets"), values("trims"), json.optInt("candidate_count"), json.optString("status"))
+        val query = q.joinToString("&")
+        val path = "/v1/vehicle/options" + if (query.isEmpty()) "" else "?$query"
+        val key = cacheKey("vehicle/options", make.orEmpty(), model.orEmpty(), year.orEmpty(),
+            engine.orEmpty(), market.orEmpty())
+        return try {
+            val json = call(path, token)
+            if (approvedOptions(json)) cache.putVehicle(key, json.toString())
+            parseOptions(json)
+        } catch (e: java.io.IOException) {
+            val cached = cache.getVehicle(key) ?: throw e
+            parseOptions(JSONObject(cached), offline = true)
+        }
     }
 
     fun resolve(token: String, make: String, model: String, year: String, engine: String, market: String,
@@ -63,7 +88,16 @@ class VehicleApi {
             .put("engine_code", engine).put("market_code", market)
         if (!trim.isNullOrBlank()) body.put("trim_name", trim)
         if (ecuId != null) body.put("ecu_id", ecuId)
-        return call("/v1/vehicle/resolve", token, "POST", body)
+        val key = cacheKey("vehicle/resolve", make, model, year, engine, market,
+            trim.orEmpty(), ecuId?.toString().orEmpty())
+        return try {
+            val result = call("/v1/vehicle/resolve", token, "POST", body)
+            if (result.optString("status") == "resolved") cache.putVehicle(key, result.toString())
+            result
+        } catch (e: java.io.IOException) {
+            val cached = cache.getVehicle(key) ?: throw e
+            JSONObject(cached).put("_offline", true)
+        }
     }
 
     fun ecuOptions(result: JSONObject): List<VehicleEcuOption> {
