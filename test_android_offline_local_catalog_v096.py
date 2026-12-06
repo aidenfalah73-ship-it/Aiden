@@ -68,12 +68,12 @@ def test_guest_vehicle_options_and_resolution_are_local_without_backend_calls():
     source = (ROOT / "android/app/src/main/java/iq/aiden/app/MainActivity.kt").read_text(encoding="utf-8")
     assert "offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)" in source
     assert "offlineCatalog.resolve(make, model, year, engine, market, trim.ifBlank { null })" in source
-    assert "role.equals(\\"guest\\", ignoreCase = true)" in source
+    assert "role.equals(\"guest\", ignoreCase = true)" in source
     assert "vehicleApi.options(accessToken" in source
     assert "vehicleApi.resolve(accessToken" in source
     assert "catch (networkError: java.io.IOException)" in source
     assert "local to true" in source
-    assert "offlineCatalogMode || role.equals(\\"guest\\", ignoreCase = true)" in source
+    assert "offlineCatalogMode || role.equals(\"guest\", ignoreCase = true)" in source
     assert "لا توجد حالياً مركبات معتمدة للعرض" in source
 
 
