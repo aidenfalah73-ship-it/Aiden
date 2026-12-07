@@ -1,0 +1,37 @@
+name: AIDEN Migration 013 Safety Checks
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/safe_migrate_013.py'
+      - 'migrations_013_catalog_withdrawal_feed.sql'
+      - '.github/workflows/migration-013-safety.yml'
+  push:
+    branches: [main, master]
+    paths:
+      - 'scripts/safe_migrate_013.py'
+      - 'migrations_013_catalog_withdrawal_feed.sql'
+      - '.github/workflows/migration-013-safety.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migration-runner-check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile migration runner
+        run: python -m py_compile scripts/safe_migrate_013.py
+      - name: Verify runner CLI
+        run: python scripts/safe_migrate_013.py --help
+      - name: Verify migration 013 source markers
+        run: |
+          grep -q "VALUES (13," migrations_013_catalog_withdrawal_feed.sql
+          grep -q "source_state" migrations_013_catalog_withdrawal_feed.sql
+          grep -q "catalog_withdrawal_events" migrations_013_catalog_withdrawal_feed.sql
