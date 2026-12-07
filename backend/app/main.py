@@ -255,6 +255,29 @@ def _ensure_subscription_schema(conn: sqlite3.Connection) -> None:
     """)
 
 
+def _ensure_source_state_schema(conn: sqlite3.Connection) -> None:
+    """Repair legacy SQLite volumes that predate migration 013's source_state column.
+
+    The bundled database is copied to the persistent Railway volume only once.
+    Older volumes therefore need this additive, data-preserving compatibility
+    repair before vehicle-option queries filter active source documents.
+    """
+    table = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='source_documents'"
+    ).fetchone()
+    if table is None:
+        return
+    columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(source_documents)").fetchall()
+    }
+    if "source_state" not in columns:
+        conn.execute(
+            """ALTER TABLE source_documents
+               ADD COLUMN source_state TEXT NOT NULL DEFAULT 'active'
+               CHECK (source_state IN ('active','withdrawn'))"""
+        )
+
+
 @contextmanager
 def db():
     """Open a short-lived SQLite connection and always close it."""
@@ -262,6 +285,7 @@ def db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     try:
+        _ensure_source_state_schema(conn)
         _ensure_subscription_schema(conn)
         yield conn
         conn.commit()
