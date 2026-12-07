@@ -4,6 +4,7 @@ import androidx.compose.ui.platform.LocalContext
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import iq.aiden.app.auth.ApiConfigurationException
@@ -107,6 +108,15 @@ class MainActivity : ComponentActivity() {
         var usageMode by remember { mutableStateOf("") }
         var showAccount by remember { mutableStateOf(false) }
         val passwordValid = if (registerMode) password.length in 12..128 else password.length in 1..128
+        BackHandler(enabled = showAccount || (usageMode.isNotBlank() && signedInName.isBlank())) {
+            if (showAccount) {
+                showAccount = false
+                registerMode = false
+                message = ""
+            } else {
+                usageMode = ""
+            }
+        }
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
             Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
