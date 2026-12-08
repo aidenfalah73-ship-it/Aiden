@@ -44,3 +44,6 @@ CREATE INDEX IF NOT EXISTS idx_auth_audit_user_time
 
 -- A new account is deliberately not privileged and cannot sign in until approved.
 -- The first administrator is provisioned out-of-band by backend/bootstrap_admin.py.
+
+INSERT OR IGNORE INTO schema_migrations(version, name)
+VALUES (7, 'user accounts, role-based access and rotating refresh sessions');

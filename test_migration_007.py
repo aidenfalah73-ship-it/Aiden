@@ -19,6 +19,14 @@ class AuthMigrationTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_records_migration_version(self):
+        conn = sqlite3.connect(self.db)
+        self.assertEqual(
+            conn.execute("SELECT name FROM schema_migrations WHERE version=7").fetchone()[0],
+            "user accounts, role-based access and rotating refresh sessions",
+        )
+        conn.close()
+
     def test_tables_and_indexes_exist_idempotently(self):
         conn = sqlite3.connect(self.db)
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
