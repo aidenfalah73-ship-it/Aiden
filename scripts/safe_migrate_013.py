@@ -88,11 +88,6 @@ def main() -> int:
                 raise RuntimeError("Migration 013 is marked applied but source_state is missing")
             print("Migration 013 already applied; no changes made.")
             return 0
-        if 7 not in versions or 12 not in versions:
-            raise RuntimeError(
-                f"Migration prerequisites not met (required versions 7 and 12; found {sorted(versions)})"
-            )
-
         columns = {row[1] for row in source.execute("PRAGMA table_info(source_documents)")}
         if "source_state" in columns:
             raise RuntimeError(
@@ -118,7 +113,38 @@ def main() -> int:
         finally:
             check.close()
 
-        # Keep the migration atomic: any SQL or postcondition failure rolls it back.
+        # Restore the two explicit prerequisites on legacy volumes only after
+        # the verified backup exists. Both migrations are additive/idempotent.
+        prerequisite_files = (
+            (7, "migrations_007_auth_accounts.sql"),
+            (12, "migrations_012_prevent_ecu_reassignment.sql"),
+        )
+        for version, filename in prerequisite_files:
+            if version in versions:
+                continue
+            prerequisite_path = Path(__file__).resolve().parents[1] / filename
+            if not prerequisite_path.is_file():
+                raise RuntimeError(f"Required prerequisite migration file missing: {prerequisite_path}")
+            prerequisite_sql = prerequisite_path.read_text(encoding="utf-8")
+            if f"VALUES ({version}," not in prerequisite_sql:
+                raise RuntimeError(f"Prerequisite migration {version} is missing its ledger entry")
+            prerequisite_body = "\n".join(
+                line for line in prerequisite_sql.splitlines()
+                if not line.strip().upper().startswith("PRAGMA FOREIGN_KEYS")
+            )
+            source.executescript("BEGIN IMMEDIATE;\n" + prerequisite_body + "\n")
+            source.commit()
+            versions = {
+                int(row[0])
+                for row in source.execute("SELECT version FROM schema_migrations").fetchall()
+            }
+
+        if 7 not in versions or 12 not in versions:
+            raise RuntimeError(
+                f"Migration prerequisites not met after safe bootstrap (found {sorted(versions)})"
+            )
+
+        # Keep migration 013 atomic: any SQL or postcondition failure rolls it back.
         migration_body = "\n".join(
             line for line in migration_sql.splitlines()
             if not line.strip().upper().startswith("PRAGMA FOREIGN_KEYS")
