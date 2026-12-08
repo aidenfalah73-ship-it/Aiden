@@ -271,6 +271,8 @@ private fun AidenDashboard(
     var trim by remember { mutableStateOf("") }
     var vehicleConfirmed by remember { mutableStateOf(false) }
     var selectedModule by remember { mutableStateOf("") }
+    // Keep Android Back inside the dashboard when a diagnostic section is open.
+    BackHandler(enabled = selectedModule.isNotBlank()) { selectedModule = "" }
     var vehicleError by remember { mutableStateOf("") }
     var options by remember { mutableStateOf(iq.aiden.app.auth.VehicleOptions()) }
     var loadingOptions by remember { mutableStateOf(false) }
