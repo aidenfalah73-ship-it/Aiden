@@ -9,3 +9,4 @@ def test_android_back_returns_to_previous_aiden_entry_choice_instead_of_exiting(
     assert "BackHandler(enabled = showAccount || (usageMode.isNotBlank() && signedInName.isBlank()))" in source
     assert "usageMode = \"\"" in source
     assert "showAccount = false" in source
+    assert "BackHandler(enabled = selectedModule.isNotBlank()) { selectedModule = \"\" }" in source
