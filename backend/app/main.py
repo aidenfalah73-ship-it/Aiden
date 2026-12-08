@@ -2058,7 +2058,8 @@ AI_INSTRUCTIONS_AR = """أنت مساعد فني داخل AIDEN لتشخيص و�
 
 
 def _throttle_ai(authorization: str) -> None:
-    key = authorization[-12:]
+    # Hash the complete bearer token; suffix-only keys can collide across users.
+    key = hashlib.sha256(authorization.encode("utf-8")).hexdigest()
     now = time.time()
     q = _ai_hits[key]
     while q and q[0] <= now - 60:
