@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - 'android/**'
+      - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
 
 permissions:
@@ -92,9 +93,9 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.emulator-test.outcome }}" = "success" ]; then
-            echo "Android emulator smoke test passed."
+            echo "Android emulator dashboard mode smoke tests passed."
           else
-            echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK was uploaded before emulator testing."
+            echo "::warning::APK build succeeded, but Android emulator dashboard mode smoke tests did not complete."
           fi
 
       - name: Upload emulator smoke-test evidence
@@ -103,7 +104,9 @@ jobs:
         with:
           name: AIDEN-emulator-smoke-test
           path: |
-            aiden-emulator.png
+            aiden-personal.png
+            aiden-workshop.png
             aiden-emulator-logcat.txt
+            aiden-window.xml
           if-no-files-found: warn
           retention-days: 14
