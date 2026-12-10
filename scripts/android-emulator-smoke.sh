@@ -42,12 +42,36 @@ for n in root.iter("node"):
 raise SystemExit(1)
 PY
 }
+wait_for_text() {
+  local target="$1"
+  local attempt
+  for attempt in $(seq 1 18); do
+    dump_ui
+    if grep -F "$target" build/aiden-smoke/window.xml >/dev/null 2>&1; then
+      return 0
+    fi
+    # Cold-start emulator images can take 45+ seconds before Compose exposes
+    # accessibility nodes. Keep waiting while the app process is alive.
+    adb shell pidof "$APP_ID" >/dev/null || {
+      echo "AIDEN process exited before UI became ready."
+      return 1
+    }
+    sleep 5
+  done
+  echo "Timed out waiting for visible UI text: $target"
+  cat build/aiden-smoke/window.xml || true
+  return 1
+}
 tap_required() {
   local point
-  dump_ui
-  if ! point="$(tap_text "$1")"; then echo "Missing UI control: $1"; cat build/aiden-smoke/window.xml || true; return 1; fi
+  wait_for_text "$1"
+  point="$(tap_text "$1")" || {
+    echo "Visible UI text has no tappable accessibility bounds: $1"
+    return 1
+  }
   adb shell input tap $point
 }
+
 launch_app() {
   adb shell am force-stop "$APP_ID"
   adb shell monkey -p "$APP_ID" 1
