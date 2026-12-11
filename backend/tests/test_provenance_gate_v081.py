@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.app.provenance_gate import eligible_evidence_for_record, record_is_publishable
+from backend.app.provenance_gate import eligible_evidence_for_record, record_is_publishable, filter_publishable_records
 
 
 class ProvenanceGateV081Tests(unittest.TestCase):
@@ -51,6 +51,22 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         self.assertEqual(eligible_evidence_for_record(self.conn, 'arbitrary_table', 42), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', -1), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', True), [])
+
+
+    def test_filter_returns_only_exactly_linked_records_and_withheld_count(self):
+        records = [
+            {"fuse_position_id": 42, "label": "record with approved evidence"},
+            {"fuse_position_id": 43, "label": "record without evidence"},
+            {"label": "record without identifier"},
+        ]
+        visible, withheld = filter_publishable_records(
+            self.conn, records, "fuse_positions", "fuse_position_id"
+        )
+        self.assertEqual(withheld, 2)
+        self.assertEqual(len(visible), 1)
+        self.assertEqual(visible[0]["fuse_position_id"], 42)
+        self.assertEqual(visible[0]["evidence_links"][0]["evidence_id"], self.evidence)
+        self.assertNotIn("evidence_links", records[0])
 
     def test_source_deactivation_removes_publication_eligibility(self):
         self.conn.execute("UPDATE source_documents SET source_state='withdrawn' WHERE source_id=?", (self.source,))
