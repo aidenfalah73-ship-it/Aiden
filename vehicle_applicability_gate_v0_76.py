@@ -25,6 +25,8 @@ class VehicleIdentity:
 class FitmentEvidence:
     status: str = "pending_review"
     evidence_id: Optional[str] = None
+    exact_make_names: tuple[str, ...] = ()
+    exact_model_names: tuple[str, ...] = ()
     exact_chassis_codes: tuple[str, ...] = ()
     exact_engine_codes: tuple[str, ...] = ()
     exact_markets: tuple[str, ...] = ()
@@ -43,6 +45,10 @@ def evaluate_applicability(vehicle: VehicleIdentity, evidence: FitmentEvidence) 
     if evidence.status != "approved": blockers.append("FITMENT_EVIDENCE_NOT_APPROVED")
     if not evidence.evidence_id or not evidence.source_locator:
         blockers.append("FITMENT_EVIDENCE_PROVENANCE_INCOMPLETE")
+    if vehicle.make and vehicle.make not in evidence.exact_make_names:
+        blockers.append("MAKE_NOT_EXPLICITLY_COVERED")
+    if vehicle.model and vehicle.model not in evidence.exact_model_names:
+        blockers.append("MODEL_NOT_EXPLICITLY_COVERED")
     if vehicle.chassis_code and vehicle.chassis_code not in evidence.exact_chassis_codes:
         blockers.append("CHASSIS_NOT_EXPLICITLY_COVERED")
     if vehicle.engine_code and vehicle.engine_code not in evidence.exact_engine_codes:

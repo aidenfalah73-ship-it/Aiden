@@ -10,7 +10,7 @@ def valid_vehicle(**overrides):
 
 
 def approved_evidence(**overrides):
-    values = dict(status="approved", evidence_id="FITMENT-001", exact_chassis_codes=("ZZE121",),
+    values = dict(status="approved", evidence_id="FITMENT-001", exact_make_names=("Toyota",), exact_model_names=("Corolla",), exact_chassis_codes=("ZZE121",),
                   exact_engine_codes=("1ZZ-FE",), exact_markets=("GCC",),
                   production_start="2004-01", production_end="2006-12", source_locator="OEM manual p. 05-151")
     values.update(overrides)
@@ -32,6 +32,12 @@ def test_missing_vin_and_wiring_diagram_block():
     result = evaluate_applicability(valid_vehicle(vin_verified=False, wiring_diagram_verified=False), approved_evidence())
     assert "VIN_OR_BUILD_IDENTITY_NOT_VERIFIED" in result["blockers"]
     assert "EXACT_WIRING_DIAGRAM_NOT_VERIFIED" in result["blockers"]
+
+
+def test_make_or_model_mismatch_blocks_even_when_engine_and_chassis_match():
+    result = evaluate_applicability(valid_vehicle(make="Honda", model="Civic"), approved_evidence())
+    assert "MAKE_NOT_EXPLICITLY_COVERED" in result["blockers"]
+    assert "MODEL_NOT_EXPLICITLY_COVERED" in result["blockers"]
 
 
 def test_engine_or_chassis_mismatch_blocks():
