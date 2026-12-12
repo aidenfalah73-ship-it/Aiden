@@ -24,7 +24,6 @@ class AssistantGateTests(unittest.TestCase):
         conn.executescript((schema.parent / "migrations_015_vehicle_fitment_evidence_registry.sql").read_text(encoding="utf-8"))
         conn.executescript((schema.parent / "migrations_016_vehicle_fitment_evidence_withdrawal.sql").read_text(encoding="utf-8"))
         conn.executescript((schema.parent / "migrations_017_technical_evidence_links.sql").read_text(encoding="utf-8"))
-        conn.executescript((schema.parent / "migrations_018_dtc_diagnostic_step_evidence_links.sql").read_text(encoding="utf-8"))
         conn.executescript((schema.parent / "migrations_018_dtc_diagnostic_step_evidence.sql").read_text(encoding="utf-8"))
         conn.execute(
             "INSERT INTO source_documents(source_id,title,publisher,source_type,url) VALUES(1,?,?,?,?)",
