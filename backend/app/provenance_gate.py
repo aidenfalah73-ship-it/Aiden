@@ -3,8 +3,11 @@ from __future__ import annotations
 import sqlite3
 from typing import Any
 
+# Keep this allowlist synchronized with CHECK(technical_record_type) in
+# migrations_017_technical_evidence_links.sql. Diagnostic-step evidence links
+# are intentionally unsupported until a forward migration adds that type.
 ALLOWED_TECHNICAL_RECORD_TYPES = frozenset({
-    "dtc_catalog", "dtc_fitments", "dtc_diagnostic_steps", "fuse_positions", "relay_positions",
+    "dtc_catalog", "dtc_fitments", "fuse_positions", "relay_positions",
     "connector_pinouts", "component_tests", "component_fitments", "wiring_diagrams",
 })
 
