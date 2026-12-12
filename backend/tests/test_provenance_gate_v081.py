@@ -16,7 +16,7 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         for name in ('migrations_007_auth_accounts.sql', 'migrations_013_catalog_withdrawal_feed.sql',
                      'migrations_015_vehicle_fitment_evidence_registry.sql',
                      'migrations_016_vehicle_fitment_evidence_withdrawal.sql',
-                     'migrations_017_technical_evidence_links.sql'):
+                     'migrations_017_technical_evidence_links.sql', 'migrations_018_dtc_diagnostic_step_evidence_links.sql'):
             self.conn.executescript((root / name).read_text())
         now = 1800000000
         self.user = self.conn.execute(
@@ -52,10 +52,16 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', -1), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', True), [])
 
-    def test_dtc_diagnostic_steps_not_publishable_until_schema_supports_links(self):
-        # Migration 017's CHECK constraint does not include dtc_diagnostic_steps.
-        self.assertEqual(eligible_evidence_for_record(self.conn, 'dtc_diagnostic_steps', 42), [])
-        self.assertFalse(record_is_publishable(self.conn, 'dtc_diagnostic_steps', 42))
+    def test_dtc_diagnostic_step_type_is_supported_by_forward_migration(self):
+        now = 1800000001
+        self.conn.execute(
+            """INSERT INTO technical_evidence_links
+               (technical_record_type,technical_record_id,evidence_id,source_id,linked_by,linked_at,link_reason)
+               VALUES('dtc_diagnostic_steps',42,?,?,?,?,'Approved exact-scope diagnostic step evidence')""",
+            (self.evidence, self.source, self.user, now))
+        self.conn.commit()
+        self.assertTrue(record_is_publishable(self.conn, 'dtc_diagnostic_steps', 42))
+        self.assertEqual(eligible_evidence_for_record(self.conn, 'dtc_diagnostic_steps', 42)[0]['evidence_id'], self.evidence)
 
     def test_filter_returns_only_exactly_linked_records_and_withheld_count(self):
         records = [
