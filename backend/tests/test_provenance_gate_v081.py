@@ -52,6 +52,10 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', -1), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', True), [])
 
+    def test_dtc_diagnostic_steps_not_publishable_until_schema_supports_links(self):
+        # Migration 017's CHECK constraint does not include dtc_diagnostic_steps.
+        self.assertEqual(eligible_evidence_for_record(self.conn, 'dtc_diagnostic_steps', 42), [])
+        self.assertFalse(record_is_publishable(self.conn, 'dtc_diagnostic_steps', 42))
 
     def test_filter_returns_only_exactly_linked_records_and_withheld_count(self):
         records = [
