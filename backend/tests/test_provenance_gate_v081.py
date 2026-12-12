@@ -16,7 +16,7 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         for name in ('migrations_007_auth_accounts.sql', 'migrations_013_catalog_withdrawal_feed.sql',
                      'migrations_015_vehicle_fitment_evidence_registry.sql',
                      'migrations_016_vehicle_fitment_evidence_withdrawal.sql',
-                     'migrations_017_technical_evidence_links.sql', 'migrations_018_dtc_diagnostic_step_evidence_links.sql'):
+                     'migrations_017_technical_evidence_links.sql', 'migrations_018_dtc_diagnostic_step_evidence.sql'):
             self.conn.executescript((root / name).read_text())
         now = 1800000000
         self.user = self.conn.execute(
