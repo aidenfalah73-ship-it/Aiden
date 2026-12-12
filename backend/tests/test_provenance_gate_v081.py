@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.app.provenance_gate import eligible_evidence_for_record, record_is_publishable
+from backend.app.provenance_gate import eligible_evidence_for_record, record_is_publishable, filter_publishable_records
 
 
 class ProvenanceGateV081Tests(unittest.TestCase):
@@ -16,7 +16,7 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         for name in ('migrations_007_auth_accounts.sql', 'migrations_013_catalog_withdrawal_feed.sql',
                      'migrations_015_vehicle_fitment_evidence_registry.sql',
                      'migrations_016_vehicle_fitment_evidence_withdrawal.sql',
-                     'migrations_017_technical_evidence_links.sql'):
+                     'migrations_017_technical_evidence_links.sql', 'migrations_018_dtc_diagnostic_step_evidence.sql'):
             self.conn.executescript((root / name).read_text())
         now = 1800000000
         self.user = self.conn.execute(
@@ -51,6 +51,32 @@ class ProvenanceGateV081Tests(unittest.TestCase):
         self.assertEqual(eligible_evidence_for_record(self.conn, 'arbitrary_table', 42), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', -1), [])
         self.assertEqual(eligible_evidence_for_record(self.conn, 'fuse_positions', True), [])
+
+    def test_dtc_diagnostic_step_type_is_supported_by_forward_migration(self):
+        now = 1800000001
+        self.conn.execute(
+            """INSERT INTO technical_evidence_links
+               (technical_record_type,technical_record_id,evidence_id,source_id,linked_by,linked_at,link_reason)
+               VALUES('dtc_diagnostic_steps',42,?,?,?,?,'Approved exact-scope diagnostic step evidence')""",
+            (self.evidence, self.source, self.user, now))
+        self.conn.commit()
+        self.assertTrue(record_is_publishable(self.conn, 'dtc_diagnostic_steps', 42))
+        self.assertEqual(eligible_evidence_for_record(self.conn, 'dtc_diagnostic_steps', 42)[0]['evidence_id'], self.evidence)
+
+    def test_filter_returns_only_exactly_linked_records_and_withheld_count(self):
+        records = [
+            {"fuse_position_id": 42, "label": "record with approved evidence"},
+            {"fuse_position_id": 43, "label": "record without evidence"},
+            {"label": "record without identifier"},
+        ]
+        visible, withheld = filter_publishable_records(
+            self.conn, records, "fuse_positions", "fuse_position_id"
+        )
+        self.assertEqual(withheld, 2)
+        self.assertEqual(len(visible), 1)
+        self.assertEqual(visible[0]["fuse_position_id"], 42)
+        self.assertEqual(visible[0]["evidence_links"][0]["evidence_id"], self.evidence)
+        self.assertNotIn("evidence_links", records[0])
 
     def test_source_deactivation_removes_publication_eligibility(self):
         self.conn.execute("UPDATE source_documents SET source_state='withdrawn' WHERE source_id=?", (self.source,))
