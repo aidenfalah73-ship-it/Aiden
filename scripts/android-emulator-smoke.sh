@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Preserve diagnostic evidence on both pass and failure (including emulator/UI ANRs).
+collect_emulator_evidence() {
+  local result=$?
+  if adb get-state >/dev/null 2>&1; then
+    adb logcat -d -t 12000 > aiden-emulator-logcat.txt 2>&1 || true
+    adb shell screencap -p /sdcard/aiden-emulator.png >/dev/null 2>&1 || true
+    adb pull /sdcard/aiden-emulator.png aiden-emulator.png >/dev/null 2>&1 || true
+  else
+    printf 'ADB device unavailable while collecting smoke-test evidence.\n' > aiden-emulator-logcat.txt
+  fi
+  if [[ $result -ne 0 ]]; then
+    echo "Android smoke test failed; diagnostic logcat/screenshot collection was attempted." >&2
+  fi
+  return "$result"
+}
+trap collect_emulator_evidence EXIT
+
 for attempt in $(seq 1 90); do
   state="$(adb get-state 2>/dev/null || true)"
   boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
@@ -80,12 +97,9 @@ adb shell input keyevent 4
 wait_for_text "اختر طريقة الاستخدام"
 adb shell pidof iq.aiden.app >/dev/null
 
-adb logcat -d -t 8000 > aiden-emulator-logcat.txt
 if grep -E "FATAL EXCEPTION|ANR in iq.aiden.app|Fatal signal.*\\(iq\\.aiden\\.app\\)" aiden-emulator-logcat.txt; then
   echo "AIDEN crashed or became unresponsive during the mode/selector smoke test."
   exit 1
 fi
-adb shell screencap -p /sdcard/aiden-emulator.png
-adb pull /sdcard/aiden-emulator.png aiden-emulator.png
 test -s aiden-emulator.png
 test -s aiden-emulator-logcat.txt
