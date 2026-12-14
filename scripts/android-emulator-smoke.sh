@@ -80,7 +80,7 @@ timeout 120s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am force-stop iq.aiden.app
 adb shell monkey -p iq.aiden.app 1
 
-wait_for_text "اختر طريقة الاستخدام"
+wait_for_text "مرحباً بك في AIDEN"
 tap_text "استخدام شخصي"
 wait_for_text "حدد سيارتك الشخصية"
 wait_for_text "الشركة:"
