@@ -80,7 +80,8 @@ class DtcApi(context: Context) {
             .put("code", code.trim().uppercase())
         if (!trim.isNullOrBlank()) body.put("trim_name", trim)
         if (ecuId != null) body.put("ecu_id", ecuId)
-        val key = cacheKey("dtc/lookup", make, model, year, engine, market, trim.orEmpty(), code, ecuId?.toString().orEmpty())
+        val normalizedCode = code.trim().uppercase()
+        val key = cacheKey("dtc/lookup", make, model, year, engine, market, trim.orEmpty(), normalizedCode, ecuId?.toString().orEmpty())
         val base = try { ApiConfig.baseUrl() } catch (e: IOException) {
             val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
