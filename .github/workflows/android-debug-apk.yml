@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - 'android/**'
+      - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
 
 permissions:
