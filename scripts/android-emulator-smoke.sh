@@ -28,9 +28,28 @@ wait_for_text() {
   for attempt in $(seq 1 60); do
     if dump_ui; then
       if grep -Fq "System UI isn't responding" aiden-window.xml; then
-        echo "Android System UI became unresponsive before finding: $needle"
-        cat aiden-window.xml
-        return 1
+        echo "Android System UI ANR dialog detected; choosing Wait and continuing the app smoke test."
+        local wait_coords
+        wait_coords="$(python3 - aiden-window.xml <<'PY'
+import re
+import sys
+import xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+for node in root.iter("node"):
+    if node.attrib.get("resource-id") == "android:id/aerr_wait":
+        m = re.fullmatch(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]", node.attrib.get("bounds", ""))
+        if m:
+            a,b,c,d = map(int, m.groups())
+            print((a+c)//2, (b+d)//2)
+            break
+else:
+    raise SystemExit(1)
+PY
+)" || return 1
+        read -r wait_x wait_y <<< "$wait_coords"
+        adb shell input tap "$wait_x" "$wait_y"
+        sleep 8
+        continue
       fi
       if grep -Fq "$needle" aiden-window.xml; then
         echo "Found UI text: $needle"
