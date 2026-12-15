@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "scripts"))
+REPO_ROOT = ROOT.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from aiden_sqlite_catalog_audit import inventory  # noqa: E402
 
 
