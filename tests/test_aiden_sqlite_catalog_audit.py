@@ -1,4 +1,5 @@
 """Regression tests for the read-only SQLite catalog inventory."""
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -6,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
-from aiden_sqlite_catalog_audit import inventory  # noqa: E402
+from aiden_sqlite_catalog_audit import CATALOG_TABLES, inventory  # noqa: E402
 
 
 def make_database(path):
@@ -97,3 +98,14 @@ def test_inventory_does_not_modify_database(tmp_path):
     finally:
         conn.close()
     assert db.read_bytes() == before
+
+
+
+def test_audit_table_registry_covers_base_schema():
+    schema_path = REPO_ROOT / "database_schema_v0_1.sql"
+    schema = schema_path.read_text(encoding="utf-8")
+    schema_tables = set(re.findall(
+        r"CREATE TABLE IF NOT EXISTS\\s+([A-Za-z_][A-Za-z0-9_]*)", schema, re.IGNORECASE
+    ))
+    separately_audited = {"schema_migrations", "source_documents"}
+    assert schema_tables == set(CATALOG_TABLES) | separately_audited
