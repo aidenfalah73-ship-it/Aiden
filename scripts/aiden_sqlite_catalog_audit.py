@@ -28,6 +28,9 @@ CATALOG_TABLES = {
     "component_tests": "review_state",
     "wiring_diagrams": "review_state",
     "connector_pinouts": "review_state",
+    "correction_proposals": "status",
+    "change_log": None,
+    "dataset_releases": None,
 }
 
 PUBLISHED_VIEWS = (
