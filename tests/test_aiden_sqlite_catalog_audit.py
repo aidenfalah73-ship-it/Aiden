@@ -32,6 +32,12 @@ def make_database(path):
         CREATE TABLE component_tests(id INTEGER PRIMARY KEY, review_state TEXT);
         CREATE TABLE wiring_diagrams(id INTEGER PRIMARY KEY, review_state TEXT);
         CREATE TABLE connector_pinouts(id INTEGER PRIMARY KEY, review_state TEXT);
+        CREATE TABLE correction_proposals(proposal_id INTEGER PRIMARY KEY, status TEXT);
+        INSERT INTO correction_proposals VALUES (1, 'pending'), (2, 'approved');
+        CREATE TABLE change_log(change_id INTEGER PRIMARY KEY);
+        INSERT INTO change_log VALUES (1), (2), (3);
+        CREATE TABLE dataset_releases(release_id INTEGER PRIMARY KEY);
+        INSERT INTO dataset_releases VALUES (1);
         CREATE TABLE source_documents(source_id INTEGER PRIMARY KEY, source_state TEXT);
         INSERT INTO source_documents VALUES (1, 'active'), (2, 'withdrawn');
         CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, name TEXT);
@@ -60,6 +66,11 @@ def test_inventory_counts_tables_states_views_and_evidence(tmp_path):
         "approved": 1, "draft": 1
     }
     assert report["tables"]["dtc_catalog"]["total"] == 2
+    assert report["tables"]["correction_proposals"]["states"] == {
+        "approved": 1, "pending": 1
+    }
+    assert report["tables"]["change_log"]["total"] == 3
+    assert report["tables"]["dataset_releases"]["total"] == 1
     assert report["published_views"]["v_published_dtc"]["rows"] == 1
     assert report["published_views"]["v_published_fuse_positions"]["present"] is False
     assert report["technical_evidence"]["eligible_links_by_record_type"] == {
