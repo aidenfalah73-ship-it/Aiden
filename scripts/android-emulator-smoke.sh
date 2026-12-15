@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-UI_XML="/sdcard/aiden-window.xml"
+UI_XML="/data/local/tmp/aiden-window.xml"
 
 wait_for_device() {
   for attempt in $(seq 1 180); do
@@ -26,9 +26,16 @@ wait_for_text() {
   local needle="$1"
   local attempt
   for attempt in $(seq 1 60); do
-    if dump_ui && grep -Fq "$needle" aiden-window.xml; then
-      echo "Found UI text: $needle"
-      return 0
+    if dump_ui; then
+      if grep -Fq "System UI isn't responding" aiden-window.xml; then
+        echo "Android System UI became unresponsive before finding: $needle"
+        cat aiden-window.xml
+        return 1
+      fi
+      if grep -Fq "$needle" aiden-window.xml; then
+        echo "Found UI text: $needle"
+        return 0
+      fi
     fi
     sleep 2
   done
@@ -89,6 +96,12 @@ assert_app_alive() {
   fi
 }
 
+collect_evidence() {
+  adb logcat -d -t 12000 > aiden-emulator-logcat.txt 2>/dev/null || true
+  adb shell screencap -p /sdcard/aiden-emulator.png >/dev/null 2>&1 && adb pull /sdcard/aiden-emulator.png aiden-emulator.png >/dev/null 2>&1 || true
+}
+trap collect_evidence EXIT
+
 wait_for_device
 adb devices -l
 timeout 180s adb install -r android/app/build/outputs/apk/debug/app-debug.apk
@@ -113,8 +126,6 @@ adb shell input keyevent 4
 wait_for_text "مرحباً بك في AIDEN"
 assert_app_alive
 
-adb shell screencap -p /sdcard/aiden-emulator.png
-adb pull /sdcard/aiden-emulator.png aiden-emulator.png >/dev/null
 test -s aiden-emulator.png
 test -s aiden-emulator-logcat.txt
 echo "AIDEN emulator smoke test passed: launch, Personal Car, Workshop, and Back navigation."
