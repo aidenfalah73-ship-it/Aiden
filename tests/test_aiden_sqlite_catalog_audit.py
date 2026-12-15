@@ -105,7 +105,7 @@ def test_audit_table_registry_covers_base_schema():
     schema_path = REPO_ROOT / "database_schema_v0_1.sql"
     schema = schema_path.read_text(encoding="utf-8")
     schema_tables = set(re.findall(
-        r"CREATE TABLE IF NOT EXISTS\\s+([A-Za-z_][A-Za-z0-9_]*)", schema, re.IGNORECASE
+        r"CREATE TABLE IF NOT EXISTS\s+([A-Za-z_][A-Za-z0-9_]*)", schema, re.IGNORECASE
     ))
     separately_audited = {"schema_migrations", "source_documents"}
     assert schema_tables == set(CATALOG_TABLES) | separately_audited
