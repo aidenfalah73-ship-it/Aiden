@@ -50,6 +50,11 @@ class DTCStepEvidenceMigrationV085Tests(unittest.TestCase):
 
     def test_migration_preserves_existing_links_and_adds_step_type(self):
         self.conn.executescript((self.root / "migrations_018_dtc_diagnostic_step_evidence.sql").read_text())
+        self.assertEqual(
+            self.conn.execute("PRAGMA foreign_key_check").fetchall(),
+            [],
+            "Migration 018 must leave every foreign-key relationship valid",
+        )
         old_link = self.conn.execute(
             "SELECT * FROM technical_evidence_links WHERE technical_record_type='dtc_fitments' AND technical_record_id=5"
         ).fetchone()
@@ -69,6 +74,7 @@ class DTCStepEvidenceMigrationV085Tests(unittest.TestCase):
 
     def test_migration_rejects_unlisted_record_type(self):
         self.conn.executescript((self.root / "migrations_018_dtc_diagnostic_step_evidence.sql").read_text())
+        self.assertEqual(self.conn.execute("PRAGMA foreign_key_check").fetchall(), [])
         with self.assertRaises(sqlite3.IntegrityError):
             self.conn.execute(
                 """INSERT INTO technical_evidence_links(
