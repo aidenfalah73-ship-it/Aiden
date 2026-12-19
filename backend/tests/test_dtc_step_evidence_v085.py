@@ -78,5 +78,30 @@ class DTCStepEvidenceMigrationV085Tests(unittest.TestCase):
             )
 
 
+    def test_withdrawn_source_is_removed_from_eligible_step_evidence(self):
+        self.conn.executescript((self.root / "migrations_018_dtc_diagnostic_step_evidence.sql").read_text())
+        self.conn.execute(
+            """INSERT INTO technical_evidence_links(
+                technical_record_type,technical_record_id,evidence_id,source_id,linked_by,linked_at,link_reason
+            ) VALUES('dtc_diagnostic_steps',8,?,?,?,?,?)""",
+            (self.evidence_id, self.source_id, self.user_id, 1800000002, "Verify withdrawn source filtering"),
+        )
+        before = self.conn.execute(
+            """SELECT link_id FROM eligible_technical_evidence_links
+               WHERE technical_record_type='dtc_diagnostic_steps' AND technical_record_id=8"""
+        ).fetchone()
+        self.assertIsNotNone(before)
+
+        self.conn.execute(
+            "UPDATE source_documents SET source_state='withdrawn', withdrawn_at=?, withdrawn_by=?, withdrawal_reason=? WHERE source_id=?",
+            (1800000003, self.user_id, "Source withdrawn for visibility regression test", self.source_id),
+        )
+        after = self.conn.execute(
+            """SELECT link_id FROM eligible_technical_evidence_links
+               WHERE technical_record_type='dtc_diagnostic_steps' AND technical_record_id=8"""
+        ).fetchone()
+        self.assertIsNone(after)
+
+
 if __name__ == "__main__":
     unittest.main()
