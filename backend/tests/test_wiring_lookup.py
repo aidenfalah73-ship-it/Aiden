@@ -248,3 +248,22 @@ class WiringLookupTests(unittest.TestCase):
         p=self.payload(); p['ecu_id']=99999
         r=self.lookup_paid_content(p)
         self.assertEqual(r.status_code,422)
+
+    def test_engine_mismatch_does_not_return_diagrams(self):
+        payload = self.payload()
+        payload["engine_code"] = "W21"
+        response = self.lookup_paid_content(payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["status"], "vehicle_not_uniquely_resolved")
+        self.assertEqual(response.json()["results"], [])
+        self.assertNotIn("Crank sensor circuit", response.text)
+
+    def test_market_mismatch_does_not_return_diagrams(self):
+        payload = self.payload()
+        payload["market_code"] = "EU"
+        response = self.lookup_paid_content(payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["status"], "vehicle_not_uniquely_resolved")
+        self.assertEqual(response.json()["results"], [])
+        self.assertNotIn("Crank sensor circuit", response.text)
+
