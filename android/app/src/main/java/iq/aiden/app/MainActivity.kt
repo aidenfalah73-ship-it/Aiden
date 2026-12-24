@@ -120,7 +120,12 @@ class MainActivity : ComponentActivity() {
 
         MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
             Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+                val authScrollState = rememberScrollState()
+                val showingDashboard = signedInName.isNotBlank() || (usageMode.isNotBlank() && !showAccount)
+                val entryModifier = Modifier.fillMaxSize().then(
+                    if (showingDashboard) Modifier else Modifier.verticalScroll(authScrollState)
+                ).padding(24.dp)
+                Column(entryModifier,
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Text("AIDEN", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary)
