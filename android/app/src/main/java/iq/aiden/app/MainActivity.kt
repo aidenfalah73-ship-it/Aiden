@@ -268,12 +268,16 @@ private fun AidenDashboard(
     onLogout: () -> Unit,
     logoutEnabled: Boolean
 ) {
-    var make by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf("") }
-    var year by remember { mutableStateOf("") }
-    var engine by remember { mutableStateOf("") }
-    var market by remember { mutableStateOf("") }
-    var trim by remember { mutableStateOf("") }
+    val vehiclePrefs = LocalContext.current.applicationContext
+        .getSharedPreferences("personal_vehicle_selection", android.content.Context.MODE_PRIVATE)
+    val restorePersonal = usageMode == "personal"
+    fun saved(key: String): String = if (restorePersonal) vehiclePrefs.getString(key, "").orEmpty() else ""
+    var make by remember { mutableStateOf(saved("make")) }
+    var model by remember { mutableStateOf(saved("model")) }
+    var year by remember { mutableStateOf(saved("year")) }
+    var engine by remember { mutableStateOf(saved("engine")) }
+    var market by remember { mutableStateOf(saved("market")) }
+    var trim by remember { mutableStateOf(saved("trim")) }
     var vehicleConfirmed by remember { mutableStateOf(false) }
     var selectedModule by remember { mutableStateOf("") }
     // Keep Android Back inside the dashboard when a diagnostic section is open.
@@ -336,8 +340,9 @@ private fun AidenDashboard(
         } else {
             withdrawalSyncMessage = "الوصول المجاني المباشر: لا يتطلب حساباً."
         }
-        // Public endpoints return approved free reference data without a bearer token.
-        reloadOptions(null, null, null, null, null)
+        // Restore only local selector filters; the user must revalidate against the bundled catalog.
+        reloadOptions(make.ifBlank { null }, model.ifBlank { null }, year.ifBlank { null },
+            engine.ifBlank { null }, market.ifBlank { null })
     }
 
     fun resolveSelectedVehicle(ecuId: Int? = null) {
@@ -401,6 +406,15 @@ private fun AidenDashboard(
                 selectedEcuId = null
                 vehicleError = e.message ?: "تعذر التحقق من السيارة"
             } finally { loadingOptions = false }
+        }
+    }
+
+    LaunchedEffect(vehicleConfirmed) {
+        if (vehicleConfirmed && usageMode == "personal") {
+            vehiclePrefs.edit()
+                .putString("make", make).putString("model", model).putString("year", year)
+                .putString("engine", engine).putString("market", market).putString("trim", trim)
+                .apply()
         }
     }
 
