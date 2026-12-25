@@ -23,6 +23,9 @@ try:
         # are active: apply the repository's audited migration to the snapshot.
         migration = (root / "migrations_013_catalog_withdrawal_feed.sql").read_text(encoding="utf-8")
         conn.executescript(migration)
+    print("Catalog state counts:", [tuple(r) for r in conn.execute("SELECT record_state, COUNT(*) FROM vehicle_configurations GROUP BY record_state")])
+    print("Source state counts:", [tuple(r) for r in conn.execute("SELECT source_state, COUNT(*) FROM source_documents GROUP BY source_state")])
+    print("Vehicle source counts:", [tuple(r) for r in conn.execute("SELECT c.record_state, c.source_id IS NULL, s.source_state, COUNT(*) FROM vehicle_configurations c LEFT JOIN source_documents s ON s.source_id=c.source_id GROUP BY 1,2,3")])
     rows = conn.execute("""
         SELECT c.configuration_id, mk.make_name AS make, m.model_name AS model,
                c.model_year AS year, c.engine_code AS engine,
