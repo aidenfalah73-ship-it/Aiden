@@ -6,6 +6,8 @@ on:
     branches: [main, master]
     paths:
       - 'android/**'
+      - 'scripts/export_android_vehicle_catalog.py'
+      - 'migrations_013_catalog_withdrawal_feed.sql'
       - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
   pull_request:
