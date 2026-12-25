@@ -59,22 +59,22 @@ class MainActivity : ComponentActivity() {
         if (splashFinished) {
             AidenAuthScreen()
         } else {
-            MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF9BB7D4))) {
-                Surface(Modifier.fillMaxSize(), color = Color(0xFF101820)) {
+            MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF16A8FF))) {
+                Surface(Modifier.fillMaxSize(), color = Color(0xFF050B14)) {
                     Column(
                         Modifier.fillMaxSize().padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
                         Image(
-                            painter = painterResource(id = iq.aiden.app.R.drawable.aiden_m5_splash),
-                            contentDescription = "BMW M5 modern sedan",
+                            painter = painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front),
+                            contentDescription = "BMW E34",
                             modifier = Modifier.fillMaxWidth().height(420.dp),
                             contentScale = ContentScale.Fit
                         )
                         Spacer(Modifier.height(22.dp))
                         Text("AIDEN", style = MaterialTheme.typography.displaySmall,
-                            fontWeight = FontWeight.Bold, color = Color(0xFFE5EAF0))
+                            fontWeight = FontWeight.Black, color = Color(0xFFE5EAF0))
                         Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium,
                             color = Color(0xFF9BB7D4))
                     }
@@ -414,13 +414,13 @@ private fun AidenDashboard(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Column {
-                Text("AIDEN", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                Text("أهلاً $displayName")
-                Text(if (usageMode == "workshop") "وضع الاستخدام: ورشة" else "وضع الاستخدام: شخصي", style = MaterialTheme.typography.bodySmall)
+                Text("AIDEN", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
+                Text("Car Diagnostics & Repair Assistant", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
+                Text(if (usageMode == "workshop") "استخدام الورشة" else "الاستخدام الشخصي", style = MaterialTheme.typography.bodySmall)
             }
             if (accessToken.isNotBlank()) TextButton(onClick = onLogout, enabled = logoutEnabled) { Text("خروج") }
         }
-        Text(withdrawalSyncMessage, style = MaterialTheme.typography.bodySmall,
+        Image(painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front), contentDescription = "BMW E34", modifier = Modifier.fillMaxWidth().height(130.dp), contentScale = ContentScale.Fit)\n        Text(withdrawalSyncMessage, style = MaterialTheme.typography.bodySmall,
             color = if (withdrawalSyncMessage.startsWith("تعذر")) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
