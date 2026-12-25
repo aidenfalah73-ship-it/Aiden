@@ -887,7 +887,7 @@ private fun DtcLookupScreen(
                             api.lookup(token, make, model, year, engine, market, trim.ifBlank { null }, normalized, ecuId)
                         }
                         status = result.status; records = result.records; disclaimer = result.disclaimer
-                        if (result.offline) error = "وضع عدم الاتصال: هذه نتيجة محفوظة سابقاً لنفس السيارة والكود، وليست تحديثاً مباشراً."
+                        if (result.offline) error = "هذه نتيجة محلية محفوظة سابقاً لنفس السيارة والكود، وليست تحديثاً مباشراً."
                     } catch (e: Exception) {
                         error = e.message ?: "تعذر الاتصال بخدمة أكواد الأعطال"
                     } finally { loading = false }
