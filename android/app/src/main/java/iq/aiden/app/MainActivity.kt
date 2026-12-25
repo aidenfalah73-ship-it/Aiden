@@ -290,6 +290,7 @@ private fun AidenDashboard(
     val appContext = LocalContext.current.applicationContext
     val withdrawalSyncClient = remember { WithdrawalSyncClient(appContext) }
     val vehicleApi = remember { VehicleApi() }
+    val offlineCatalog = remember(appContext) { iq.aiden.app.auth.OfflineVehicleCatalog(appContext) }
     val scope = rememberCoroutineScope()
 
     // Pass the intended filter values explicitly. Compose state writes are immediate,
@@ -309,7 +310,7 @@ private fun AidenDashboard(
         scope.launch {
             try {
                 options = withContext(Dispatchers.IO) {
-                    vehicleApi.options(accessToken, makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
+                    offlineCatalog.options(makeFilter, modelFilter, yearFilter, engineFilter, marketFilter)
                 }
                 vehicleError = ""
             } catch (e: Exception) {
@@ -346,7 +347,7 @@ private fun AidenDashboard(
         scope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
-                    vehicleApi.resolve(accessToken, make, model, year, engine, market, trim.ifBlank { null }, ecuId)
+                    offlineCatalog.resolve(make, model, year, engine, market, trim.ifBlank { null }, ecuId)
                 }
                 when (result.optString("status")) {
                     "resolved" -> {
@@ -360,7 +361,7 @@ private fun AidenDashboard(
                             } else {
                                 vehicleConfirmed = true
                                 selectedEcuLabel = ""
-                                vehicleError = "تمت مطابقة السيارة مع سجل الخادم."
+                                vehicleError = "تمت مطابقة السيارة مع السجل المحلي."
                             }
                         } else {
                             selectedEcuId = ecuId
@@ -368,7 +369,7 @@ private fun AidenDashboard(
                             selectedEcuLabel = ecuOptions.firstOrNull { it.ecuId == ecuId }?.displayLabel.orEmpty()
                             ecuPickerOpen = false
                             vehicleError = if (ecuId != null) "تمت مطابقة السيارة ووحدة التحكم المعتمدة."
-                                else "تمت مطابقة السيارة مع سجل الخادم."
+                                else "تمت مطابقة السيارة مع السجل المحلي."
                         }
                     }
                     "ambiguous" -> {
