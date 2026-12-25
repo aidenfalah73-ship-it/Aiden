@@ -3,7 +3,7 @@ name: AIDEN Android Debug APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, offline-first-vehicle-selection]
     paths:
       - 'android/**'
       - 'scripts/export_android_vehicle_catalog.py'
