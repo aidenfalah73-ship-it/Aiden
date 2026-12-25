@@ -1,4 +1,4 @@
-"""Export approved, active-source vehicle identities for the Android offline selector.
+"""Export active-source vehicle identities (including pending review) for the Android offline selector.
 Run at build time from repository root. Does not export accounts or technical records.
 """
 import json
@@ -28,12 +28,12 @@ try:
     print("Vehicle source counts:", [tuple(r) for r in conn.execute("SELECT c.record_state, c.source_id IS NULL, s.source_state, COUNT(*) FROM vehicle_configurations c LEFT JOIN source_documents s ON s.source_id=c.source_id GROUP BY 1,2,3")])
     rows = conn.execute("""
         SELECT c.configuration_id, mk.make_name AS make, m.model_name AS model,
-               c.model_year AS year, c.engine_code AS engine,
+               c.record_state AS record_state, c.model_year AS year, c.engine_code AS engine,
                c.market_code AS market, c.trim_name AS trim
         FROM vehicle_configurations c
         JOIN vehicle_models m ON m.model_id=c.model_id
         JOIN vehicle_makes mk ON mk.make_id=m.make_id
-        WHERE c.record_state='approved'
+        WHERE c.record_state IN ('approved', 'pending_review')
           AND (c.source_id IS NULL OR EXISTS
               (SELECT 1 FROM source_documents s WHERE s.source_id=c.source_id AND s.source_state='active'))
         ORDER BY c.configuration_id
@@ -51,8 +51,8 @@ try:
         configs.append(item)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"configurations": configs}, ensure_ascii=False), encoding="utf-8")
-    print(f"Exported {len(configs)} approved vehicle configurations")
+    print(f"Exported {len(configs)} offline vehicle identities")
     if not configs:
-        raise SystemExit("No approved configurations in bundled database; refusing empty selector build")
+        raise SystemExit("No eligible vehicle identities in bundled database; refusing empty selector build")
 finally:
     conn.close()
