@@ -1,10 +1,11 @@
 """Export published DTC definitions, not vehicle fitment, from a read-only snapshot."""
 import json
 import sqlite3
+import sys
 from pathlib import Path
-from backend.app.provenance_gate import filter_publishable_records
-
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from backend.app.provenance_gate import filter_publishable_records
 source = sqlite3.connect((root / "aiden_reference_v0_1.sqlite").as_uri() + "?mode=ro", uri=True)
 db = sqlite3.connect(":memory:")
 source.backup(db)
