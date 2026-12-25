@@ -38,6 +38,24 @@ data class DtcRecord(
 data class DtcLookupResult(val status: String, val records: List<DtcRecord>, val disclaimer: String, val offline: Boolean = false)
 
 class DtcApi(context: Context) {
+    private val assets = context.applicationContext.assets
+    private val catalog by lazy {
+        assets.open("dtc_catalog.json").bufferedReader(Charsets.UTF_8).use {
+            JSONObject(it.readText()).getJSONArray("results")
+        }
+    }
+    // Definitions are not proof of vehicle fitment. Never label them as matched.
+    private fun localGeneric(code: String): DtcLookupResult? {
+        val rows = JSONArray()
+        for (i in 0 until catalog.length()) {
+            val row = catalog.optJSONObject(i) ?: continue
+            if (row.optString("code").equals(code, ignoreCase = true) &&
+                row.optString("code_scope").equals("generic", ignoreCase = true)) rows.put(row)
+        }
+        if (rows.length() == 0) return null
+        return parseResult(JSONObject().put("status", "catalog_only").put("results", rows)
+            .put("disclaimer", "تعريف عام للكود، لا يثبت انطباقه على السيارة أو تلف قطعة محددة."), offline = true)
+    }
     private val cache = DtcOfflineCache(context.applicationContext)
 
     private fun cacheKey(vararg parts: String): String = OfflineCacheKey.of(*parts)
@@ -88,6 +106,7 @@ class DtcApi(context: Context) {
             val json = runCatching { JSONObject(local) }.getOrNull()
             if (json != null) return parseResult(json, offline = true)
         }
+        localGeneric(code.trim().uppercase())?.let { return it }
         val base = try { ApiConfig.baseUrl() } catch (e: IOException) {
             val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
