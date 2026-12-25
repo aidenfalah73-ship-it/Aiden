@@ -81,6 +81,13 @@ class DtcApi(context: Context) {
         if (!trim.isNullOrBlank()) body.put("trim_name", trim)
         if (ecuId != null) body.put("ecu_id", ecuId)
         val key = cacheKey("dtc/lookup", make, model, year, engine, market, trim.orEmpty(), code, ecuId?.toString().orEmpty())
+        // Prefer a previously approved exact-vehicle result, even when online.
+        // A server outage must not prevent reading an available local record.
+        val local = cache.get(key)?.takeIf(::isApprovedCachePayload)
+        if (local != null) {
+            val json = runCatching { JSONObject(local) }.getOrNull()
+            if (json != null) return parseResult(json, offline = true)
+        }
         val base = try { ApiConfig.baseUrl() } catch (e: IOException) {
             val cached = cache.get(key)?.takeIf(::isApprovedCachePayload) ?: throw e
             val cachedJson = runCatching { JSONObject(cached) }.getOrElse { throw e }
