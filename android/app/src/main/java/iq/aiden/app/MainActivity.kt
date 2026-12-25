@@ -118,8 +118,8 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        MaterialTheme(colorScheme = lightColorScheme(primary = androidx.compose.ui.graphics.Color(0xFF1455A0))) {
-            Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color(0xFFF5F7FA)) {
+        MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF16A8FF), secondary = Color(0xFF72C9FF), background = Color(0xFF050B14), surface = Color(0xFF0C1829), surfaceVariant = Color(0xFF14263B), onPrimary = Color(0xFF001322), onSurface = Color(0xFFE6F2FF))) {
+            Surface(Modifier.fillMaxSize(), color = Color(0xFF050B14)) {
                 val authScrollState = rememberScrollState()
                 val showingDashboard = signedInName.isNotBlank() || (usageMode.isNotBlank() && !showAccount)
                 val entryModifier = Modifier.fillMaxSize().then(
@@ -127,9 +127,9 @@ class MainActivity : ComponentActivity() {
                 ).padding(24.dp)
                 Column(entryModifier,
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Text("AIDEN", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold,
+                    Text("AIDEN", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.primary)
-                    Text("AIDEN Project – Iraq", style = MaterialTheme.typography.bodyMedium)
+                    Text("Car Diagnostics & Repair Assistant", style = MaterialTheme.typography.bodyMedium, color = Color(0xFF72C9FF))
                     Spacer(Modifier.height(24.dp))
                     if (signedInName.isNotBlank() || (usageMode.isNotBlank() && !showAccount)) {
                         AidenDashboard(
