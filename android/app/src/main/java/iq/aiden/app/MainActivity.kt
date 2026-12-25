@@ -420,7 +420,8 @@ private fun AidenDashboard(
             }
             if (accessToken.isNotBlank()) TextButton(onClick = onLogout, enabled = logoutEnabled) { Text("خروج") }
         }
-        Image(painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front), contentDescription = "BMW E34", modifier = Modifier.fillMaxWidth().height(130.dp), contentScale = ContentScale.Fit)\n        Text(withdrawalSyncMessage, style = MaterialTheme.typography.bodySmall,
+        Image(painterResource(id = iq.aiden.app.R.drawable.aiden_e34_front), contentDescription = "BMW E34", modifier = Modifier.fillMaxWidth().height(130.dp), contentScale = ContentScale.Fit)
+        Text(withdrawalSyncMessage, style = MaterialTheme.typography.bodySmall,
             color = if (withdrawalSyncMessage.startsWith("تعذر")) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
