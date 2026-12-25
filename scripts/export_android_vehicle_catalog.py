@@ -10,7 +10,19 @@ db = root / "aiden_reference_v0_1.sqlite"
 out = root / "android/app/src/main/assets/vehicle_catalog.json"
 conn = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
 conn.row_factory = sqlite3.Row
+# Work on a disposable in-memory snapshot. Never mutate the repository database.
+snapshot = sqlite3.connect(":memory:")
+conn.backup(snapshot)
+conn.close()
+conn = snapshot
+conn.row_factory = sqlite3.Row
 try:
+    source_columns = {row["name"] for row in conn.execute("PRAGMA table_info(source_documents)")}
+    if "source_state" not in source_columns:
+        # Legacy seed predates withdrawal tracking. Do not assume its sources
+        # are active: apply the repository's audited migration to the snapshot.
+        migration = (root / "migrations_013_catalog_withdrawal_feed.sql").read_text(encoding="utf-8")
+        conn.executescript(migration)
     rows = conn.execute("""
         SELECT c.configuration_id, mk.make_name AS make, m.model_name AS model,
                c.model_year AS year, c.engine_code AS engine,
