@@ -40,9 +40,11 @@ data class DtcLookupResult(val status: String, val records: List<DtcRecord>, val
 class DtcApi(context: Context) {
     private val assets = context.applicationContext.assets
     private val catalog by lazy {
-        assets.open("dtc_catalog.json").bufferedReader(Charsets.UTF_8).use {
-            JSONObject(it.readText()).getJSONArray("results")
-        }
+        runCatching {
+            assets.open("dtc_catalog.json").bufferedReader(Charsets.UTF_8).use {
+                JSONObject(it.readText()).getJSONArray("results")
+            }
+        }.getOrElse { JSONArray() }
     }
     // Definitions are not proof of vehicle fitment. Never label them as matched.
     private fun localGeneric(code: String): DtcLookupResult? {
