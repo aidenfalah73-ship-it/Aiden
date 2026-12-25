@@ -887,7 +887,7 @@ private fun DtcLookupScreen(
                             api.lookup(token, make, model, year, engine, market, trim.ifBlank { null }, normalized, ecuId)
                         }
                         status = result.status; records = result.records; disclaimer = result.disclaimer
-                        if (result.offline) error = "وضع عدم الاتصال: هذه نتيجة محفوظة سابقاً لنفس السيارة والكود، وليست تحديثاً مباشراً."
+                        if (result.offline && result.status == "matched") error = "هذه نتيجة محلية محفوظة سابقاً لنفس السيارة والكود، وليست تحديثاً مباشراً."
                     } catch (e: Exception) {
                         error = e.message ?: "تعذر الاتصال بخدمة أكواد الأعطال"
                     } finally { loading = false }
@@ -900,6 +900,10 @@ private fun DtcLookupScreen(
         when (status) {
             "matched" -> if (records.isNotEmpty()) {
                 Text("نتائج مطابقة ومعتمدة لهذه السيارة", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                records.forEach { record -> DtcResultCard(record) }
+            }
+            "catalog_only" -> {
+                Text("تعريف عام من الكتالوج المحلي؛ انطباقه على السيارة غير مؤكد.", color = MaterialTheme.colorScheme.primary)
                 records.forEach { record -> DtcResultCard(record) }
             }
             "ecu_required" -> Text("هذا الكود مرتبط بوحدة تحكم محددة. يلزم تحديد ECU الصحيح قبل عرض تفسيره.", color = MaterialTheme.colorScheme.error)
