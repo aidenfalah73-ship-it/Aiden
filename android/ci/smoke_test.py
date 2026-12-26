@@ -25,6 +25,8 @@ def find_and_tap(label, timeout=45):
                     return
         except (subprocess.CalledProcessError, ET.ParseError):
             pass
+        # The vehicle form is taller than the emulator viewport; scroll it into view.
+        adb("shell", "input", "swipe", "500", "560", "500", "260", "350")
         time.sleep(1)
     raise RuntimeError("UI label not found: " + label)
 
