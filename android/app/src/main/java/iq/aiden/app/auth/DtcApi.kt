@@ -104,6 +104,13 @@ class DtcApi(context: Context) {
             val stream = if (statusCode in 200..299) c.inputStream else c.errorStream
             val raw = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
             val json = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
+            // A gateway failure must not hide a previously approved exact-query result.
+            // Do not use cached data to mask authorization or validation errors.
+            if (statusCode == 502) {
+                val cached = cache.get(key)?.takeIf(::isApprovedCachePayload)
+                val cachedJson = cached?.let { runCatching { JSONObject(it) }.getOrNull() }
+                if (cachedJson != null) return parseResult(cachedJson, offline = true)
+            }
             if (statusCode !in 200..299) throw ApiFailure(statusCode,
                 json.optString("detail").ifBlank { "تعذر البحث عن الكود ($statusCode)" })
             if (isApprovedCachePayload(raw)) cache.put(key, raw)
