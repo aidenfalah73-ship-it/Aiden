@@ -248,3 +248,22 @@ class WiringLookupTests(unittest.TestCase):
         p=self.payload(); p['ecu_id']=99999
         r=self.lookup_paid_content(p)
         self.assertEqual(r.status_code,422)
+
+
+    def test_ecu_from_another_vehicle_configuration_is_rejected(self):
+        with sqlite3.connect(self.db_path) as c:
+            other_config = c.execute(
+                "INSERT INTO vehicle_configurations(model_id,model_year,market_code,trim_name,engine_code,record_state,source_id) VALUES(?,?,?,?,?,?,?)",
+                (c.execute("SELECT model_id FROM vehicle_models WHERE model_name='W1'").fetchone()[0],
+                 2021, 'EU', 'Other', 'W21', 'approved', self.source),
+            ).lastrowid
+            other_ecu = c.execute(
+                "INSERT INTO ecu_modules(configuration_id,system_name,module_name,manufacturer,part_number,confidence,review_state,source_id) VALUES(?,?,?,?,?,?,?,?)",
+                (other_config, 'Engine management', 'ECM', 'Wire Motors', 'ECM-W21-EU',
+                 'high', 'approved', self.source),
+            ).lastrowid
+        payload = self.payload()
+        payload['ecu_id'] = other_ecu
+        response = self.lookup_paid_content(payload)
+        self.assertEqual(response.status_code, 422, response.text)
+        self.assertIn('not an approved module for this vehicle configuration', response.text)
