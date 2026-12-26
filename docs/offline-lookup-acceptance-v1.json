@@ -1,0 +1,56 @@
+{
+  "project": "AIDEN",
+  "type": "acceptance_specification",
+  "version": 1,
+  "status": "not_executed",
+  "scope": [
+    "vehicle_selection",
+    "dtc_lookup"
+  ],
+  "fixtures": {
+    "rule": "Use existing sourced local records only; no invented vehicle data or DTC definitions.",
+    "local_record": "Select a record present in the packaged database before testing.",
+    "missing_record": "Select a syntactically valid code confirmed absent from the packaged database."
+  },
+  "cases": [
+    {
+      "id": "OFF-01",
+      "given": "Network disabled and a sourced vehicle record exists locally",
+      "when": "User opens vehicle selector and selects the record",
+      "then": "Selection succeeds without a network request."
+    },
+    {
+      "id": "OFF-02",
+      "given": "Network disabled and a sourced DTC record exists locally",
+      "when": "User searches for the local code",
+      "then": "Local result is displayed with its evidence reference."
+    },
+    {
+      "id": "OFF-03",
+      "given": "A valid code is absent from local storage",
+      "when": "User searches offline",
+      "then": "Display not found locally; do not invent a definition."
+    },
+    {
+      "id": "OFF-04",
+      "given": "Local records exist and server returns HTTP 502",
+      "when": "User searches for a local code",
+      "then": "Display local result; show sync failure separately."
+    },
+    {
+      "id": "OFF-05",
+      "given": "Vehicle identity exists without verified technical data",
+      "when": "User opens technical categories",
+      "then": "Show explicit coverage state, not fabricated values."
+    }
+  ],
+  "execution_evidence_required": [
+    "build identifier",
+    "device or emulator",
+    "database version",
+    "network condition",
+    "actual result per case",
+    "pass or fail"
+  ],
+  "release_gate": "Do not claim offline lookup verified until executed against the Android build."
+}
