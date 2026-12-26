@@ -13,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'android/**'
+      - 'scripts/android-emulator-smoke.sh'
       - '.github/workflows/android-debug-apk.yml'
 
 permissions:
@@ -21,7 +22,7 @@ permissions:
 jobs:
   android-debug:
     name: Build and emulator-smoke-test Android debug APK
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
       ANDROID_I_WANT_MY_TCG: 'yes'
@@ -60,16 +61,35 @@ jobs:
       - name: Build debug APK with production API endpoint
         run: gradle --no-daemon --stacktrace --warning-mode all -p android -PAIDEN_API_BASE_URL=https://aiden-backend-production.up.railway.app :app:assembleDebug
 
-      - name: Generate APK SHA-256 checksum
+      - name: Install and launch AIDEN on Android emulator
+        id: emulator-test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 4
+          ram-size: 3072
+          heap-size: 512
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: bash scripts/android-emulator-smoke.sh
+
+      - name: Generate APK SHA-256 checksum after emulator pass
+        if: success()
         run: sha256sum android/app/build/outputs/apk/debug/app-debug.apk > android/app/build/outputs/apk/debug/app-debug.apk.sha256
 
       - name: Verify APK artifact and checksum
+        if: success()
         run: |
           test -s android/app/build/outputs/apk/debug/app-debug.apk
           test -s android/app/build/outputs/apk/debug/app-debug.apk.sha256
           sha256sum --check android/app/build/outputs/apk/debug/app-debug.apk.sha256
 
-      - name: Upload APK and checksum
+      - name: Upload verified APK and checksum
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: AIDEN-v0.96.1-debug-apk
@@ -79,27 +99,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Install and launch AIDEN on Android emulator
-        id: emulator-test
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          target: default
-          arch: x86_64
-          profile: pixel_2
-          cores: 4
-          emulator-boot-timeout: 720
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          disable-animations: true
-          script: bash scripts/android-emulator-smoke.sh
-
       - name: Report emulator test result
         if: always()
         run: |
           if [ "${{ steps.emulator-test.outcome }}" = "success" ]; then
             echo "Android emulator smoke test passed."
           else
-            echo "::warning::APK build succeeded, but Android emulator smoke test did not complete. APK was uploaded before emulator testing."
+            echo "::warning::APK build succeeded, but emulator smoke test failed. APK was not uploaded because the emulator test did not pass."
           fi
 
       - name: Upload emulator smoke-test evidence
